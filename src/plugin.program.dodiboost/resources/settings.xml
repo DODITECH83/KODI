@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<settings version="1">
+  <section id="plugin.program.dodiboost">
+    <category id="auto" label="30300">
+      <group id="1" label="30301">
+        <setting id="auto_enable" type="boolean" label="30302">
+          <level>0</level>
+          <default>false</default>
+          <control type="toggle"/>
+        </setting>
+        <setting id="auto_days" type="integer" label="30303">
+          <level>0</level>
+          <default>7</default>
+          <constraints><minimum>1</minimum><step>1</step><maximum>60</maximum></constraints>
+          <dependencies><dependency type="enable" setting="auto_enable">true</dependency></dependencies>
+          <control type="slider" format="integer"><popup>false</popup></control>
+        </setting>
+        <setting id="auto_last" type="string" label="30304">
+          <level>4</level>
+          <default>0</default>
+          <control type="edit" format="string"><heading>30304</heading></control>
+        </setting>
+      </group>
+    </category>
+  </section>
+</settings>

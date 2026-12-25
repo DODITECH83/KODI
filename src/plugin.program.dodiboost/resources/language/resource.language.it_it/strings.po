@@ -1,0 +1,182 @@
+# DoDi Boost - Adry Doditech
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: it_IT\n"
+
+msgctxt "#30001"
+msgid "Boost now (quick clean)"
+msgstr "Boost ora (pulizia veloce)"
+
+msgctxt "#30002"
+msgid "Device health: space and sizes"
+msgstr "Salute del dispositivo: spazio e dimensioni"
+
+msgctxt "#30003"
+msgid "Clean cache and downloaded packages"
+msgstr "Pulisci cache e pacchetti scaricati"
+
+msgctxt "#30004"
+msgid "Clean thumbnails"
+msgstr "Pulisci le miniature"
+
+msgctxt "#30005"
+msgid "Light mode ON (for slow devices)"
+msgstr "Modalita' leggera: ATTIVA (per dispositivi lenti)"
+
+msgctxt "#30006"
+msgid "Light mode OFF (restore my settings)"
+msgstr "Modalita' leggera: DISATTIVA (ripristina le mie impostazioni)"
+
+msgctxt "#30007"
+msgid "Back up my settings"
+msgstr "Fai il backup delle mie impostazioni"
+
+msgctxt "#30008"
+msgid "Restore a backup"
+msgstr "Ripristina un backup"
+
+msgctxt "#30009"
+msgid "Settings (automatic cleaning)"
+msgstr "Impostazioni (pulizia automatica)"
+
+msgctxt "#30101"
+msgid "Deletes temporary files and downloaded add-on packages. Safe: nothing you use is lost."
+msgstr "Elimina i file temporanei e i pacchetti degli add-on scaricati. Sicuro: non perdi nulla di quello che usi."
+
+msgctxt "#30102"
+msgid "Shows free space and how much each part uses."
+msgstr "Mostra lo spazio libero e quanto occupa ogni parte."
+
+msgctxt "#30103"
+msgid "Same as the quick clean."
+msgstr "Come la pulizia veloce."
+
+msgctxt "#30104"
+msgid "Deletes the saved posters and covers. They are downloaded again when needed (the first browse is slower)."
+msgstr "Elimina locandine e copertine salvate. Si riscaricano quando servono (la prima navigazione e' piu' lenta)."
+
+msgctxt "#30105"
+msgid "Turns off what a weak device does not need: network announcements, UI sounds, screensaver, visualisations, startup library updates. Your previous values are saved."
+msgstr "Spegne quello che un dispositivo debole non usa: annunci di rete, suoni dell'interfaccia, salvaschermo, visualizzazioni, aggiornamento libreria all'avvio. I tuoi valori precedenti vengono salvati."
+
+msgctxt "#30106"
+msgid "Puts back the settings you had before the light mode."
+msgstr "Rimette le impostazioni che avevi prima della modalita' leggera."
+
+msgctxt "#30107"
+msgid "Saves sources, favourites, key settings and add-on settings in a zip file."
+msgstr "Salva sorgenti, preferiti, impostazioni e impostazioni degli add-on in un file zip."
+
+msgctxt "#30108"
+msgid "Restores a zip made with this add-on."
+msgstr "Ripristina uno zip creato con questo add-on."
+
+msgctxt "#30201"
+msgid "Done! Freed %s (%d files)."
+msgstr "Fatto! Liberati %s (%d file)."
+
+msgctxt "#30210"
+msgid "Free space"
+msgstr "Spazio libero"
+
+msgctxt "#30211"
+msgid "Temporary files"
+msgstr "File temporanei"
+
+msgctxt "#30212"
+msgid "Downloaded packages"
+msgstr "Pacchetti scaricati"
+
+msgctxt "#30213"
+msgid "Thumbnails"
+msgstr "Miniature"
+
+msgctxt "#30214"
+msgid "Add-on data and settings"
+msgstr "Dati e impostazioni degli add-on"
+
+msgctxt "#30215"
+msgid "Tip: if the free space is below 500 MB, clean the thumbnails too."
+msgstr "Consiglio: se lo spazio libero e' sotto i 500 MB, pulisci anche le miniature."
+
+msgctxt "#30220"
+msgid "Delete all saved thumbnails? They will be downloaded again when needed."
+msgstr "Eliminare tutte le miniature salvate? Verranno riscaricate quando servono."
+
+msgctxt "#30221"
+msgid "Thumbnails deleted: %s freed."
+msgstr "Miniature eliminate: liberati %s."
+
+msgctxt "#30222"
+msgid "Restart now to finish? (recommended)"
+msgstr "Riavviare ora per completare? (consigliato)"
+
+msgctxt "#30230"
+msgid "Apply the light configuration? Your current values are saved and you can restore them any time."
+msgstr "Applicare la configurazione leggera? I tuoi valori attuali vengono salvati e puoi ripristinarli quando vuoi."
+
+msgctxt "#30231"
+msgid "Light mode on: %d settings changed."
+msgstr "Modalita' leggera attiva: %d impostazioni modificate."
+
+msgctxt "#30240"
+msgid "No saved settings found: the light mode was not turned on from here."
+msgstr "Nessuna impostazione salvata: la modalita' leggera non e' stata attivata da qui."
+
+msgctxt "#30241"
+msgid "Settings restored: %d."
+msgstr "Impostazioni ripristinate: %d."
+
+msgctxt "#30250"
+msgid "Choose the folder where to save the backup"
+msgstr "Scegli la cartella dove salvare il backup"
+
+msgctxt "#30251"
+msgid "Backup created (%d files):\n%s"
+msgstr "Backup creato (%d file):\n%s"
+
+msgctxt "#30252"
+msgid "Please choose a folder or file on this device (network locations are not supported)."
+msgstr "Scegli una cartella o un file su questo dispositivo (le posizioni di rete non sono supportate)."
+
+msgctxt "#30260"
+msgid "Choose the backup zip"
+msgstr "Scegli lo zip del backup"
+
+msgctxt "#30261"
+msgid "Restoring replaces your current settings and sources. Continue?"
+msgstr "Il ripristino sostituisce le impostazioni e le sorgenti attuali. Continuare?"
+
+msgctxt "#30262"
+msgid "Restore failed: %s"
+msgstr "Ripristino non riuscito: %s"
+
+msgctxt "#30263"
+msgid "Restored %d files. Restart now to apply?"
+msgstr "Ripristinati %d file. Riavviare ora per applicarli?"
+
+msgctxt "#30270"
+msgid "Automatic cleaning: freed %s"
+msgstr "Pulizia automatica: liberati %s"
+
+msgctxt "#30300"
+msgid "Automatic cleaning"
+msgstr "Pulizia automatica"
+
+msgctxt "#30301"
+msgid "Schedule"
+msgstr "Programmazione"
+
+msgctxt "#30302"
+msgid "Clean by itself"
+msgstr "Pulisci da solo"
+
+msgctxt "#30303"
+msgid "Every (days)"
+msgstr "Ogni (giorni)"
+
+msgctxt "#30304"
+msgid "Last cleaning (internal)"
+msgstr "Ultima pulizia (interno)"
+

@@ -1,0 +1,182 @@
+# DoDi Boost - Adry Doditech
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: en_GB\n"
+
+msgctxt "#30001"
+msgid "Boost now (quick clean)"
+msgstr ""
+
+msgctxt "#30002"
+msgid "Device health: space and sizes"
+msgstr ""
+
+msgctxt "#30003"
+msgid "Clean cache and downloaded packages"
+msgstr ""
+
+msgctxt "#30004"
+msgid "Clean thumbnails"
+msgstr ""
+
+msgctxt "#30005"
+msgid "Light mode ON (for slow devices)"
+msgstr ""
+
+msgctxt "#30006"
+msgid "Light mode OFF (restore my settings)"
+msgstr ""
+
+msgctxt "#30007"
+msgid "Back up my settings"
+msgstr ""
+
+msgctxt "#30008"
+msgid "Restore a backup"
+msgstr ""
+
+msgctxt "#30009"
+msgid "Settings (automatic cleaning)"
+msgstr ""
+
+msgctxt "#30101"
+msgid "Deletes temporary files and downloaded add-on packages. Safe: nothing you use is lost."
+msgstr ""
+
+msgctxt "#30102"
+msgid "Shows free space and how much each part uses."
+msgstr ""
+
+msgctxt "#30103"
+msgid "Same as the quick clean."
+msgstr ""
+
+msgctxt "#30104"
+msgid "Deletes the saved posters and covers. They are downloaded again when needed (the first browse is slower)."
+msgstr ""
+
+msgctxt "#30105"
+msgid "Turns off what a weak device does not need: network announcements, UI sounds, screensaver, visualisations, startup library updates. Your previous values are saved."
+msgstr ""
+
+msgctxt "#30106"
+msgid "Puts back the settings you had before the light mode."
+msgstr ""
+
+msgctxt "#30107"
+msgid "Saves sources, favourites, key settings and add-on settings in a zip file."
+msgstr ""
+
+msgctxt "#30108"
+msgid "Restores a zip made with this add-on."
+msgstr ""
+
+msgctxt "#30201"
+msgid "Done! Freed %s (%d files)."
+msgstr ""
+
+msgctxt "#30210"
+msgid "Free space"
+msgstr ""
+
+msgctxt "#30211"
+msgid "Temporary files"
+msgstr ""
+
+msgctxt "#30212"
+msgid "Downloaded packages"
+msgstr ""
+
+msgctxt "#30213"
+msgid "Thumbnails"
+msgstr ""
+
+msgctxt "#30214"
+msgid "Add-on data and settings"
+msgstr ""
+
+msgctxt "#30215"
+msgid "Tip: if the free space is below 500 MB, clean the thumbnails too."
+msgstr ""
+
+msgctxt "#30220"
+msgid "Delete all saved thumbnails? They will be downloaded again when needed."
+msgstr ""
+
+msgctxt "#30221"
+msgid "Thumbnails deleted: %s freed."
+msgstr ""
+
+msgctxt "#30222"
+msgid "Restart now to finish? (recommended)"
+msgstr ""
+
+msgctxt "#30230"
+msgid "Apply the light configuration? Your current values are saved and you can restore them any time."
+msgstr ""
+
+msgctxt "#30231"
+msgid "Light mode on: %d settings changed."
+msgstr ""
+
+msgctxt "#30240"
+msgid "No saved settings found: the light mode was not turned on from here."
+msgstr ""
+
+msgctxt "#30241"
+msgid "Settings restored: %d."
+msgstr ""
+
+msgctxt "#30250"
+msgid "Choose the folder where to save the backup"
+msgstr ""
+
+msgctxt "#30251"
+msgid "Backup created (%d files):\n%s"
+msgstr ""
+
+msgctxt "#30252"
+msgid "Please choose a folder or file on this device (network locations are not supported)."
+msgstr ""
+
+msgctxt "#30260"
+msgid "Choose the backup zip"
+msgstr ""
+
+msgctxt "#30261"
+msgid "Restoring replaces your current settings and sources. Continue?"
+msgstr ""
+
+msgctxt "#30262"
+msgid "Restore failed: %s"
+msgstr ""
+
+msgctxt "#30263"
+msgid "Restored %d files. Restart now to apply?"
+msgstr ""
+
+msgctxt "#30270"
+msgid "Automatic cleaning: freed %s"
+msgstr ""
+
+msgctxt "#30300"
+msgid "Automatic cleaning"
+msgstr ""
+
+msgctxt "#30301"
+msgid "Schedule"
+msgstr ""
+
+msgctxt "#30302"
+msgid "Clean by itself"
+msgstr ""
+
+msgctxt "#30303"
+msgid "Every (days)"
+msgstr ""
+
+msgctxt "#30304"
+msgid "Last cleaning (internal)"
+msgstr ""
+
