@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<addons>
+<addon id="plugin.video.dodistream" name="DodiStream" version="1.0.0" provider-name="Adry Doditech">
+  <requires>
+    <import addon="xbmc.python" version="3.0.0"/>
+    <import addon="inputstream.adaptive" optional="true"/>
+  </requires>
+  <extension point="xbmc.python.pluginsource" library="main.py">
+    <provides>video</provides>
+  </extension>
+  <extension point="xbmc.addon.metadata">
+    <summary lang="it_IT">TV italiana in chiaro, firmata Adry Doditech</summary>
+    <description lang="it_IT">Dirette TV in chiaro divise per categoria, con ricerca e canali recenti. L'add-on non ospita contenuti: rimanda a flussi di terzi, che possono cambiare o avere limiti geografici.</description>
+    <license>GPL-3.0-or-later</license>
+    <platform>all</platform>
+    <assets><icon>icon.png</icon><fanart>fanart.jpg</fanart></assets>
+  </extension>
+</addon>
+<addon id="repository.adrydoditech" name="Adry Doditech Repository" version="1.0.0" provider-name="Adry Doditech">
+  <extension point="xbmc.addon.repository" name="Adry Doditech Repository">
+    <dir>
+      <info compressed="false">https://raw.githubusercontent.com/doditech83/KODI/main/zips/addons.xml</info>
+      <checksum>https://raw.githubusercontent.com/doditech83/KODI/main/zips/addons.xml.md5</checksum>
+      <datadir zip="true">https://raw.githubusercontent.com/doditech83/KODI/main/zips/</datadir>
+    </dir>
+  </extension>
+  <extension point="xbmc.addon.metadata">
+    <summary lang="it_IT">Repository ufficiale Adry Doditech</summary>
+    <description lang="it_IT">Installa e aggiorna gli add-on di Adry Doditech.</description>
+    <platform>all</platform>
+    <assets><icon>icon.png</icon></assets>
+  </extension>
+</addon>
+</addons>
