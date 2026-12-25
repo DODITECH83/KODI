@@ -1,5 +1,28 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <addons>
+<addon id="plugin.program.dodiboost" name="DoDi Boost" version="1.0.0" provider-name="Adry Doditech">
+  <requires>
+    <import addon="xbmc.python" version="3.0.0"/>
+  </requires>
+  <extension point="xbmc.python.pluginsource" library="default.py">
+    <provides>executable</provides>
+  </extension>
+  <extension point="xbmc.service" library="service.py" start="login"/>
+  <extension point="xbmc.addon.metadata">
+    <summary lang="it_IT">Pulizia, modalita' leggera e backup per Kodi e DMC</summary>
+    <summary lang="en_GB">Cleaning, light mode and backup for Kodi and DMC</summary>
+    <description lang="it_IT">DoDi Boost libera spazio (cache, miniature, pacchetti scaricati), applica con un tasto una configurazione leggera per i dispositivi lenti come la Fire TV Stick (e la annulla quando vuoi) e fa il backup e il ripristino delle tue impostazioni. Puo' anche pulire da solo ogni tot giorni.</description>
+    <description lang="en_GB">DoDi Boost frees space (cache, thumbnails, downloaded packages), applies a light configuration for slow devices such as the Fire TV Stick with one button (and undoes it any time), and backs up and restores your settings. It can also clean by itself every few days.</description>
+    <platform>all</platform>
+    <license>GPL-2.0-or-later</license>
+    <source>https://github.com/DODITECH83/dodi-media-center</source>
+    <assets>
+      <icon>icon.png</icon>
+      <fanart>fanart.jpg</fanart>
+    </assets>
+    <news>1.0.0: prima versione.</news>
+  </extension>
+</addon>
 <addon id="plugin.video.dodistream" name="DodiStream" version="1.0.0" provider-name="Adry Doditech">
   <requires>
     <import addon="xbmc.python" version="3.0.0"/>
@@ -19,9 +42,9 @@
 <addon id="repository.adrydoditech" name="Adry Doditech Repository" version="1.0.0" provider-name="Adry Doditech">
   <extension point="xbmc.addon.repository" name="Adry Doditech Repository">
     <dir>
-      <info compressed="false">https://raw.githubusercontent.com/doditech83/KODI/main/zips/addons.xml</info>
-      <checksum>https://raw.githubusercontent.com/doditech83/KODI/main/zips/addons.xml.md5</checksum>
-      <datadir zip="true">https://raw.githubusercontent.com/doditech83/KODI/main/zips/</datadir>
+      <info compressed="false">https://raw.githubusercontent.com/DODITECH83/KODI/main/zips/addons.xml</info>
+      <checksum>https://raw.githubusercontent.com/DODITECH83/KODI/main/zips/addons.xml.md5</checksum>
+      <datadir zip="true">https://raw.githubusercontent.com/DODITECH83/KODI/main/zips/</datadir>
     </dir>
   </extension>
   <extension point="xbmc.addon.metadata">
