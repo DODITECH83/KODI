@@ -1,0 +1,10 @@
+msgid ""
+msgstr ""
+
+msgctxt "#30001"
+msgid "Update channel list from GitHub"
+msgstr ""
+
+msgctxt "#30002"
+msgid "Use InputStream Adaptive"
+msgstr ""

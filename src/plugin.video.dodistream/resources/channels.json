@@ -1,0 +1,492 @@
+[
+ {
+  "n": 1,
+  "name": "Rai 1",
+  "cat": "Nazionali",
+  "logo": "https://cdn.jsdelivr.net/gh/Tundrak/IPTV-Italia/logos/rai1.png",
+  "url": "https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=2606803&output=7&forceUserAgent=rainet/4.0.5"
+ },
+ {
+  "n": 2,
+  "name": "Rai 2",
+  "cat": "Nazionali",
+  "logo": "https://cdn.jsdelivr.net/gh/Tundrak/IPTV-Italia/logos/rai2.png",
+  "url": "https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=308718&output=7&forceUserAgent=rainet/4.0.5"
+ },
+ {
+  "n": 3,
+  "name": "Rai 3",
+  "cat": "Nazionali",
+  "logo": "https://cdn.jsdelivr.net/gh/Tundrak/IPTV-Italia/logos/rai3.png",
+  "url": "https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=308709&output=7&forceUserAgent=rainet/4.0.5"
+ },
+ {
+  "n": 4,
+  "name": "Rete 4",
+  "cat": "Nazionali",
+  "logo": "https://cdn.jsdelivr.net/gh/Tundrak/IPTV-Italia/logos/rete4.png",
+  "url": "https://live02-seg.msf.cdn.mediaset.net/live/ch-r4/r4-clr.isml/index.m3u8"
+ },
+ {
+  "n": 5,
+  "name": "Canale 5",
+  "cat": "Nazionali",
+  "logo": "https://cdn.jsdelivr.net/gh/Tundrak/IPTV-Italia/logos/canale5.png",
+  "url": "https://live02-seg.msf.cdn.mediaset.net/live/ch-c5/c5-clr.isml/index.m3u8"
+ },
+ {
+  "n": 6,
+  "name": "Italia 1",
+  "cat": "Nazionali",
+  "logo": "https://cdn.jsdelivr.net/gh/Tundrak/IPTV-Italia/logos/italia1.png",
+  "url": "https://live02-seg.msf.cdn.mediaset.net/live/ch-i1/i1-clr.isml/index.m3u8"
+ },
+ {
+  "n": 7,
+  "name": "LA7",
+  "cat": "Nazionali",
+  "logo": "https://cdn.jsdelivr.net/gh/Tundrak/IPTV-Italia/logos/la7.png",
+  "url": "https://d1chghleocc9sm.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-evfku205gqrtf/Live.m3u8"
+ },
+ {
+  "n": 8,
+  "name": "TV8",
+  "cat": "Nazionali",
+  "logo": "https://cdn.jsdelivr.net/gh/Tundrak/IPTV-Italia/logos/tv8.png",
+  "url": "https://hlslive-web-gcdn-skycdn-it.akamaized.net/TACT/11223/tv8web/master.m3u8?hdnts=st=1764666351~exp=1829466206~acl=/*~hmac=b0e9165b6c55027903ad103c8219f363d8765eb300c0d9a339e9767fc3509556"
+ },
+ {
+  "n": 9,
+  "name": "NOVE",
+  "cat": "Nazionali",
+  "logo": "https://cdn.jsdelivr.net/gh/Tundrak/IPTV-Italia/logos/nove.png",
+  "url": "https://d31mw7o1gs0dap.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-y5pbi2sq9r609/NOVE_IT.m3u8"
+ },
+ {
+  "n": 20,
+  "name": "20 Mediaset",
+  "cat": "Nazionali",
+  "logo": "https://cdn.jsdelivr.net/gh/Tundrak/IPTV-Italia/logos/20mediaset.png",
+  "url": "https://live02-seg.msf.cdn.mediaset.net/live/ch-lb/lb-clr.isml/index.m3u8"
+ },
+ {
+  "n": 21,
+  "name": "Rai 4",
+  "cat": "Nazionali",
+  "logo": "https://cdn.jsdelivr.net/gh/Tundrak/IPTV-Italia/logos/rai4.png",
+  "url": "https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=746966&output=7&forceUserAgent=rainet/4.0.5"
+ },
+ {
+  "n": 22,
+  "name": "Iris",
+  "cat": "Nazionali",
+  "logo": "https://cdn.jsdelivr.net/gh/Tundrak/IPTV-Italia/logos/iris.png",
+  "url": "https://live02-seg.msf.cdn.mediaset.net/live/ch-ki/ki-clr.isml/index.m3u8"
+ },
+ {
+  "n": 23,
+  "name": "Rai 5",
+  "cat": "Nazionali",
+  "logo": "https://cdn.jsdelivr.net/gh/Tundrak/IPTV-Italia/logos/rai5.png",
+  "url": "https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=395276&output=7&forceUserAgent=rainet/4.0.5"
+ },
+ {
+  "n": 24,
+  "name": "Rai Movie",
+  "cat": "Nazionali",
+  "logo": "https://cdn.jsdelivr.net/gh/Tundrak/IPTV-Italia/logos/raimovie.png",
+  "url": "https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=747002&output=7&forceUserAgent=rainet/4.0.5"
+ },
+ {
+  "n": 25,
+  "name": "Rai Premium",
+  "cat": "Nazionali",
+  "logo": "https://cdn.jsdelivr.net/gh/Tundrak/IPTV-Italia/logos/raipremium.png",
+  "url": "https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=746992&output=7&forceUserAgent=rainet/4.0.5"
+ },
+ {
+  "n": 26,
+  "name": "Cielo",
+  "cat": "Nazionali",
+  "logo": "https://cdn.jsdelivr.net/gh/Tundrak/IPTV-Italia/logos/cielo.png",
+  "url": "https://hlslive-web-gcdn-skycdn-it.akamaized.net/TACT/11219/cieloweb/master.m3u8?hdnts=st=1764666351~exp=1829466206~acl=/*~hmac=b0e9165b6c55027903ad103c8219f363d8765eb300c0d9a339e9767fc3509556"
+ },
+ {
+  "n": 27,
+  "name": "Twenty Seven",
+  "cat": "Nazionali",
+  "logo": "https://cdn.jsdelivr.net/gh/Tundrak/IPTV-Italia/logos/twentyseven.png",
+  "url": "https://live02-seg.msf.cdn.mediaset.net/live/ch-ts/ts-clr.isml/index.m3u8"
+ },
+ {
+  "n": 28,
+  "name": "TV2000",
+  "cat": "Nazionali",
+  "logo": "https://cdn.jsdelivr.net/gh/Tundrak/IPTV-Italia/logos/tv2000.png",
+  "url": "https://hls-live-tv2000.akamaized.net/hls/live/2028510/tv2000/master.m3u8"
+ },
+ {
+  "n": 30,
+  "name": "La 5",
+  "cat": "Nazionali",
+  "logo": "https://cdn.jsdelivr.net/gh/Tundrak/IPTV-Italia/logos/la5.png",
+  "url": "https://live02-seg.msf.cdn.mediaset.net/live/ch-ka/ka-clr.isml/index.m3u8"
+ },
+ {
+  "n": 31,
+  "name": "Real Time",
+  "cat": "Nazionali",
+  "logo": "https://cdn.jsdelivr.net/gh/Tundrak/IPTV-Italia/logos/realtime.png",
+  "url": "https://d3562mgijzx0zq.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-kizqtzpvvl3i8/Realtime_IT.m3u8"
+ },
+ {
+  "n": 32,
+  "name": "QVC",
+  "cat": "Nazionali",
+  "logo": "https://cdn.jsdelivr.net/gh/Tundrak/IPTV-Italia/logos/qvc.png",
+  "url": "https://qrg.akamaized.net/hls/live/2017383/lsqvc1it/master.m3u8"
+ },
+ {
+  "n": 33,
+  "name": "Food Network",
+  "cat": "Nazionali",
+  "logo": "https://cdn.jsdelivr.net/gh/Tundrak/IPTV-Italia/logos/foodnetwork.png",
+  "url": "https://dk3okdd5036kz.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-o4pw0nc02sthz/Foodnetwork_IT.m3u8"
+ },
+ {
+  "n": 34,
+  "name": "Cine34",
+  "cat": "Nazionali",
+  "logo": "https://cdn.jsdelivr.net/gh/Tundrak/IPTV-Italia/logos/cine34.png",
+  "url": "https://live02-seg.msf.cdn.mediaset.net/live/ch-b6/b6-clr.isml/index.m3u8"
+ },
+ {
+  "n": 35,
+  "name": "Focus",
+  "cat": "Nazionali",
+  "logo": "https://cdn.jsdelivr.net/gh/Tundrak/IPTV-Italia/logos/focus.png",
+  "url": "https://live02-seg.msf.cdn.mediaset.net/live/ch-fu/fu-clr.isml/index.m3u8"
+ },
+ {
+  "n": 36,
+  "name": "RTL 102.5",
+  "cat": "Musicali",
+  "logo": "https://cdn.jsdelivr.net/gh/Tundrak/IPTV-Italia/logos/rtl1025tv.png",
+  "url": "https://dd782ed59e2a4e86aabf6fc508674b59.msvdn.net/live/S97044836/tbbP8T1ZRPBL/playlist.m3u8"
+ },
+ {
+  "n": 37,
+  "name": "Warner TV",
+  "cat": "Nazionali",
+  "logo": "https://cdn.jsdelivr.net/gh/Tundrak/IPTV-Italia/logos/warnertv.png",
+  "url": "https://d24aqelmrau4kx.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-l1oas691aj7p2/WBTV_IT.m3u8"
+ },
+ {
+  "n": 38,
+  "name": "Giallo",
+  "cat": "Nazionali",
+  "logo": "https://cdn.jsdelivr.net/gh/Tundrak/IPTV-Italia/logos/giallo.png",
+  "url": "https://d9fqo6nfqlv2h.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-ulukbrgm1n3yb/Giallo_IT.m3u8"
+ },
+ {
+  "n": 39,
+  "name": "Top Crime",
+  "cat": "Nazionali",
+  "logo": "https://cdn.jsdelivr.net/gh/Tundrak/IPTV-Italia/logos/topcrime.png",
+  "url": "https://live02-seg.msf.cdn.mediaset.net/live/ch-lt/lt-clr.isml/index.m3u8"
+ },
+ {
+  "n": 40,
+  "name": "Boing",
+  "cat": "Bambini",
+  "logo": "https://cdn.jsdelivr.net/gh/Tundrak/IPTV-Italia/logos/boing.png",
+  "url": "https://live02-seg.msf.cdn.mediaset.net/live/ch-kb/kb-clr.isml/index.m3u8"
+ },
+ {
+  "n": 41,
+  "name": "K2",
+  "cat": "Bambini",
+  "logo": "https://cdn.jsdelivr.net/gh/Tundrak/IPTV-Italia/logos/k2.png",
+  "url": "https://d1pmpe0hs35ka5.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-39hsskpppgf72/K2_IT.m3u8"
+ },
+ {
+  "n": 42,
+  "name": "Rai Gulp",
+  "cat": "Bambini",
+  "logo": "https://cdn.jsdelivr.net/gh/Tundrak/IPTV-Italia/logos/raigulp.png",
+  "url": "https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=746953&output=7&forceUserAgent=rainet/4.0.5"
+ },
+ {
+  "n": 43,
+  "name": "Rai Yoyo",
+  "cat": "Bambini",
+  "logo": "https://cdn.jsdelivr.net/gh/Tundrak/IPTV-Italia/logos/raiyoyo.png",
+  "url": "https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=746899&output=7&forceUserAgent=rainet/4.0.5"
+ },
+ {
+  "n": 44,
+  "name": "Frisbee",
+  "cat": "Bambini",
+  "logo": "https://cdn.jsdelivr.net/gh/Tundrak/IPTV-Italia/logos/frisbee.png",
+  "url": "https://d6m7lubks416z.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-zmbstsedxme9s/Frisbee_IT.m3u8"
+ },
+ {
+  "n": 46,
+  "name": "Cartoonito",
+  "cat": "Bambini",
+  "logo": "https://cdn.jsdelivr.net/gh/Tundrak/IPTV-Italia/logos/cartoonito.png",
+  "url": "https://live02-seg.msf.cdn.mediaset.net/live/ch-la/la-clr.isml/index.m3u8"
+ },
+ {
+  "n": 47,
+  "name": "Super!",
+  "cat": "Bambini",
+  "logo": "https://cdn.jsdelivr.net/gh/Tundrak/IPTV-Italia/logos/super.png",
+  "url": "https://495c5a85d9074f29acffeaea9e0215eb.msvdn.net/super/super_main/super_main_hbbtv/playlist.m3u8"
+ },
+ {
+  "n": 48,
+  "name": "Rai News 24",
+  "cat": "Notizie",
+  "logo": "https://cdn.jsdelivr.net/gh/Tundrak/IPTV-Italia/logos/rainews24.png",
+  "url": "https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=1&output=7&forceUserAgent=rainet/4.0.5"
+ },
+ {
+  "n": 49,
+  "name": "Italia 2",
+  "cat": "Nazionali",
+  "logo": "https://cdn.jsdelivr.net/gh/Tundrak/IPTV-Italia/logos/italia2.png",
+  "url": "https://live02-seg.msf.cdn.mediaset.net/live/ch-i2/i2-clr.isml/index.m3u8"
+ },
+ {
+  "n": 50,
+  "name": "Sky TG24",
+  "cat": "Notizie",
+  "logo": "https://cdn.jsdelivr.net/gh/Tundrak/IPTV-Italia/logos/skytg24.png",
+  "url": "https://hlslive-web-gcdn-skycdn-it.akamaized.net/TACT/12221/web/master.m3u8?hdnts=st=1764666351~exp=1829466206~acl=/*~hmac=b0e9165b6c55027903ad103c8219f363d8765eb300c0d9a339e9767fc3509556"
+ },
+ {
+  "n": 51,
+  "name": "TGCOM 24",
+  "cat": "Notizie",
+  "logo": "https://cdn.jsdelivr.net/gh/Tundrak/IPTV-Italia/logos/tgcom24.png",
+  "url": "https://live02-seg.msf.cdn.mediaset.net/live/ch-kf/kf-clr.isml/index.m3u8"
+ },
+ {
+  "n": 52,
+  "name": "DMAX",
+  "cat": "Nazionali",
+  "logo": "https://cdn.jsdelivr.net/gh/Tundrak/IPTV-Italia/logos/dmax.png",
+  "url": "https://d2j2nqgg7bzth.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-02k1gv1j0ufwn/DMAX_IT.m3u8"
+ },
+ {
+  "n": 54,
+  "name": "Rai Storia",
+  "cat": "Nazionali",
+  "logo": "https://cdn.jsdelivr.net/gh/Tundrak/IPTV-Italia/logos/raistoria.png",
+  "url": "https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=746990&output=7&forceUserAgent=rainet/4.0.5"
+ },
+ {
+  "n": 55,
+  "name": "Mediaset Extra",
+  "cat": "Nazionali",
+  "logo": "https://cdn.jsdelivr.net/gh/Tundrak/IPTV-Italia/logos/mediasetextra.png",
+  "url": "https://live02-seg.msf.cdn.mediaset.net/live/ch-kq/kq-clr.isml/index.m3u8"
+ },
+ {
+  "n": 56,
+  "name": "HGTV",
+  "cat": "Nazionali",
+  "logo": "https://cdn.jsdelivr.net/gh/Tundrak/IPTV-Italia/logos/homegardentv.png",
+  "url": "https://d1tidto9vz737l.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-joaw4f4kh2en1/HGTV_IT.m3u8"
+ },
+ {
+  "n": 57,
+  "name": "Rai Scuola",
+  "cat": "Nazionali",
+  "logo": "https://cdn.jsdelivr.net/gh/Tundrak/IPTV-Italia/logos/raiscuola.png",
+  "url": "https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=747011&output=7&forceUserAgent=rainet/4.0.5"
+ },
+ {
+  "n": 58,
+  "name": "Rai Sport+HD",
+  "cat": "Sportivi",
+  "logo": "https://cdn.jsdelivr.net/gh/Tundrak/IPTV-Italia/logos/raisport+hd.png",
+  "url": "https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=358025&output=7&forceUserAgent=rainet/4.0.5"
+ },
+ {
+  "n": 59,
+  "name": "Motor Trend",
+  "cat": "Nazionali",
+  "logo": "https://cdn.jsdelivr.net/gh/Tundrak/IPTV-Italia/logos/motortrend.png",
+  "url": "https://d205m6k582pec4.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-asg5puyzdtnqu/Motortrend_IT.m3u8"
+ },
+ {
+  "n": 60,
+  "name": "Sportitalia",
+  "cat": "Sportivi",
+  "logo": "https://cdn.jsdelivr.net/gh/Tundrak/IPTV-Italia/logos/sportitalia.png",
+  "url": "https://sportsitalia-samsungitaly.amagi.tv/playlist.m3u8"
+ },
+ {
+  "n": 62,
+  "name": "Donna TV",
+  "cat": "Nazionali",
+  "logo": "https://cdn.jsdelivr.net/gh/Tundrak/IPTV-Italia/logos/donnatv.png",
+  "url": "https://sportitaliaamd.akamaized.net/live/Donna_TV/hls/42EB42E58EA44362045EFEA804E3FCF0DB33C481/index.m3u8"
+ },
+ {
+  "n": 64,
+  "name": "Supertennis",
+  "cat": "Sportivi",
+  "logo": "https://cdn.jsdelivr.net/gh/Tundrak/IPTV-Italia/logos/supertennis.png",
+  "url": "https://live-embed.supertennix.hiway.media/restreamer/supertennix_client/gpu-a-c0-16/restreamer/outgest/aa3673f1-e178-44a9-a947-ef41db73211a/manifest.m3u8"
+ },
+ {
+  "n": 65,
+  "name": "ALMA TV",
+  "cat": "Nazionali",
+  "logo": "https://cdn.jsdelivr.net/gh/Tundrak/IPTV-Italia/logos/almatv.png",
+  "url": "https://streaming.softwarecreation.it/AlmaTv/AlmaTv/playlist.m3u8"
+ },
+ {
+  "n": 66,
+  "name": "Radio 105 TV",
+  "cat": "Musicali",
+  "logo": "https://cdn.jsdelivr.net/gh/Tundrak/IPTV-Italia/logos/radio105tv.png",
+  "url": "https://live02-seg.msr.cdn.mediaset.net/live/ch-ec/ec-clr.isml/index.m3u8"
+ },
+ {
+  "n": 67,
+  "name": "R101 TV",
+  "cat": "Musicali",
+  "logo": "https://cdn.jsdelivr.net/gh/Tundrak/IPTV-Italia/logos/r101tv.png",
+  "url": "https://live02-seg.msr.cdn.mediaset.net/live/ch-er/er-clr.isml/index.m3u8"
+ },
+ {
+  "n": 68,
+  "name": "BOM CHANNEL",
+  "cat": "Nazionali",
+  "logo": "https://cdn.jsdelivr.net/gh/Tundrak/IPTV-Italia/logos/bomchannel.png",
+  "url": "https://5f22d76e220e1.streamlock.net/canale6/canale6/playlist.m3u8"
+ },
+ {
+  "n": 69,
+  "name": "Deejay TV",
+  "cat": "Musicali",
+  "logo": "https://cdn.jsdelivr.net/gh/Tundrak/IPTV-Italia/logos/deejaytv.png",
+  "url": "https://4c4b867c89244861ac216426883d1ad0.msvdn.net/live/S85984808/sMO0tz9Sr2Rk/playlist.m3u8"
+ },
+ {
+  "n": 70,
+  "name": "RadioItalia TV",
+  "cat": "Musicali",
+  "logo": "https://cdn.jsdelivr.net/gh/Tundrak/IPTV-Italia/logos/radioitaliatv.png",
+  "url": "https://radioitaliatv.akamaized.net/hls/live/2093117/RadioitaliaTV/master.m3u8"
+ },
+ {
+  "n": 101,
+  "name": "Rai 4K",
+  "cat": "Nazionali",
+  "logo": "https://cdn.jsdelivr.net/gh/Tundrak/IPTV-Italia/logos/rai4k.png",
+  "url": "https://raievent10-elem-live.akamaized.net/hls/live/619189/raievent10/raievent10/playlist.m3u8"
+ },
+ {
+  "n": 145,
+  "name": "Padre Pio TV",
+  "cat": "Nazionali",
+  "logo": "https://cdn.jsdelivr.net/gh/Tundrak/IPTV-Italia/logos/padrepiotv.png",
+  "url": "https://600f07e114306.streamlock.net/PadrePioTV/livestream/playlist.m3u8"
+ },
+ {
+  "n": 158,
+  "name": "Radio Kiss Kiss TV",
+  "cat": "Musicali",
+  "logo": "https://cdn.jsdelivr.net/gh/Tundrak/IPTV-Italia/logos/radiokisskisstv.png",
+  "url": "https://kk.fluid.stream/KKMulti/smil:KissKissTV.smil/playlist.m3u8"
+ },
+ {
+  "n": 202,
+  "name": "Rai Radio 2 Visual",
+  "cat": "Musicali",
+  "logo": "https://cdn.jsdelivr.net/gh/Tundrak/IPTV-Italia/logos/rairadio2visual.png",
+  "url": "https://mediapolis.rai.it/relinker/relinkerServlet.htm?cont=5674080&output=7&forceUserAgent=rainet/4.0.5"
+ },
+ {
+  "n": 233,
+  "name": "RTL 102.5 News",
+  "cat": "Musicali",
+  "logo": "https://cdn.jsdelivr.net/gh/Tundrak/IPTV-Italia/logos/rtl1025tv.png",
+  "url": "https://dd782ed59e2a4e86aabf6fc508674b59.msvdn.net/live/S38122967/2lyQRIAAGgRR/playlist_video.m3u8"
+ },
+ {
+  "n": 257,
+  "name": "Virgin Radio TV",
+  "cat": "Musicali",
+  "logo": "https://cdn.jsdelivr.net/gh/Tundrak/IPTV-Italia/logos/virginradiotv.png",
+  "url": "https://live02-seg.msr.cdn.mediaset.net/live/ch-ew/ew-clr.isml/index.m3u8"
+ },
+ {
+  "n": 258,
+  "name": "RadioFreccia",
+  "cat": "Musicali",
+  "logo": "https://cdn.jsdelivr.net/gh/Tundrak/IPTV-Italia/logos/radiofrecciatv.png",
+  "url": "https://dd782ed59e2a4e86aabf6fc508674b59.msvdn.net/live/S3160845/0tuSetc8UFkF/playlist_video.m3u8"
+ },
+ {
+  "n": 262,
+  "name": "Byoblu",
+  "cat": "Notizie",
+  "logo": "https://cdn.jsdelivr.net/gh/Tundrak/IPTV-Italia/logos/byoblu.png",
+  "url": "https://09bd1346f7a44cc9ac230cc1cb22ca4f.msvdn.net/live/S39249178/EnTK3KeeN1Eg/playlist.m3u8"
+ },
+ {
+  "n": 265,
+  "name": "RDS Social TV",
+  "cat": "Musicali",
+  "logo": "https://cdn.jsdelivr.net/gh/Tundrak/IPTV-Italia/logos/rdssocialtv.png",
+  "url": "https://stream.rdstv.radio/index.m3u8"
+ },
+ {
+  "n": 266,
+  "name": "Radio Zeta TV",
+  "cat": "Musicali",
+  "logo": "https://cdn.jsdelivr.net/gh/Tundrak/IPTV-Italia/logos/radiozetatv.png",
+  "url": "https://dd782ed59e2a4e86aabf6fc508674b59.msvdn.net/live/S9346184/XEx1LqlYbNic/playlist_video.m3u8"
+ },
+ {
+  "n": 713,
+  "name": "Radio Capital TV",
+  "cat": "Musicali",
+  "logo": "https://cdn.jsdelivr.net/gh/Tundrak/IPTV-Italia/logos/radiocapitaltv.png",
+  "url": "https://4c4b867c89244861ac216426883d1ad0.msvdn.net/live/S35394734/Z6U2wGoDYANk/playlist.m3u8"
+ },
+ {
+  "n": 715,
+  "name": "M2O TV",
+  "cat": "Musicali",
+  "logo": "https://cdn.jsdelivr.net/gh/Tundrak/IPTV-Italia/logos/radiom2otv.png",
+  "url": "https://4c4b867c89244861ac216426883d1ad0.msvdn.net/live/S62628868/uhdWBlkC1AoO/playlist.m3u8"
+ },
+ {
+  "n": 772,
+  "name": "Radio Montecarlo TV",
+  "cat": "Musicali",
+  "logo": "https://cdn.jsdelivr.net/gh/Tundrak/IPTV-Italia/logos/radiomontecarlotv.png",
+  "url": "https://live02-seg.msr.cdn.mediaset.net/live/ch-bb/bb-clr.isml/index.m3u8"
+ },
+ {
+  "n": 831,
+  "name": "RTV San Marino",
+  "cat": "Nazionali",
+  "logo": "https://cdn.jsdelivr.net/gh/Tundrak/IPTV-Italia/logos/rtvsanmarino.png",
+  "url": "https://d2hrvno5bw6tg2.cloudfront.net/smrtv-ch01/_definst_/smil:ch-01.smil/chunklist_b2192000_slita.m3u8"
+ },
+ {
+  "n": 899,
+  "name": "Radio TV Serie A",
+  "cat": "Sportivi",
+  "logo": "https://cdn.jsdelivr.net/gh/Tundrak/IPTV-Italia/logos/radiotvseriea.png",
+  "url": "https://stream.radioseriea.com/50773f0d0070476a8612d9984c6059d8/index.m3u8"
+ }
+]
