@@ -1,0 +1,50 @@
+
+name: Costruisci repository
+ 
+# Si avvia da solo quando aggiungi o cambi qualcosa dentro la cartella "src".
+# Rigenera zips/, addons.xml e addons.xml.md5 con build.py.
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'src/**'
+  workflow_dispatch:
+ 
+permissions:
+  contents: write
+  pages: write
+ 
+concurrency:
+  group: costruisci-repository
+  cancel-in-progress: false
+ 
+jobs:
+  costruisci:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+ 
+      - name: Costruisci zip, addons.xml e md5
+        run: python3 build.py DODITECH83 KODI
+ 
+      - name: Salva il risultato
+        run: |
+          git config user.name "DoDi repository bot"
+          git config user.email "dodi-repository-bot@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Nessuna modifica da salvare."
+          else
+            git commit -m "Repository ricostruito"
+            git push
+          fi
+ 
+      - name: Aggiorna il sito
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${{ github.repository }}/pages/builds" || echo "Il sito si aggiornera' da solo."
+ 
+      - name: Riepilogo
+        run: |
+          echo '### Add-on nel repository' >> "$GITHUB_STEP_SUMMARY"
+          grep -o '<addon id="[^"]*"[^>]*version="[^"]*"' zips/addons.xml | sed 's/<addon id="//' >> "$GITHUB_STEP_SUMMARY" || true
