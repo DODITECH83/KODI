@@ -1,0 +1,178 @@
+# Stasera in TV - Adry Doditech
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: it_IT\n"
+
+msgctxt "#30001"
+msgid "On air now"
+msgstr "Adesso in onda"
+
+msgctxt "#30002"
+msgid "Tonight in prime time"
+msgstr "Stasera in prima serata"
+
+msgctxt "#30003"
+msgid "By time slot"
+msgstr "Per fascia oraria"
+
+msgctxt "#30004"
+msgid "By genre"
+msgstr "Per genere"
+
+msgctxt "#30005"
+msgid "Channels"
+msgstr "Canali"
+
+msgctxt "#30006"
+msgid "Search a programme"
+msgstr "Cerca un programma"
+
+msgctxt "#30007"
+msgid "Update the guide now"
+msgstr "Aggiorna la guida"
+
+msgctxt "#30008"
+msgid "Settings"
+msgstr "Impostazioni"
+
+msgctxt "#30011"
+msgid "Morning"
+msgstr "Mattina"
+
+msgctxt "#30012"
+msgid "Afternoon"
+msgstr "Pomeriggio"
+
+msgctxt "#30013"
+msgid "Evening"
+msgstr "Sera"
+
+msgctxt "#30014"
+msgid "Night"
+msgstr "Notte"
+
+msgctxt "#30021"
+msgid "Movies"
+msgstr "Film"
+
+msgctxt "#30022"
+msgid "Series"
+msgstr "Serie TV"
+
+msgctxt "#30023"
+msgid "News"
+msgstr "Notizie"
+
+msgctxt "#30024"
+msgid "Sport"
+msgstr "Sport"
+
+msgctxt "#30025"
+msgid "Documentaries"
+msgstr "Documentari"
+
+msgctxt "#30026"
+msgid "Kids"
+msgstr "Bambini"
+
+msgctxt "#30027"
+msgid "Entertainment"
+msgstr "Intrattenimento"
+
+msgctxt "#30100"
+msgid "General"
+msgstr "Generali"
+
+msgctxt "#30101"
+msgid "Guide"
+msgstr "Guida"
+
+msgctxt "#30110"
+msgid "Address of the TV guide file"
+msgstr "Indirizzo del file della guida TV"
+
+msgctxt "#30111"
+msgid "Refresh the guide every (hours)"
+msgstr "Aggiorna la guida ogni (ore)"
+
+msgctxt "#30112"
+msgid "Remind me before the start (minutes)"
+msgstr "Avvisami prima dell'inizio (minuti)"
+
+msgctxt "#30120"
+msgid "Playback"
+msgstr "Riproduzione"
+
+msgctxt "#30121"
+msgid "Opening a channel"
+msgstr "Apertura del canale"
+
+msgctxt "#30122"
+msgid "Open channels with"
+msgstr "Apri i canali con"
+
+msgctxt "#30123"
+msgid "Stasera in TV (built-in)"
+msgstr "Stasera in TV (integrato)"
+
+msgctxt "#30124"
+msgid "DoDiStream"
+msgstr "DoDiStream"
+
+msgctxt "#30125"
+msgid "DoDiStream address (use {name} or {id})"
+msgstr "Indirizzo DoDiStream (usa {name} oppure {id})"
+
+msgctxt "#30401"
+msgid "tomorrow"
+msgstr "domani"
+
+msgctxt "#30402"
+msgid "later"
+msgstr "dopo"
+
+msgctxt "#30410"
+msgid "Next:"
+msgstr "Poi:"
+
+msgctxt "#30420"
+msgid "Remind me"
+msgstr "Ricordami"
+
+msgctxt "#30421"
+msgid "Stasera in TV"
+msgstr "Stasera in TV"
+
+msgctxt "#30422"
+msgid "OK, I will remind you %d minutes before"
+msgstr "Va bene, ti avviso %d minuti prima"
+
+msgctxt "#30430"
+msgid "The guide is not available yet. Try updating it in a few minutes."
+msgstr "La guida non e' ancora disponibile. Prova ad aggiornarla tra qualche minuto."
+
+msgctxt "#30431"
+msgid "Guide updated: %s"
+msgstr "Guida aggiornata: %s"
+
+msgctxt "#30440"
+msgid "No programme found"
+msgstr "Nessun programma trovato"
+
+msgctxt "#30441"
+msgid "Guide updated"
+msgstr "Guida aggiornata"
+
+msgctxt "#30442"
+msgid "Could not update (using the saved one)"
+msgstr "Aggiornamento non riuscito (uso quella salvata)"
+
+msgctxt "#30450"
+msgid "Set the DoDiStream address in the settings first."
+msgstr "Imposta prima l'indirizzo di DoDiStream nelle impostazioni."
+
+msgctxt "#30451"
+msgid "This channel is not available right now. It may only work from Italy."
+msgstr "Questo canale al momento non e' disponibile. Potrebbe funzionare solo dall'Italia."
+

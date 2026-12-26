@@ -1,0 +1,178 @@
+# Stasera in TV - Adry Doditech
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: en_GB\n"
+
+msgctxt "#30001"
+msgid "On air now"
+msgstr ""
+
+msgctxt "#30002"
+msgid "Tonight in prime time"
+msgstr ""
+
+msgctxt "#30003"
+msgid "By time slot"
+msgstr ""
+
+msgctxt "#30004"
+msgid "By genre"
+msgstr ""
+
+msgctxt "#30005"
+msgid "Channels"
+msgstr ""
+
+msgctxt "#30006"
+msgid "Search a programme"
+msgstr ""
+
+msgctxt "#30007"
+msgid "Update the guide now"
+msgstr ""
+
+msgctxt "#30008"
+msgid "Settings"
+msgstr ""
+
+msgctxt "#30011"
+msgid "Morning"
+msgstr ""
+
+msgctxt "#30012"
+msgid "Afternoon"
+msgstr ""
+
+msgctxt "#30013"
+msgid "Evening"
+msgstr ""
+
+msgctxt "#30014"
+msgid "Night"
+msgstr ""
+
+msgctxt "#30021"
+msgid "Movies"
+msgstr ""
+
+msgctxt "#30022"
+msgid "Series"
+msgstr ""
+
+msgctxt "#30023"
+msgid "News"
+msgstr ""
+
+msgctxt "#30024"
+msgid "Sport"
+msgstr ""
+
+msgctxt "#30025"
+msgid "Documentaries"
+msgstr ""
+
+msgctxt "#30026"
+msgid "Kids"
+msgstr ""
+
+msgctxt "#30027"
+msgid "Entertainment"
+msgstr ""
+
+msgctxt "#30100"
+msgid "General"
+msgstr ""
+
+msgctxt "#30101"
+msgid "Guide"
+msgstr ""
+
+msgctxt "#30110"
+msgid "Address of the TV guide file"
+msgstr ""
+
+msgctxt "#30111"
+msgid "Refresh the guide every (hours)"
+msgstr ""
+
+msgctxt "#30112"
+msgid "Remind me before the start (minutes)"
+msgstr ""
+
+msgctxt "#30120"
+msgid "Playback"
+msgstr ""
+
+msgctxt "#30121"
+msgid "Opening a channel"
+msgstr ""
+
+msgctxt "#30122"
+msgid "Open channels with"
+msgstr ""
+
+msgctxt "#30123"
+msgid "Stasera in TV (built-in)"
+msgstr ""
+
+msgctxt "#30124"
+msgid "DoDiStream"
+msgstr ""
+
+msgctxt "#30125"
+msgid "DoDiStream address (use {name} or {id})"
+msgstr ""
+
+msgctxt "#30401"
+msgid "tomorrow"
+msgstr ""
+
+msgctxt "#30402"
+msgid "later"
+msgstr ""
+
+msgctxt "#30410"
+msgid "Next:"
+msgstr ""
+
+msgctxt "#30420"
+msgid "Remind me"
+msgstr ""
+
+msgctxt "#30421"
+msgid "Stasera in TV"
+msgstr ""
+
+msgctxt "#30422"
+msgid "OK, I will remind you %d minutes before"
+msgstr ""
+
+msgctxt "#30430"
+msgid "The guide is not available yet. Try updating it in a few minutes."
+msgstr ""
+
+msgctxt "#30431"
+msgid "Guide updated: %s"
+msgstr ""
+
+msgctxt "#30440"
+msgid "No programme found"
+msgstr ""
+
+msgctxt "#30441"
+msgid "Guide updated"
+msgstr ""
+
+msgctxt "#30442"
+msgid "Could not update (using the saved one)"
+msgstr ""
+
+msgctxt "#30450"
+msgid "Set the DoDiStream address in the settings first."
+msgstr ""
+
+msgctxt "#30451"
+msgid "This channel is not available right now. It may only work from Italy."
+msgstr ""
+
