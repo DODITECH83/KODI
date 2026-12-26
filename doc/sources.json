@@ -1,6 +1,216 @@
 {
- "_note": "Fonti di DoDi Documentari. Solo canali ufficiali e archivi con materiale libero. Per aggiungere un canale YouTube copia una riga e cambia 'handle' (es. @nomecanale). 'category': auto = la sceglie lo script dal titolo. 'min_min' = durata minima in minuti (esclude clip e trailer). 'lang': it o en.",
+ "_note": "Fonti di DoDi Documentari. 'find' = nome del canale da cercare su YouTube ('expect' = parte del titolo che il canale deve avere, per evitare omonimi); 'handle' = @nome esatto; 'search' = ricerca tematica (solo video di almeno 20 minuti). 'category': auto = la sceglie lo script. 'min_min' = durata minima in minuti. 'lang': it o en.",
  "youtube": [
+  {
+   "name": "Rai Cultura",
+   "handle": "@RaiCultura",
+   "lang": "it",
+   "category": "auto",
+   "min_min": 5,
+   "max": 500,
+   "scan": 600,
+   "accept_unknown_duration": true
+  },
+  {
+   "find": "Rai Documentari",
+   "expect": "^rai",
+   "lang": "it",
+   "category": "auto",
+   "min_min": 20,
+   "max": 400,
+   "scan": 400,
+   "accept_unknown_duration": true
+  },
+  {
+   "find": "Rai Storia",
+   "expect": "^rai",
+   "lang": "it",
+   "category": "storia",
+   "min_min": 10,
+   "max": 400,
+   "scan": 400,
+   "accept_unknown_duration": true
+  },
+  {
+   "find": "Rai Scuola",
+   "expect": "^rai",
+   "lang": "it",
+   "category": "auto",
+   "min_min": 10,
+   "max": 400,
+   "scan": 400,
+   "accept_unknown_duration": true
+  },
+  {
+   "find": "RaiPlay",
+   "expect": "^rai ?play",
+   "lang": "it",
+   "category": "auto",
+   "min_min": 25,
+   "max": 400,
+   "scan": 400,
+   "accept_unknown_duration": true
+  },
+  {
+   "find": "Istituto Luce Cinecittà",
+   "expect": "luce",
+   "lang": "it",
+   "category": "storia",
+   "min_min": 8,
+   "max": 400,
+   "scan": 400,
+   "accept_unknown_duration": true
+  },
+  {
+   "find": "Superquark",
+   "expect": "quark",
+   "lang": "it",
+   "category": "scienza",
+   "min_min": 10,
+   "max": 400,
+   "scan": 400,
+   "accept_unknown_duration": true
+  },
+  {
+   "find": "Report Rai 3",
+   "expect": "report",
+   "lang": "it",
+   "category": "societa",
+   "min_min": 15,
+   "max": 400,
+   "scan": 400,
+   "accept_unknown_duration": true
+  },
+  {
+   "find": "PresaDiretta",
+   "expect": "presa ?diretta",
+   "lang": "it",
+   "category": "societa",
+   "min_min": 15,
+   "max": 400,
+   "scan": 400,
+   "accept_unknown_duration": true
+  },
+  {
+   "find": "National Geographic Italia",
+   "expect": "national geographic.*ital|nat ?geo.*ital",
+   "lang": "it",
+   "category": "auto",
+   "min_min": 20,
+   "max": 400,
+   "scan": 400,
+   "accept_unknown_duration": true
+  },
+  {
+   "find": "History Channel Italia",
+   "expect": "history",
+   "lang": "it",
+   "category": "storia",
+   "min_min": 20,
+   "max": 400,
+   "scan": 400,
+   "accept_unknown_duration": true
+  },
+  {
+   "find": "Sky TG24",
+   "expect": "sky ?tg ?24",
+   "lang": "it",
+   "category": "auto",
+   "min_min": 20,
+   "max": 400,
+   "scan": 400,
+   "accept_unknown_duration": true
+  },
+  {
+   "find": "Fanpage.it",
+   "expect": "fanpage",
+   "lang": "it",
+   "category": "societa",
+   "min_min": 15,
+   "max": 400,
+   "scan": 400,
+   "accept_unknown_duration": true
+  },
+  {
+   "find": "Il Fatto Quotidiano",
+   "expect": "fatto quotidiano",
+   "lang": "it",
+   "category": "societa",
+   "min_min": 20,
+   "max": 400,
+   "scan": 400,
+   "accept_unknown_duration": true
+  },
+  {
+   "find": "La7 Attualità",
+   "expect": "^la ?7",
+   "lang": "it",
+   "category": "societa",
+   "min_min": 20,
+   "max": 400,
+   "scan": 400,
+   "accept_unknown_duration": true
+  },
+  {
+   "find": "Atlantide La7",
+   "expect": "atlantide|^la ?7",
+   "lang": "it",
+   "category": "storia",
+   "min_min": 20,
+   "max": 400,
+   "scan": 400,
+   "accept_unknown_duration": true
+  },
+  {
+   "find": "Discovery Italia",
+   "expect": "discovery",
+   "lang": "it",
+   "category": "auto",
+   "min_min": 20,
+   "max": 400,
+   "scan": 400,
+   "accept_unknown_duration": true
+  },
+  {
+   "find": "Real Time Italia",
+   "expect": "real ?time",
+   "lang": "it",
+   "category": "auto",
+   "min_min": 20,
+   "max": 400,
+   "scan": 400,
+   "accept_unknown_duration": true
+  },
+  {
+   "find": "Mediaset Infinity",
+   "expect": "mediaset",
+   "lang": "it",
+   "category": "auto",
+   "min_min": 25,
+   "max": 400,
+   "scan": 400,
+   "accept_unknown_duration": true
+  },
+  {
+   "find": "Focus Italia",
+   "expect": "^focus",
+   "lang": "it",
+   "category": "scienza",
+   "min_min": 15,
+   "max": 400,
+   "scan": 400,
+   "accept_unknown_duration": true
+  },
+  {
+   "find": "Elisa True Crime",
+   "expect": "elisa",
+   "lang": "it",
+   "category": "crimine",
+   "min_min": 20,
+   "max": 400,
+   "scan": 400,
+   "accept_unknown_duration": true
+  },
   {
    "name": "DW Documentary",
    "channel_id": "UCW39zufHfsuGgpLviKh297Q",
@@ -9,46 +219,6 @@
    "min_min": 20,
    "max": 400,
    "scan": 500,
-   "accept_unknown_duration": true
-  },
-  {
-   "name": "Rai Cultura",
-   "handle": "@RaiCultura",
-   "lang": "it",
-   "category": "auto",
-   "min_min": 15,
-   "max": 300,
-   "scan": 400,
-   "accept_unknown_duration": true
-  },
-  {
-   "name": "Rai Scuola",
-   "handle": "@RaiScuola",
-   "lang": "it",
-   "category": "auto",
-   "min_min": 15,
-   "max": 200,
-   "scan": 300,
-   "accept_unknown_duration": true
-  },
-  {
-   "name": "Rai Documentari",
-   "handle": "@RaiDocumentari",
-   "lang": "it",
-   "category": "auto",
-   "min_min": 15,
-   "max": 300,
-   "scan": 400,
-   "accept_unknown_duration": true
-  },
-  {
-   "name": "Istituto Luce Cinecittà",
-   "handle": "@IstitutoLuceCinecitta",
-   "lang": "it",
-   "category": "storia",
-   "min_min": 10,
-   "max": 300,
-   "scan": 400,
    "accept_unknown_duration": true
   },
   {
@@ -110,13 +280,868 @@
    "match": "documentary|witness|101 east|fault lines|people.*power|\\bfilm\\b"
   },
   {
-   "name": "CuriosityStream",
-   "handle": "@CuriosityStream",
-   "lang": "en",
+   "search": "storia antica Roma documentario",
+   "lang": "auto",
+   "category": "storia",
+   "min_min": 20,
+   "max": 120,
+   "scan": 120
+  },
+  {
+   "search": "impero romano completo documentario",
+   "lang": "auto",
+   "category": "storia",
+   "min_min": 20,
+   "max": 120,
+   "scan": 120
+  },
+  {
+   "search": "seconda guerra mondiale documentario",
+   "lang": "auto",
+   "category": "storia",
+   "min_min": 20,
+   "max": 120,
+   "scan": 120
+  },
+  {
+   "search": "prima guerra mondiale documentario",
+   "lang": "auto",
+   "category": "storia",
+   "min_min": 20,
+   "max": 120,
+   "scan": 120
+  },
+  {
+   "search": "storia d'Italia documentario",
+   "lang": "auto",
+   "category": "storia",
+   "min_min": 20,
+   "max": 120,
+   "scan": 120
+  },
+  {
+   "search": "fascismo Mussolini documentario",
+   "lang": "auto",
+   "category": "storia",
+   "min_min": 20,
+   "max": 120,
+   "scan": 120
+  },
+  {
+   "search": "resistenza partigiani documentario",
+   "lang": "auto",
+   "category": "storia",
+   "min_min": 20,
+   "max": 120,
+   "scan": 120
+  },
+  {
+   "search": "medioevo documentario",
+   "lang": "auto",
+   "category": "storia",
+   "min_min": 20,
+   "max": 120,
+   "scan": 120
+  },
+  {
+   "search": "Egitto antico faraoni documentario",
+   "lang": "auto",
+   "category": "storia",
+   "min_min": 20,
+   "max": 120,
+   "scan": 120
+  },
+  {
+   "search": "guerra fredda documentario",
+   "lang": "auto",
+   "category": "storia",
+   "min_min": 20,
+   "max": 120,
+   "scan": 120
+  },
+  {
+   "search": "Risorgimento documentario",
+   "lang": "auto",
+   "category": "storia",
+   "min_min": 20,
+   "max": 120,
+   "scan": 120
+  },
+  {
+   "search": "Napoleone documentario",
+   "lang": "auto",
+   "category": "storia",
+   "min_min": 20,
+   "max": 120,
+   "scan": 120
+  },
+  {
+   "search": "rinascimento Medici documentario",
+   "lang": "auto",
+   "category": "storia",
+   "min_min": 20,
+   "max": 120,
+   "scan": 120
+  },
+  {
+   "search": "archeologia documentario",
+   "lang": "auto",
+   "category": "storia",
+   "min_min": 20,
+   "max": 120,
+   "scan": 120
+  },
+  {
+   "search": "Pompei documentario",
+   "lang": "auto",
+   "category": "storia",
+   "min_min": 20,
+   "max": 120,
+   "scan": 120
+  },
+  {
+   "search": "antica Grecia documentario",
+   "lang": "auto",
+   "category": "storia",
+   "min_min": 20,
+   "max": 120,
+   "scan": 120
+  },
+  {
+   "search": "civiltà antiche documentario",
+   "lang": "auto",
+   "category": "storia",
+   "min_min": 20,
+   "max": 120,
+   "scan": 120
+  },
+  {
+   "search": "storia della Chiesa documentario",
+   "lang": "auto",
+   "category": "storia",
+   "min_min": 20,
+   "max": 120,
+   "scan": 120
+  },
+  {
+   "search": "storia delle religioni documentario",
+   "lang": "auto",
+   "category": "storia",
+   "min_min": 20,
+   "max": 120,
+   "scan": 120
+  },
+  {
+   "search": "true crime italiano documentario",
+   "lang": "auto",
+   "category": "crimine",
+   "min_min": 20,
+   "max": 120,
+   "scan": 120
+  },
+  {
+   "search": "mafia documentario",
+   "lang": "auto",
+   "category": "crimine",
+   "min_min": 20,
+   "max": 120,
+   "scan": 120
+  },
+  {
+   "search": "cosa nostra documentario",
+   "lang": "auto",
+   "category": "crimine",
+   "min_min": 20,
+   "max": 120,
+   "scan": 120
+  },
+  {
+   "search": "camorra documentario",
+   "lang": "auto",
+   "category": "crimine",
+   "min_min": 20,
+   "max": 120,
+   "scan": 120
+  },
+  {
+   "search": "ndrangheta documentario",
+   "lang": "auto",
+   "category": "crimine",
+   "min_min": 20,
+   "max": 120,
+   "scan": 120
+  },
+  {
+   "search": "serial killer italiano documentario",
+   "lang": "auto",
+   "category": "crimine",
+   "min_min": 20,
+   "max": 120,
+   "scan": 120
+  },
+  {
+   "search": "cold case documentario",
+   "lang": "auto",
+   "category": "crimine",
+   "min_min": 20,
+   "max": 120,
+   "scan": 120
+  },
+  {
+   "search": "misteri irrisolti Italia documentario",
+   "lang": "auto",
+   "category": "crimine",
+   "min_min": 20,
+   "max": 120,
+   "scan": 120
+  },
+  {
+   "search": "docuserie inchiesta criminale documentario",
+   "lang": "auto",
+   "category": "crimine",
+   "min_min": 20,
+   "max": 120,
+   "scan": 120
+  },
+  {
+   "search": "banda della Magliana documentario",
+   "lang": "auto",
+   "category": "crimine",
+   "min_min": 20,
+   "max": 120,
+   "scan": 120
+  },
+  {
+   "search": "mani pulite documentario",
+   "lang": "auto",
+   "category": "crimine",
+   "min_min": 20,
+   "max": 120,
+   "scan": 120
+  },
+  {
+   "search": "anni di piombo terrorismo documentario",
+   "lang": "auto",
+   "category": "crimine",
+   "min_min": 20,
+   "max": 120,
+   "scan": 120
+  },
+  {
+   "search": "caso di cronaca nera documentario",
+   "lang": "auto",
+   "category": "crimine",
+   "min_min": 20,
+   "max": 120,
+   "scan": 120
+  },
+  {
+   "search": "processo storico Italia documentario",
+   "lang": "auto",
+   "category": "crimine",
+   "min_min": 20,
+   "max": 120,
+   "scan": 120
+  },
+  {
+   "search": "natura animali documentario",
+   "lang": "auto",
+   "category": "natura",
+   "min_min": 20,
+   "max": 120,
+   "scan": 120
+  },
+  {
+   "search": "oceano documentario",
+   "lang": "auto",
+   "category": "natura",
+   "min_min": 20,
+   "max": 120,
+   "scan": 120
+  },
+  {
+   "search": "fauna selvatica documentario",
+   "lang": "auto",
+   "category": "natura",
+   "min_min": 20,
+   "max": 120,
+   "scan": 120
+  },
+  {
+   "search": "foreste documentario",
+   "lang": "auto",
+   "category": "natura",
+   "min_min": 20,
+   "max": 120,
+   "scan": 120
+  },
+  {
+   "search": "dinosauri documentario",
+   "lang": "auto",
+   "category": "natura",
+   "min_min": 20,
+   "max": 120,
+   "scan": 120
+  },
+  {
+   "search": "Alpi natura documentario",
+   "lang": "auto",
+   "category": "natura",
+   "min_min": 20,
+   "max": 120,
+   "scan": 120
+  },
+  {
+   "search": "parchi nazionali documentario",
+   "lang": "auto",
+   "category": "natura",
+   "min_min": 20,
+   "max": 120,
+   "scan": 120
+  },
+  {
+   "search": "animali del mondo documentario",
+   "lang": "auto",
+   "category": "natura",
+   "min_min": 20,
+   "max": 120,
+   "scan": 120
+  },
+  {
+   "search": "clima cambiamento climatico documentario",
+   "lang": "auto",
+   "category": "natura",
+   "min_min": 20,
+   "max": 120,
+   "scan": 120
+  },
+  {
+   "search": "vulcani documentario",
+   "lang": "auto",
+   "category": "natura",
+   "min_min": 20,
+   "max": 120,
+   "scan": 120
+  },
+  {
+   "search": "universo documentario",
+   "lang": "auto",
+   "category": "spazio",
+   "min_min": 20,
+   "max": 120,
+   "scan": 120
+  },
+  {
+   "search": "sistema solare documentario",
+   "lang": "auto",
+   "category": "spazio",
+   "min_min": 20,
+   "max": 120,
+   "scan": 120
+  },
+  {
+   "search": "NASA missione documentario",
+   "lang": "auto",
+   "category": "spazio",
+   "min_min": 20,
+   "max": 120,
+   "scan": 120
+  },
+  {
+   "search": "buchi neri documentario",
+   "lang": "auto",
+   "category": "spazio",
+   "min_min": 20,
+   "max": 120,
+   "scan": 120
+  },
+  {
+   "search": "Marte documentario",
+   "lang": "auto",
+   "category": "spazio",
+   "min_min": 20,
+   "max": 120,
+   "scan": 120
+  },
+  {
+   "search": "astronomia documentario",
+   "lang": "auto",
+   "category": "spazio",
+   "min_min": 20,
+   "max": 120,
+   "scan": 120
+  },
+  {
+   "search": "esplorazione spaziale documentario",
+   "lang": "auto",
+   "category": "spazio",
+   "min_min": 20,
+   "max": 120,
+   "scan": 120
+  },
+  {
+   "search": "scienza documentario",
+   "lang": "auto",
+   "category": "scienza",
+   "min_min": 20,
+   "max": 120,
+   "scan": 120
+  },
+  {
+   "search": "intelligenza artificiale documentario",
+   "lang": "auto",
+   "category": "scienza",
+   "min_min": 20,
+   "max": 120,
+   "scan": 120
+  },
+  {
+   "search": "fisica quantistica documentario",
+   "lang": "auto",
+   "category": "scienza",
+   "min_min": 20,
+   "max": 120,
+   "scan": 120
+  },
+  {
+   "search": "tecnologia documentario",
+   "lang": "auto",
+   "category": "scienza",
+   "min_min": 20,
+   "max": 120,
+   "scan": 120
+  },
+  {
+   "search": "evoluzione dell'uomo documentario",
+   "lang": "auto",
+   "category": "scienza",
+   "min_min": 20,
+   "max": 120,
+   "scan": 120
+  },
+  {
+   "search": "energia documentario",
+   "lang": "auto",
+   "category": "scienza",
+   "min_min": 20,
+   "max": 120,
+   "scan": 120
+  },
+  {
+   "search": "Piero Angela Quark documentario",
+   "lang": "auto",
+   "category": "scienza",
+   "min_min": 20,
+   "max": 120,
+   "scan": 120
+  },
+  {
+   "search": "Superquark documentario",
+   "lang": "auto",
+   "category": "scienza",
+   "min_min": 20,
+   "max": 120,
+   "scan": 120
+  },
+  {
+   "search": "Alberto Angela documentario",
+   "lang": "auto",
+   "category": "scienza",
+   "min_min": 20,
+   "max": 120,
+   "scan": 120
+  },
+  {
+   "search": "matematica documentario",
+   "lang": "auto",
+   "category": "scienza",
+   "min_min": 20,
+   "max": 120,
+   "scan": 120
+  },
+  {
+   "search": "robot documentario",
+   "lang": "auto",
+   "category": "scienza",
+   "min_min": 20,
+   "max": 120,
+   "scan": 120
+  },
+  {
+   "search": "viaggio documentario",
+   "lang": "auto",
+   "category": "viaggi",
+   "min_min": 20,
+   "max": 120,
+   "scan": 120
+  },
+  {
+   "search": "Italia borghi documentario",
+   "lang": "auto",
+   "category": "viaggi",
+   "min_min": 20,
+   "max": 120,
+   "scan": 120
+  },
+  {
+   "search": "Africa documentario",
+   "lang": "auto",
+   "category": "viaggi",
+   "min_min": 20,
+   "max": 120,
+   "scan": 120
+  },
+  {
+   "search": "Giappone documentario",
+   "lang": "auto",
+   "category": "viaggi",
+   "min_min": 20,
+   "max": 120,
+   "scan": 120
+  },
+  {
+   "search": "culture del mondo documentario",
+   "lang": "auto",
+   "category": "viaggi",
+   "min_min": 20,
+   "max": 120,
+   "scan": 120
+  },
+  {
+   "search": "Amazzonia documentario",
+   "lang": "auto",
+   "category": "viaggi",
+   "min_min": 20,
+   "max": 120,
+   "scan": 120
+  },
+  {
+   "search": "India documentario",
+   "lang": "auto",
+   "category": "viaggi",
+   "min_min": 20,
+   "max": 120,
+   "scan": 120
+  },
+  {
+   "search": "Cina documentario",
+   "lang": "auto",
+   "category": "viaggi",
+   "min_min": 20,
+   "max": 120,
+   "scan": 120
+  },
+  {
+   "search": "Islanda documentario",
+   "lang": "auto",
+   "category": "viaggi",
+   "min_min": 20,
+   "max": 120,
+   "scan": 120
+  },
+  {
+   "search": "inchiesta società documentario",
+   "lang": "auto",
+   "category": "societa",
+   "min_min": 20,
+   "max": 120,
+   "scan": 120
+  },
+  {
+   "search": "economia documentario",
+   "lang": "auto",
+   "category": "societa",
+   "min_min": 20,
+   "max": 120,
+   "scan": 120
+  },
+  {
+   "search": "migranti documentario",
+   "lang": "auto",
+   "category": "societa",
+   "min_min": 20,
+   "max": 120,
+   "scan": 120
+  },
+  {
+   "search": "lavoro documentario",
+   "lang": "auto",
+   "category": "societa",
+   "min_min": 20,
+   "max": 120,
+   "scan": 120
+  },
+  {
+   "search": "Report inchiesta documentario",
+   "lang": "auto",
+   "category": "societa",
+   "min_min": 20,
+   "max": 120,
+   "scan": 120
+  },
+  {
+   "search": "PresaDiretta documentario",
+   "lang": "auto",
+   "category": "societa",
+   "min_min": 20,
+   "max": 120,
+   "scan": 120
+  },
+  {
+   "search": "politica italiana documentario",
+   "lang": "auto",
+   "category": "societa",
+   "min_min": 20,
+   "max": 120,
+   "scan": 120
+  },
+  {
+   "search": "povertà documentario",
+   "lang": "auto",
+   "category": "societa",
+   "min_min": 20,
+   "max": 120,
+   "scan": 120
+  },
+  {
+   "search": "religioni nel mondo documentario",
+   "lang": "auto",
+   "category": "societa",
+   "min_min": 20,
+   "max": 120,
+   "scan": 120
+  },
+  {
+   "search": "giovani generazioni documentario",
+   "lang": "auto",
+   "category": "societa",
+   "min_min": 20,
+   "max": 120,
+   "scan": 120
+  },
+  {
+   "search": "arte pittori documentario",
+   "lang": "auto",
+   "category": "arte",
+   "min_min": 20,
+   "max": 120,
+   "scan": 120
+  },
+  {
+   "search": "storia della musica documentario",
+   "lang": "auto",
+   "category": "arte",
+   "min_min": 20,
+   "max": 120,
+   "scan": 120
+  },
+  {
+   "search": "cinema documentario",
+   "lang": "auto",
+   "category": "arte",
+   "min_min": 20,
+   "max": 120,
+   "scan": 120
+  },
+  {
+   "search": "architettura documentario",
+   "lang": "auto",
+   "category": "arte",
+   "min_min": 20,
+   "max": 120,
+   "scan": 120
+  },
+  {
+   "search": "Leonardo da Vinci documentario",
+   "lang": "auto",
+   "category": "arte",
+   "min_min": 20,
+   "max": 120,
+   "scan": 120
+  },
+  {
+   "search": "Michelangelo documentario",
+   "lang": "auto",
+   "category": "arte",
+   "min_min": 20,
+   "max": 120,
+   "scan": 120
+  },
+  {
+   "search": "moda documentario",
+   "lang": "auto",
+   "category": "arte",
+   "min_min": 20,
+   "max": 120,
+   "scan": 120
+  },
+  {
+   "search": "grandi artisti italiani documentario",
+   "lang": "auto",
+   "category": "arte",
+   "min_min": 20,
+   "max": 120,
+   "scan": 120
+  },
+  {
+   "search": "opera lirica documentario",
+   "lang": "auto",
+   "category": "arte",
+   "min_min": 20,
+   "max": 120,
+   "scan": 120
+  },
+  {
+   "search": "salute corpo umano documentario",
+   "lang": "auto",
+   "category": "salute",
+   "min_min": 20,
+   "max": 120,
+   "scan": 120
+  },
+  {
+   "search": "cervello documentario",
+   "lang": "auto",
+   "category": "salute",
+   "min_min": 20,
+   "max": 120,
+   "scan": 120
+  },
+  {
+   "search": "medicina documentario",
+   "lang": "auto",
+   "category": "salute",
+   "min_min": 20,
+   "max": 120,
+   "scan": 120
+  },
+  {
+   "search": "psicologia documentario",
+   "lang": "auto",
+   "category": "salute",
+   "min_min": 20,
+   "max": 120,
+   "scan": 120
+  },
+  {
+   "search": "alimentazione e salute documentario",
+   "lang": "auto",
+   "category": "salute",
+   "min_min": 20,
+   "max": 120,
+   "scan": 120
+  },
+  {
+   "search": "cucina italiana documentario",
+   "lang": "auto",
+   "category": "cibo",
+   "min_min": 20,
+   "max": 120,
+   "scan": 120
+  },
+  {
+   "search": "vino documentario",
+   "lang": "auto",
+   "category": "cibo",
+   "min_min": 20,
+   "max": 120,
+   "scan": 120
+  },
+  {
+   "search": "agricoltura documentario",
+   "lang": "auto",
+   "category": "cibo",
+   "min_min": 20,
+   "max": 120,
+   "scan": 120
+  },
+  {
+   "search": "storia del cibo documentario",
+   "lang": "auto",
+   "category": "cibo",
+   "min_min": 20,
+   "max": 120,
+   "scan": 120
+  },
+  {
+   "search": "storia del calcio documentario",
+   "lang": "auto",
+   "category": "sport",
+   "min_min": 20,
+   "max": 120,
+   "scan": 120
+  },
+  {
+   "search": "sport documentario",
+   "lang": "auto",
+   "category": "sport",
+   "min_min": 20,
+   "max": 120,
+   "scan": 120
+  },
+  {
+   "search": "alpinismo documentario",
+   "lang": "auto",
+   "category": "sport",
+   "min_min": 20,
+   "max": 120,
+   "scan": 120
+  },
+  {
+   "search": "Formula 1 documentario",
+   "lang": "auto",
+   "category": "sport",
+   "min_min": 20,
+   "max": 120,
+   "scan": 120
+  },
+  {
+   "search": "ciclismo documentario",
+   "lang": "auto",
+   "category": "sport",
+   "min_min": 20,
+   "max": 120,
+   "scan": 120
+  },
+  {
+   "search": "olimpiadi documentario",
+   "lang": "auto",
+   "category": "sport",
+   "min_min": 20,
+   "max": 120,
+   "scan": 120
+  },
+  {
+   "search": "docuserie italiana documentario",
+   "lang": "auto",
    "category": "auto",
-   "min_min": 30,
-   "max": 150,
-   "scan": 300
+   "min_min": 20,
+   "max": 120,
+   "scan": 120
+  },
+  {
+   "search": "documentario completo italiano",
+   "lang": "auto",
+   "category": "auto",
+   "min_min": 20,
+   "max": 120,
+   "scan": 120
+  },
+  {
+   "search": "documentario Rai",
+   "lang": "auto",
+   "category": "auto",
+   "min_min": 20,
+   "max": 120,
+   "scan": 120
+  },
+  {
+   "search": "documentari in italiano",
+   "lang": "auto",
+   "category": "auto",
+   "min_min": 20,
+   "max": 120,
+   "scan": 120
   }
  ],
  "archive": [
