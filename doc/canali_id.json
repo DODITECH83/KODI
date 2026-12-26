@@ -1,0 +1,102 @@
+{
+ "find:atlantide la7": {
+  "id": "UC2_ZJDH5PXEoJJz9zAvBuiA",
+  "subs": 1630000,
+  "title": "La7 Attualità"
+ },
+ "find:discovery italia": {
+  "id": "UC05mHIxrD6IG7dc3c1lEaJg",
+  "subs": 3260000,
+  "title": "Discovery Channel East"
+ },
+ "find:elisa true crime": {
+  "id": "UCxH0MkY6v0sjZzmMgW9TSRQ",
+  "subs": 1610000,
+  "title": "Elisa True Crime"
+ },
+ "find:fanpage.it": {
+  "id": "UCWJhBqnyVdHAuxexgjghNFw",
+  "subs": 3350000,
+  "title": "Fanpage.it"
+ },
+ "find:focus italia": {
+  "id": "UCU4SM3j_9TNWaSu8KdGV50g",
+  "subs": 1100000,
+  "title": "Focus Features"
+ },
+ "find:history channel italia": {
+  "id": "UC9MAhZQQd9egwWCxrwSIsJQ",
+  "subs": 15600000,
+  "title": "HISTORY"
+ },
+ "find:il fatto quotidiano": {
+  "id": "UCPfFXhCgc6cciu3aYm-9AdA",
+  "subs": 922000,
+  "title": "Il Fatto Quotidiano"
+ },
+ "find:istituto luce cinecittà": {
+  "id": "UCK5nqdvIHtjGEsCSR_eN4fQ",
+  "subs": 199000,
+  "title": "Archivio Luce Cinecittà"
+ },
+ "find:la7 attualità": {
+  "id": "UC2_ZJDH5PXEoJJz9zAvBuiA",
+  "subs": 1630000,
+  "title": "La7 Attualità"
+ },
+ "find:mediaset infinity": {
+  "id": "UCqLKODDhJLmOGlLSYqFaVRA",
+  "subs": 1080000,
+  "title": "Mediaset Infinity"
+ },
+ "find:national geographic italia": {
+  "id": "UCvXSSoQm3NOwYlPYy8qdGnA",
+  "subs": 62800,
+  "title": "National Geographic Italia"
+ },
+ "find:presadiretta": {
+  "id": "UCEcCBpG3fvw5T2Ak7csmLUg",
+  "subs": 13,
+  "title": "PresaDirettaBand"
+ },
+ "find:rai documentari": {
+  "id": "UCDLYMJX6al0okaalt5yAEFA",
+  "subs": 869,
+  "title": "RaiCultura"
+ },
+ "find:rai scuola": {
+  "id": "UCib086VowjbzAeP39ywNq7w",
+  "subs": 2020,
+  "title": "Rai Yoyo"
+ },
+ "find:rai storia": {
+  "id": "UCKUzdt2sELyxd6mz-bAx3bA",
+  "subs": 6700000,
+  "title": "Rai"
+ },
+ "find:raiplay": {
+  "id": "UCesR83EZEpvu8zywWnwCtHg",
+  "subs": 676000,
+  "title": "Rai Plays"
+ },
+ "find:real time italia": {
+  "id": "UCcXFDuIN-uw6aXbn3rywjfQ",
+  "subs": 250000,
+  "title": "Real Time Italia"
+ },
+ "find:report rai 3": {
+  "id": "UChF4DGktbUmGK44xNwagdnA",
+  "subs": 30,
+  "title": "The Rai Report"
+ },
+ "find:sky tg24": {
+  "id": "UCz6E3lF72mb6uoJ-mOlNo2A",
+  "subs": 175000,
+  "title": "Sky tg24"
+ },
+ "find:superquark": {
+  "id": "UCEuLgmTVGPsZSc-PmdBmgkQ",
+  "subs": 8120,
+  "title": "Supermetalquark"
+ }
+}
