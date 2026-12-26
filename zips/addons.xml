@@ -47,7 +47,7 @@
     <news>1.0.0: prima versione.</news>
   </extension>
 </addon>
-<addon id="plugin.video.dodidoc" name="DoDi Documentari" version="1.0.1" provider-name="Adry Doditech">
+<addon id="plugin.video.dodidoc" name="DoDi Documentari" version="1.0.2" provider-name="Adry Doditech">
   <requires>
     <import addon="xbmc.python" version="3.0.0"/>
   </requires>
@@ -68,7 +68,8 @@
       <icon>icon.png</icon>
       <fanart>fanart.jpg</fanart>
     </assets>
-    <news>1.0.1: di default mostra solo i documentari in italiano (cambiabile nelle impostazioni).
+    <news>1.0.2: nuovo menu 'Per canale o fonte'.
+1.0.1: di default mostra solo i documentari in italiano (cambiabile nelle impostazioni).
 1.0.0: prima versione.</news>
   </extension>
 </addon>
