@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<addon id="plugin.video.dodidoc" name="DoDi Documentari" version="1.0.0" provider-name="Adry Doditech">
+  <requires>
+    <import addon="xbmc.python" version="3.0.0"/>
+  </requires>
+  <extension point="xbmc.python.pluginsource" library="default.py">
+    <provides>video</provides>
+  </extension>
+  <extension point="xbmc.service" library="service.py" start="login"/>
+  <extension point="xbmc.addon.metadata">
+    <summary lang="it_IT">Migliaia di documentari legali, divisi per categoria</summary>
+    <summary lang="en_GB">Thousands of legal documentaries, sorted by category</summary>
+    <description lang="it_IT">Natura, storia, scienza, spazio, viaggi, società, crimine, arte, salute, cibo e sport: il catalogo si aggiorna ogni giorno da canali ufficiali e archivi con materiale libero. Novità, documentari in italiano, "Sorprendimi", ricerca, preferiti e ripresa dall'ultimo punto visto. Per i video di YouTube serve l'add-on YouTube di Kodi.</description>
+    <description lang="en_GB">Nature, history, science, space, travel, society, crime, art, health, food and sport: the catalogue is refreshed every day from official channels and archives of free material. New additions, documentaries in Italian, "Surprise me", search, favourites and resume from where you stopped. YouTube videos need Kodi's YouTube add-on.</description>
+    <disclaimer lang="it_IT">DoDi Documentari non ospita né copia video: elenca contenuti pubblicati dai loro titolari su canali ufficiali e archivi aperti e li riproduce dalla loro sede originale.</disclaimer>
+    <platform>all</platform>
+    <license>GPL-2.0-or-later</license>
+    <source>https://github.com/DODITECH83/KODI</source>
+    <assets>
+      <icon>icon.png</icon>
+      <fanart>fanart.jpg</fanart>
+    </assets>
+    <news>1.0.0: prima versione.</news>
+  </extension>
+</addon>

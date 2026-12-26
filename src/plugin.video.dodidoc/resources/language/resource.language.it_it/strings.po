@@ -1,0 +1,205 @@
+# DoDi Documentari - Adry Doditech
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: it_IT\n"
+
+msgctxt "#30001"
+msgid "Categories"
+msgstr "Categorie"
+
+msgctxt "#30002"
+msgid "New additions"
+msgstr "Novità"
+
+msgctxt "#30003"
+msgid "Documentaries in Italian"
+msgstr "Documentari in italiano"
+
+msgctxt "#30004"
+msgid "Surprise me"
+msgstr "Sorprendimi"
+
+msgctxt "#30005"
+msgid "Continue watching"
+msgstr "Continua a guardare"
+
+msgctxt "#30006"
+msgid "Favourites"
+msgstr "Preferiti"
+
+msgctxt "#30007"
+msgid "Search"
+msgstr "Cerca"
+
+msgctxt "#30008"
+msgid "Settings"
+msgstr "Impostazioni"
+
+msgctxt "#30009"
+msgid "Next page"
+msgstr "Pagina successiva"
+
+msgctxt "#30010"
+msgid "Update catalogue now"
+msgstr "Aggiorna il catalogo ora"
+
+msgctxt "#30011"
+msgid "Surprise me in this category"
+msgstr "Sorprendimi in questa categoria"
+
+msgctxt "#30101"
+msgid "Nature and animals"
+msgstr "Natura e animali"
+
+msgctxt "#30102"
+msgid "History"
+msgstr "Storia"
+
+msgctxt "#30103"
+msgid "Science and technology"
+msgstr "Scienza e tecnologia"
+
+msgctxt "#30104"
+msgid "Space and universe"
+msgstr "Spazio e universo"
+
+msgctxt "#30105"
+msgid "Travel and cultures"
+msgstr "Viaggi e culture"
+
+msgctxt "#30106"
+msgid "Society and current affairs"
+msgstr "Società e attualità"
+
+msgctxt "#30107"
+msgid "Crime and mysteries"
+msgstr "Crimine e misteri"
+
+msgctxt "#30108"
+msgid "Art, cinema and music"
+msgstr "Arte, cinema e musica"
+
+msgctxt "#30109"
+msgid "Health and mind"
+msgstr "Salute e mente"
+
+msgctxt "#30110"
+msgid "Food and agriculture"
+msgstr "Cibo e agricoltura"
+
+msgctxt "#30111"
+msgid "Sport and adventure"
+msgstr "Sport e avventura"
+
+msgctxt "#30112"
+msgid "Other"
+msgstr "Altri documentari"
+
+msgctxt "#30201"
+msgid "The catalogue is not ready yet. Run the 'Update documentaries' action on GitHub, then choose 'Update catalogue now'."
+msgstr "Il catalogo non è ancora pronto. Avvia su GitHub l'azione 'Aggiorna documentari', poi scegli 'Aggiorna il catalogo ora'."
+
+msgctxt "#30202"
+msgid "YouTube videos need the YouTube add-on. Try to install it now?"
+msgstr "I video di YouTube richiedono l'add-on YouTube. Provo a installarlo ora?"
+
+msgctxt "#30203"
+msgid "Resume from %s?"
+msgstr "Riprendere da %s?"
+
+msgctxt "#30204"
+msgid "Resume"
+msgstr "Riprendi"
+
+msgctxt "#30205"
+msgid "From the start"
+msgstr "Dall'inizio"
+
+msgctxt "#30206"
+msgid "Add to favourites"
+msgstr "Aggiungi ai preferiti"
+
+msgctxt "#30207"
+msgid "Remove from favourites"
+msgstr "Rimuovi dai preferiti"
+
+msgctxt "#30208"
+msgid "Mark as watched"
+msgstr "Segna come visto"
+
+msgctxt "#30209"
+msgid "Nothing found"
+msgstr "Nessun risultato"
+
+msgctxt "#30210"
+msgid "Search a documentary"
+msgstr "Cerca un documentario"
+
+msgctxt "#30211"
+msgid "Catalogue updated: %d documentaries"
+msgstr "Catalogo aggiornato: %d documentari"
+
+msgctxt "#30212"
+msgid "This video cannot be played right now"
+msgstr "Questo video non è riproducibile al momento"
+
+msgctxt "#30213"
+msgid "Added to favourites"
+msgstr "Aggiunto ai preferiti"
+
+msgctxt "#30214"
+msgid "Removed from favourites"
+msgstr "Rimosso dai preferiti"
+
+msgctxt "#30215"
+msgid "The list is empty"
+msgstr "L'elenco è vuoto"
+
+msgctxt "#30216"
+msgid "Source: %s"
+msgstr "Fonte: %s"
+
+msgctxt "#30217"
+msgid "Catalogue not updated, using the saved copy"
+msgstr "Catalogo non aggiornato, uso la copia salvata"
+
+msgctxt "#30400"
+msgid "General"
+msgstr "Generale"
+
+msgctxt "#30401"
+msgid "Catalogue"
+msgstr "Catalogo"
+
+msgctxt "#30402"
+msgid "Playback"
+msgstr "Riproduzione"
+
+msgctxt "#30410"
+msgid "Catalogue address"
+msgstr "Indirizzo del catalogo"
+
+msgctxt "#30411"
+msgid "Refresh every (hours)"
+msgstr "Aggiorna ogni (ore)"
+
+msgctxt "#30412"
+msgid "Languages shown"
+msgstr "Lingue mostrate"
+
+msgctxt "#30413"
+msgid "Offer to resume where I stopped"
+msgstr "Proponi di riprendere da dove ero rimasto"
+
+msgctxt "#30420"
+msgid "All languages"
+msgstr "Tutte le lingue"
+
+msgctxt "#30421"
+msgid "Italian only"
+msgstr "Solo italiano"
+
+msgctxt "#30422"
+msgid "Italian and English"
+msgstr "Italiano e inglese"
