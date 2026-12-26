@@ -1,0 +1,39 @@
+name: Aggiorna guida TV
+
+on:
+  schedule:
+    - cron: '12 3,9,15,21 * * *'   # 4 volte al giorno
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: aggiorna-guida
+  cancel-in-progress: false
+
+jobs:
+  guida:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Prepara la guida
+        run: python3 tools/guida_tv.py
+
+      - name: Salva se e' cambiata
+        run: |
+          git config user.name "DoDi guida bot"
+          git config user.email "dodi-guida-bot@users.noreply.github.com"
+          git add guida/
+          if git diff --cached --quiet; then
+            echo "Guida invariata."
+          else
+            git commit -m "Guida TV aggiornata"
+            git push
+          fi
+
+      - name: Riepilogo
+        if: always()
+        run: |
+          ls -la guida/ >> "$GITHUB_STEP_SUMMARY" 2>/dev/null || true
