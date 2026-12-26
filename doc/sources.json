@@ -1,0 +1,156 @@
+{
+ "_note": "Fonti di DoDi Documentari. Solo canali ufficiali e archivi con materiale libero. Per aggiungere un canale YouTube copia una riga e cambia 'handle' (es. @nomecanale). 'category': auto = la sceglie lo script dal titolo. 'min_min' = durata minima in minuti (esclude clip e trailer). 'lang': it o en.",
+ "youtube": [
+  {
+   "name": "DW Documentary",
+   "channel_id": "UCW39zufHfsuGgpLviKh297Q",
+   "lang": "en",
+   "category": "auto",
+   "min_min": 20,
+   "max": 400,
+   "scan": 500,
+   "accept_unknown_duration": true
+  },
+  {
+   "name": "Rai Cultura",
+   "handle": "@RaiCultura",
+   "lang": "it",
+   "category": "auto",
+   "min_min": 15,
+   "max": 300,
+   "scan": 400,
+   "accept_unknown_duration": true
+  },
+  {
+   "name": "Rai Scuola",
+   "handle": "@RaiScuola",
+   "lang": "it",
+   "category": "auto",
+   "min_min": 15,
+   "max": 200,
+   "scan": 300,
+   "accept_unknown_duration": true
+  },
+  {
+   "name": "Rai Documentari",
+   "handle": "@RaiDocumentari",
+   "lang": "it",
+   "category": "auto",
+   "min_min": 15,
+   "max": 300,
+   "scan": 400,
+   "accept_unknown_duration": true
+  },
+  {
+   "name": "Istituto Luce Cinecittà",
+   "handle": "@IstitutoLuceCinecitta",
+   "lang": "it",
+   "category": "storia",
+   "min_min": 10,
+   "max": 300,
+   "scan": 400,
+   "accept_unknown_duration": true
+  },
+  {
+   "name": "NASA",
+   "handle": "@NASA",
+   "lang": "en",
+   "category": "spazio",
+   "min_min": 20,
+   "max": 150,
+   "scan": 300
+  },
+  {
+   "name": "BBC Earth",
+   "handle": "@BBCEarth",
+   "lang": "en",
+   "category": "natura",
+   "min_min": 25,
+   "max": 150,
+   "scan": 300
+  },
+  {
+   "name": "Real Stories",
+   "handle": "@RealStories",
+   "lang": "en",
+   "category": "societa",
+   "min_min": 30,
+   "max": 300,
+   "scan": 400,
+   "accept_unknown_duration": true
+  },
+  {
+   "name": "Real Wild",
+   "handle": "@RealWild",
+   "lang": "en",
+   "category": "natura",
+   "min_min": 30,
+   "max": 200,
+   "scan": 300,
+   "accept_unknown_duration": true
+  },
+  {
+   "name": "VPRO Documentary",
+   "handle": "@VPRODocumentary",
+   "lang": "en",
+   "category": "auto",
+   "min_min": 20,
+   "max": 200,
+   "scan": 300,
+   "accept_unknown_duration": true
+  },
+  {
+   "name": "Al Jazeera English",
+   "handle": "@aljazeeraenglish",
+   "lang": "en",
+   "category": "auto",
+   "min_min": 22,
+   "max": 200,
+   "scan": 400,
+   "match": "documentary|witness|101 east|fault lines|people.*power|\\bfilm\\b"
+  },
+  {
+   "name": "CuriosityStream",
+   "handle": "@CuriosityStream",
+   "lang": "en",
+   "category": "auto",
+   "min_min": 30,
+   "max": 150,
+   "scan": 300
+  }
+ ],
+ "archive": [
+  {
+   "name": "Internet Archive (licenza libera)",
+   "query": "mediatype:movies AND (subject:documentary OR subject:documentaries) AND licenseurl:*creativecommons*",
+   "lang": "en",
+   "category": "auto",
+   "max": 400,
+   "min_downloads": 30
+  },
+  {
+   "name": "Internet Archive (italiano)",
+   "query": "mediatype:movies AND (language:Italian OR language:ita OR language:it) AND (subject:documentario OR subject:documentari OR subject:documentary) AND licenseurl:*creativecommons*",
+   "lang": "it",
+   "category": "auto",
+   "max": 300,
+   "min_downloads": 5
+  },
+  {
+   "name": "NASA (dominio pubblico)",
+   "query": "collection:nasa AND mediatype:movies",
+   "lang": "en",
+   "category": "spazio",
+   "max": 300,
+   "min_downloads": 100
+  },
+  {
+   "name": "Prelinger (dominio pubblico)",
+   "query": "collection:prelinger AND mediatype:movies",
+   "lang": "en",
+   "category": "storia",
+   "max": 300,
+   "min_downloads": 300
+  }
+ ]
+}
