@@ -28,10 +28,10 @@ OUT = os.path.join(ROOT, "doc", "catalogo.json")
 IDS = os.path.join(ROOT, "doc", "canali_id.json")
 
 UA = "Mozilla/5.0 (compatible; DoDiDocumentari/1.0; +https://github.com/DODITECH83/KODI)"
-MAX_ITEMS = 6000
+MAX_ITEMS = 12000
 DESC_MAX = 320
 DETAIL_BUDGET = 80          # dettagli (descrizione, tag) richiesti per ogni esecuzione
-RUN_SECONDS = 25 * 60       # tempo massimo totale
+RUN_SECONDS = 55 * 60       # tempo massimo totale
 
 CATEGORIE = ["natura", "storia", "scienza", "spazio", "viaggi", "societa", "crimine", "arte", "salute", "cibo", "sport", "altro"]
 
@@ -51,7 +51,12 @@ REGOLE = [
 ]
 RX = [(c, re.compile(r, re.I)) for c, r in REGOLE]
 SKIP_TITLE = re.compile(r"(#shorts?\b|\b(trailer|teaser|promo|sneak peek|behind the scenes|anteprima|highlights?|estratto|extract|livestream|live stream|compilation)\b)", re.I)
-IT_WORDS = {"il", "la", "le", "lo", "gli", "di", "del", "della", "dei", "delle", "che", "per", "con", "una", "un", "nel", "nella", "sono", "storia", "come", "dalla", "alla", "tra", "fra", "anni"}
+IT_WORDS = {"il", "la", "le", "lo", "gli", "di", "del", "della", "dei", "delle", "che", "per", "con", "una", "un", "nel", "nella", "sono", "storia", "come",
+            "dalla", "alla", "tra", "fra", "anni", "dello", "degli", "dell", "completo", "italiano", "italia", "puntata", "episodio", "stagione",
+            "inchiesta", "mistero", "misteri", "guerra", "vita", "mondo", "uomo", "dei", "sul", "sulla", "nei", "alle", "dal", "più", "è"}
+IT_STRONG = {"documentario", "documentari", "docuserie", "docu"}
+# titoli tipici delle ricaricazioni di film e serie coperti da diritti: nelle ricerche vengono scartati
+SKIP_SEARCH = re.compile(r"(film completo|full movie|serie tv|streaming|gratis|\bita\b.*\bhd\b|cartoni|reaction|reazione|karaoke|official video|videoclip|gameplay|tutorial|diretta|\blive\b|podcast)", re.I)
 
 
 def norm(s):
@@ -88,7 +93,7 @@ def guess_lang(title, default):
     if default and default != "auto":
         return default
     words = set(re.findall(r"[a-zàèéìòù']+", (title or "").lower()))
-    return "it" if len(words & IT_WORDS) >= 2 else "en"
+    return "it" if len(words & IT_WORDS) >= 2 or words & IT_STRONG else "en"
 
 
 def short(s, n=DESC_MAX):
@@ -167,16 +172,55 @@ def resolve_channel_id(handle, cache, net):
     return ""
 
 
+def search_urls(q, maxn):
+    # il filtro sp=EgIYAg e' "oltre 20 minuti"; se YouTube non lo accetta si ripiega sulla ricerca semplice
+    return ["https://www.youtube.com/results?search_query=%s&sp=EgIYAg%%253D%%253D" % urllib.parse.quote_plus(q),
+            "ytsearch%d:%s" % (maxn, q)]
+
+
+def find_channel(src, cache, net):
+    """Trova un canale YouTube dal nome, tenendo solo quelli il cui titolo corrisponde a 'expect'."""
+    key = "find:" + src["find"].lower()
+    if isinstance(cache.get(key), dict):
+        return cache[key]
+    url = "https://www.youtube.com/results?search_query=%s&sp=EgIQAg%%253D%%253D" % urllib.parse.quote_plus(src["find"])
+    best = None
+    for e in _flatten(net.ytlist(url, 15)):
+        m = re.search(r"/channel/(UC[\w-]{22})", str(e.get("url") or "")) or re.fullmatch(r"(UC[\w-]{22})", str(e.get("id") or e.get("channel_id") or ""))
+        title = e.get("channel") or e.get("title") or e.get("uploader") or ""
+        if not m or not title:
+            continue
+        if src.get("expect") and not re.search(src["expect"], title, re.I):
+            continue
+        subs = e.get("channel_follower_count") or 0
+        if best is None or subs > best[0]:
+            best = (subs, m.group(1), title)
+    if not best:
+        return None
+    cache[key] = {"id": best[1], "title": best[2], "subs": best[0]}
+    return cache[key]
+
+
 def yt_from_ytdlp(src, net):
     maxn = int(src.get("scan", 200))
-    info = net.ytlist(yt_url(src), maxn)
+    info, last = None, None
+    for u in (search_urls(src["search"], maxn) if src.get("search") else [yt_url(src)]):
+        try:
+            info = net.ytlist(u, maxn)
+        except Exception as e:
+            last, info = e, None
+        if _flatten(info):
+            break
+    if info is None and last:
+        raise last
     out = []
     for e in _flatten(info):
         vid = e.get("id") or ""
         if not re.fullmatch(r"[\w-]{11}", vid):
             continue
         out.append({"vid": vid, "title": e.get("title") or "", "dur": e.get("duration"), "views": e.get("view_count") or 0,
-                    "desc": e.get("description") or "", "p": None})
+                    "desc": e.get("description") or "", "p": None,
+                    "chan": e.get("channel") or e.get("uploader") or ""})
     chan = (info or {}).get("channel") or (info or {}).get("uploader") or ""
     return out, chan
 
@@ -216,6 +260,8 @@ def yt_from_rss(src, cache, net):
 def keep_yt(v, src, via_ytdlp):
     t = v["title"]
     if not t or SKIP_TITLE.search(t):
+        return False
+    if src.get("search") and (SKIP_SEARCH.search(t) or v["dur"] is None):
         return False
     if src.get("match") and not re.search(src["match"], t, re.I):
         return False
@@ -280,13 +326,35 @@ def build(sources, prev_items, cache, net, now=None, deadline=None):
     items, report = {}, []
 
     # ---- YouTube
+    search_rep = {"name": "Ricerche tematiche YouTube", "kind": "YouTube", "found": 0, "kept": 0, "via": "yt-dlp", "note": "", "_q": 0, "_bad": 0}
     for src in sources.get("youtube", []):
-        name = src.get("name") or src.get("handle") or src.get("playlist_id") or "?"
-        rep = {"name": name, "kind": "YouTube", "found": 0, "kept": 0, "via": "-", "note": ""}
-        report.append(rep)
+        src = dict(src)
+        name = src.get("name") or src.get("find") or src.get("handle") or src.get("playlist_id") or src.get("search") or "?"
+        if src.get("search"):
+            rep = search_rep
+            if not search_rep.get("_added"):
+                report.append(search_rep)
+                search_rep["_added"] = True
+            search_rep["_q"] += 1
+        else:
+            rep = {"name": name, "kind": "YouTube", "found": 0, "kept": 0, "via": "-", "note": ""}
+            report.append(rep)
         if time.time() > deadline:
             rep["note"] = "tempo esaurito"
             continue
+        if src.get("find") and not (src.get("channel_id") or src.get("handle") or src.get("playlist_id") or src.get("search")):
+            try:
+                ch = find_channel(src, cache, net)
+            except Exception as e:
+                ch = None
+                rep["note"] = "ricerca canale: %s" % str(e).splitlines()[0][:80]
+            if not ch:
+                rep["via"] = "FALLITO"
+                rep["note"] = rep["note"] or "canale non trovato su YouTube"
+                continue
+            src["channel_id"] = ch["id"]
+            rep["note"] = "canale: %s" % ch["title"]
+            src.setdefault("name", ch["title"])
         vids, chan, via = [], "", None
         try:
             vids, chan = yt_from_ytdlp(src, net)
@@ -301,7 +369,11 @@ def build(sources, prev_items, cache, net, now=None, deadline=None):
                 via = "rss"
             except Exception as e:
                 rep["note"] = (rep["note"] + " | " if rep["note"] else "") + "rss: %s" % str(e).splitlines()[0][:90]
-        rep["via"], rep["found"] = via or "FALLITO", len(vids)
+        if src.get("search"):
+            rep["found"] += len(vids)
+            search_rep["_bad"] += 0 if vids else 1
+        else:
+            rep["via"], rep["found"] = via or "FALLITO", len(vids)
         label = src.get("name") or chan or name
         n = 0
         for idx, v in enumerate(vids):
@@ -310,11 +382,13 @@ def build(sources, prev_items, cache, net, now=None, deadline=None):
             if not keep_yt(v, src, via == "yt-dlp"):
                 continue
             iid = "yt:" + v["vid"]
+            if src.get("search") and iid in items:
+                continue                      # gia' trovato da un canale o da un'altra ricerca
             old = prev.get(iid, {})
             p = old.get("p") or v["p"] or now
             it = {"id": iid, "t": re.sub(r"\s+", " ", v["title"]).strip(), "d": old.get("d") or short(v["desc"]),
                   "th": "https://i.ytimg.com/vi/%s/hqdefault.jpg" % v["vid"], "l": guess_lang(v["title"], src.get("lang", "auto")),
-                  "p": p, "s": label, "k": "yt", "v": v["views"] or old.get("v", 0), "x": old.get("x", 0)}
+                  "p": p, "s": (v.get("chan") or "YouTube") if src.get("search") else label, "k": "yt", "v": v["views"] or old.get("v", 0), "x": old.get("x", 0)}
             if v["dur"]:
                 it["r"] = int(v["dur"])
             elif old.get("r"):
@@ -323,7 +397,7 @@ def build(sources, prev_items, cache, net, now=None, deadline=None):
             it["_default"] = src.get("category", "auto")
             items[iid] = it
             n += 1
-        rep["kept"] = n
+        rep["kept"] += n
         # RSS vede solo gli ultimi video: conserva quelli gia' noti della stessa fonte
         if via == "rss":
             for iid, old in prev.items():
@@ -398,6 +472,7 @@ def build(sources, prev_items, cache, net, now=None, deadline=None):
         up = str(info.get("upload_date") or "")
         if re.fullmatch(r"\d{8}", up):
             it["y"] = int(up[:4])
+    search_rep["note"] = "%d ricerche, %d senza risultati" % (search_rep["_q"], search_rep["_bad"])
     report.append({"name": "dettagli video", "kind": "YouTube", "found": len(todo), "kept": done, "via": "yt-dlp",
                    "note": "falliti %d" % failed if failed else ""})
 
