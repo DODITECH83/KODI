@@ -1,0 +1,46 @@
+name: Aggiorna documentari
+
+on:
+  schedule:
+    - cron: '27 5 * * *'   # ogni giorno
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'doc/sources.json'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: aggiorna-doc
+  cancel-in-progress: false
+
+jobs:
+  documentari:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Installa yt-dlp (serve solo a leggere gli elenchi dei video)
+        run: python3 -m pip install --upgrade yt-dlp
+
+      - name: Prepara il catalogo
+        run: python3 tools/aggiorna_doc.py
+
+      - name: Salva se e' cambiato
+        run: |
+          git config user.name "DoDi documentari bot"
+          git config user.email "dodi-doc-bot@users.noreply.github.com"
+          git add doc/
+          if git diff --cached --quiet; then
+            echo "Catalogo invariato."
+          else
+            git commit -m "Catalogo documentari aggiornato"
+            git push
+          fi
