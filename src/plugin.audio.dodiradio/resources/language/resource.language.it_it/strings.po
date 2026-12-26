@@ -1,0 +1,190 @@
+# DoDi Radio e Podcast - Adry Doditech
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: it_IT\n"
+
+msgctxt "#30001"
+msgid "Radio"
+msgstr "Radio"
+
+msgctxt "#30002"
+msgid "Podcasts"
+msgstr "Podcast"
+
+msgctxt "#30003"
+msgid "Continue listening"
+msgstr "Continua ad ascoltare"
+
+msgctxt "#30004"
+msgid "Favourites"
+msgstr "Preferiti"
+
+msgctxt "#30008"
+msgid "Settings"
+msgstr "Impostazioni"
+
+msgctxt "#30101"
+msgid "All Italian radio stations"
+msgstr "Tutte le radio italiane"
+
+msgctxt "#30102"
+msgid "By genre"
+msgstr "Per genere"
+
+msgctxt "#30103"
+msgid "Recently played"
+msgstr "Ultime ascoltate"
+
+msgctxt "#30104"
+msgid "Search a radio"
+msgstr "Cerca una radio"
+
+msgctxt "#30105"
+msgid "Update the station list now"
+msgstr "Aggiorna l'elenco delle radio"
+
+msgctxt "#30106"
+msgid "Station list updated"
+msgstr "Elenco radio aggiornato"
+
+msgctxt "#30107"
+msgid "Could not update (using the saved list)"
+msgstr "Aggiornamento non riuscito (uso l'elenco salvato)"
+
+msgctxt "#30121"
+msgid "My podcasts"
+msgstr "I miei podcast"
+
+msgctxt "#30122"
+msgid "Top podcasts in Italy"
+msgstr "I podcast piu' ascoltati in Italia"
+
+msgctxt "#30123"
+msgid "Search a podcast"
+msgstr "Cerca un podcast"
+
+msgctxt "#30211"
+msgid "Pop and hits"
+msgstr "Pop e hit"
+
+msgctxt "#30212"
+msgid "Rock"
+msgstr "Rock"
+
+msgctxt "#30213"
+msgid "Dance and electronic"
+msgstr "Dance ed elettronica"
+
+msgctxt "#30214"
+msgid "Italian music"
+msgstr "Musica italiana"
+
+msgctxt "#30215"
+msgid "News and talk"
+msgstr "Notizie e parlato"
+
+msgctxt "#30216"
+msgid "Sport"
+msgstr "Sport"
+
+msgctxt "#30217"
+msgid "Classical and jazz"
+msgstr "Classica e jazz"
+
+msgctxt "#30218"
+msgid "Oldies and decades"
+msgstr "Anni passati"
+
+msgctxt "#30219"
+msgid "Religious"
+msgstr "Religiose"
+
+msgctxt "#30220"
+msgid "Other"
+msgstr "Altre"
+
+msgctxt "#30310"
+msgid "Remove from favourites"
+msgstr "Rimuovi dai preferiti"
+
+msgctxt "#30311"
+msgid "Add to favourites"
+msgstr "Aggiungi ai preferiti"
+
+msgctxt "#30312"
+msgid "Added to favourites"
+msgstr "Aggiunta ai preferiti"
+
+msgctxt "#30313"
+msgid "Removed from favourites"
+msgstr "Rimossa dai preferiti"
+
+msgctxt "#30320"
+msgid "No favourites yet: long-press a station to add it"
+msgstr "Nessun preferito: tieni premuto su una radio per aggiungerla"
+
+msgctxt "#30330"
+msgid "Nothing found"
+msgstr "Nessun risultato"
+
+msgctxt "#30340"
+msgid "Unsubscribe"
+msgstr "Annulla l'iscrizione"
+
+msgctxt "#30341"
+msgid "Subscribe to this podcast"
+msgstr "Iscriviti a questo podcast"
+
+msgctxt "#30342"
+msgid "Subscribed"
+msgstr "Iscritto"
+
+msgctxt "#30343"
+msgid "Subscription removed"
+msgstr "Iscrizione annullata"
+
+msgctxt "#30350"
+msgid "You are not subscribed to any podcast yet"
+msgstr "Non sei ancora iscritto a nessun podcast"
+
+msgctxt "#30351"
+msgid "Could not reach the podcast service. Check the connection."
+msgstr "Servizio podcast non raggiungibile. Controlla la connessione."
+
+msgctxt "#30352"
+msgid "Nothing to resume yet"
+msgstr "Ancora niente da riprendere"
+
+msgctxt "#30360"
+msgid "Mark as played"
+msgstr "Segna come ascoltato"
+
+msgctxt "#30361"
+msgid "Mark as not played"
+msgstr "Segna come da ascoltare"
+
+msgctxt "#30400"
+msgid "General"
+msgstr "Generali"
+
+msgctxt "#30401"
+msgid "Radio stations"
+msgstr "Radio"
+
+msgctxt "#30402"
+msgid "Podcasts"
+msgstr "Podcast"
+
+msgctxt "#30410"
+msgid "Address of the radio list file"
+msgstr "Indirizzo del file con l'elenco delle radio"
+
+msgctxt "#30411"
+msgid "Refresh the list every (hours)"
+msgstr "Aggiorna l'elenco ogni (ore)"
+
+msgctxt "#30412"
+msgid "When resuming, go back by (seconds)"
+msgstr "Quando riprendi, torna indietro di (secondi)"
+
