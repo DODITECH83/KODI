@@ -42,5 +42,11 @@ jobs:
             echo "Catalogo invariato."
           else
             git commit -m "Catalogo documentari aggiornato"
-            git push
+            # se nel frattempo il repository e' cambiato, scarica le novita' e riprova
+            for i in 1 2 3 4 5; do
+              git pull --rebase origin main && git push && exit 0
+              sleep 5
+            done
+            echo "Non sono riuscito a salvare il catalogo"
+            exit 1
           fi
