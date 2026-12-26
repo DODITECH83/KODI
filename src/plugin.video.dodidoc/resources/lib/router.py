@@ -138,6 +138,7 @@ def home():
     folder(L(30001), action="cats")
     folder(L(30002), action="new")
     folder(L(30003), action="italiani")
+    folder(L(30012), action="sources")
     folder(L(30004), action="random", playable=True)
     folder(L(30005), action="cont")
     folder(L(30006), action="favs")
@@ -162,6 +163,21 @@ def show_cat(c, page):
     if int(page or 1) == 1 and items:
         folder(L(30011), action="random", c=c, playable=True)
     listing(items, store(), page, {"action": "cat", "c": c})
+
+
+def show_sources():
+    srcs = C.sources(visible())
+    for name, n in srcs:
+        if n >= 2:
+            folder("%s  (%d)" % (name, n), action="src", s=name)
+    if not srcs:
+        notify(L(30209))
+    end()
+
+
+def show_src(name, page):
+    xbmcplugin.setPluginCategory(HANDLE, name)
+    listing(C.newest(C.by_source(visible(), name)), store(), page, {"action": "src", "s": name})
 
 
 def show_new(page):
@@ -277,6 +293,10 @@ def run():
         cats()
     elif a == "cat":
         show_cat(q.get("c", "altro"), page)
+    elif a == "sources":
+        show_sources()
+    elif a == "src":
+        show_src(q.get("s", ""), page)
     elif a == "new":
         show_new(page)
     elif a == "italiani":

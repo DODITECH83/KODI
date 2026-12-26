@@ -48,6 +48,10 @@ msgctxt "#30011"
 msgid "Surprise me in this category"
 msgstr "Surprise me in this category"
 
+msgctxt "#30012"
+msgid "By channel or source"
+msgstr "By channel or source"
+
 msgctxt "#30101"
 msgid "Nature and animals"
 msgstr "Nature and animals"

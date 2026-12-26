@@ -52,6 +52,18 @@ def search(items, q):
     return [i for _, i in res]
 
 
+def sources(items):
+    """[(nome fonte, quanti)] dal piu' ricco al piu' piccolo."""
+    out = {}
+    for i in items:
+        out[i.get("s", "")] = out.get(i.get("s", ""), 0) + 1
+    return sorted(((k, v) for k, v in out.items() if k), key=lambda kv: (-kv[1], kv[0].lower()))
+
+
+def by_source(items, name):
+    return [i for i in items if i.get("s") == name]
+
+
 def newest(items):
     return sorted(items, key=lambda i: i.get("p", 0), reverse=True)
 
