@@ -1,5 +1,29 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <addons>
+<addon id="plugin.audio.dodiradio" name="DoDi Radio e Podcast" version="1.0.0" provider-name="Adry Doditech">
+  <requires>
+    <import addon="xbmc.python" version="3.0.0"/>
+  </requires>
+  <extension point="xbmc.python.pluginsource" library="default.py">
+    <provides>audio</provides>
+  </extension>
+  <extension point="xbmc.service" library="service.py" start="login"/>
+  <extension point="xbmc.addon.metadata">
+    <summary lang="it_IT">Le radio italiane e i tuoi podcast, con ripresa dall'ultimo punto</summary>
+    <summary lang="en_GB">Italian radio and your podcasts, resuming where you left off</summary>
+    <description lang="it_IT">Ascolta le radio italiane con i loro flussi pubblici e i podcast tramite i loro feed pubblici. Preferiti, ultime radio ascoltate, iscrizione ai podcast e ripresa automatica dall'ultimo punto ascoltato. L'audio continua anche con lo schermo spento, dove il dispositivo lo consente.</description>
+    <description lang="en_GB">Listen to Italian radio stations through their public streams and to podcasts through their public feeds. Favourites, recently played stations, podcast subscriptions and automatic resume from where you stopped. Audio keeps playing with the screen off where the device allows it.</description>
+    <disclaimer lang="it_IT">DoDi Radio e Podcast non ospita contenuti: riproduce i flussi e i feed pubblici messi a disposizione dalle emittenti e dagli autori.</disclaimer>
+    <platform>all</platform>
+    <license>GPL-2.0-or-later</license>
+    <source>https://github.com/DODITECH83/KODI</source>
+    <assets>
+      <icon>icon.png</icon>
+      <fanart>fanart.jpg</fanart>
+    </assets>
+    <news>1.0.0: prima versione.</news>
+  </extension>
+</addon>
 <addon id="plugin.program.dodiboost" name="DoDi Boost" version="1.0.0" provider-name="Adry Doditech">
   <requires>
     <import addon="xbmc.python" version="3.0.0"/>
