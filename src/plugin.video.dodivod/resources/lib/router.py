@@ -25,7 +25,6 @@ PROFILE = xbmcvfs.translatePath(ADDON.getAddonInfo("profile"))
 ICON, FANART = os.path.join(PATH, "icon.png"), os.path.join(PATH, "fanart.jpg")
 BUNDLE = os.path.join(PATH, "resources", "data", "catalogo.json")
 SECTIONS = [("film", 30001), ("serie", 30002), ("kids", 30003), ("concerti", 30004), ("teatro", 30005), ("imparare", 30006)]
-SUITE = [("Stasera in TV", "plugin.video.staseraintv"), ("Radio e Podcast", "plugin.audio.dodiradio"), ("DoDiStream", "plugin.video.dodistream")]
 PAGE = 60
 WINPROP = "dodivod.now"
 UNLOCK = "dodivod.unlock"
@@ -197,6 +196,11 @@ def installed(addon_id):
     return xbmc.getCondVisibility("System.HasAddon(%s)" % addon_id)
 
 
+def newest(items):
+    """Piu' recenti per primi; con 'Italiano e inglese' i contenuti in italiano vengono prima."""
+    return C.newest(items, it_first=str(ADDON.getSetting("lang_mode") or "2") == "2")
+
+
 def home():
     items = cat().items()
     if not items and not dove().items():
@@ -210,18 +214,11 @@ def home():
     for sec, sid in SECTIONS:
         n = kids if sec == "kids" else cn.get(sec, 0)
         folder("%s  (%d)" % (L(sid), n) if n else L(sid), action="sec", sec=sec)
-    if installed("plugin.video.dodidoc"):
-        folder(L(30007), _url="plugin://plugin.video.dodidoc/")
-    else:
-        folder(L(30007), playable=True, action="missing", n="DoDi Documentari")
     folder(L(30008), action="dove")
     folder(L(30009), action="search")
     folder(L(30014), action="new")
     folder(L(30010), action="cont")
     folder(L(30011), action="favs")
-    for name, aid in SUITE:
-        if installed(aid):
-            folder(name, _url="plugin://%s/" % aid)
     folder(L(30242), playable=True, action="yt_guide")
     folder(L(30012), playable=True, action="refresh")
     folder(L(30013), playable=True, action="settings")
@@ -247,12 +244,12 @@ def show_sec(sec):
 
 def show_gen(sec, g, page):
     xbmcplugin.setPluginCategory(HANDLE, G.label(sec, g, lang()))
-    listing(C.newest(C.in_cat(visible(sec), g)), store(), page, {"action": "gen", "sec": sec, "g": g})
+    listing(newest(C.in_cat(visible(sec), g)), store(), page, {"action": "gen", "sec": sec, "g": g})
 
 
 def show_new(sec, page):
     items = visible(sec) if sec else visible()
-    listing(C.newest(items), store(), page, {"action": "new", "sec": sec} if sec else {"action": "new"})
+    listing(newest(items), store(), page, {"action": "new", "sec": sec} if sec else {"action": "new"})
 
 
 def show_cont():

@@ -67,8 +67,11 @@ def by_source(items, name):
     return [i for i in items if i.get("s") == name]
 
 
-def newest(items):
-    return sorted(items, key=lambda i: i.get("p", 0), reverse=True)
+def newest(items, it_first=False):
+    res = sorted(items, key=lambda i: i.get("p", 0), reverse=True)
+    if it_first:
+        res.sort(key=lambda i: i.get("l") != "it")   # ordinamento stabile: gli italiani in testa
+    return res
 
 
 def pick_random(items, exclude=()):
