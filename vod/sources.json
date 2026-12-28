@@ -1,0 +1,554 @@
+{
+ "_note": "Fonti di DoDi VOD per sezione. Stesse regole di doc/sources.json: 'find' + 'expect' per trovare il canale per nome, 'handle' per @nome esatto, 'min_min' = durata minima in minuti. Solo canali ufficiali e archivi con materiale libero.",
+ "sections": {
+  "film": {
+   "youtube": [
+    {
+     "find": "Rai Cinema Channel",
+     "expect": "rai ?cinema",
+     "lang": "it",
+     "category": "auto",
+     "min_min": 40,
+     "max": 300,
+     "scan": 300,
+     "accept_unknown_duration": true
+    },
+    {
+     "find": "Cineteca di Bologna",
+     "expect": "cineteca di bologna",
+     "lang": "it",
+     "category": "classici",
+     "min_min": 30,
+     "max": 300,
+     "scan": 300,
+     "accept_unknown_duration": true
+    },
+    {
+     "find": "Cineteca Nazionale CSC",
+     "expect": "cineteca nazionale|centro sperimentale",
+     "lang": "it",
+     "category": "classici",
+     "min_min": 30,
+     "max": 300,
+     "scan": 300,
+     "accept_unknown_duration": true
+    },
+    {
+     "find": "Popcornflix",
+     "expect": "popcornflix",
+     "lang": "en",
+     "category": "auto",
+     "min_min": 60,
+     "max": 300,
+     "scan": 300,
+     "accept_unknown_duration": true
+    },
+    {
+     "find": "FilmRise Movies",
+     "expect": "filmrise",
+     "lang": "en",
+     "category": "auto",
+     "min_min": 60,
+     "max": 300,
+     "scan": 300,
+     "accept_unknown_duration": true
+    },
+    {
+     "find": "Timeless Classic Movies",
+     "expect": "classic",
+     "lang": "en",
+     "category": "classici",
+     "min_min": 60,
+     "max": 300,
+     "scan": 300,
+     "accept_unknown_duration": true
+    }
+   ],
+   "archive": [
+    {
+     "name": "Internet Archive (film, dominio pubblico)",
+     "query": "collection:feature_films AND mediatype:movies",
+     "lang": "en",
+     "category": "auto",
+     "max": 400,
+     "min_downloads": 300
+    },
+    {
+     "name": "Internet Archive (film italiani)",
+     "query": "collection:feature_films AND mediatype:movies AND (language:Italian OR language:ita)",
+     "lang": "it",
+     "category": "auto",
+     "max": 300,
+     "min_downloads": 5
+    },
+    {
+     "name": "Internet Archive (cinema muto)",
+     "query": "collection:silent_films AND mediatype:movies",
+     "lang": "en",
+     "category": "classici",
+     "max": 300,
+     "min_downloads": 200
+    },
+    {
+     "name": "Internet Archive (film, licenza libera)",
+     "query": "mediatype:movies AND (subject:film OR subject:cinema OR subject:\"feature film\") AND licenseurl:*creativecommons*",
+     "lang": "en",
+     "category": "auto",
+     "max": 300,
+     "min_downloads": 100
+    }
+   ]
+  },
+  "serie": {
+   "youtube": [
+    {
+     "find": "Rai Fiction",
+     "expect": "^rai",
+     "lang": "it",
+     "category": "drammatica",
+     "min_min": 25,
+     "max": 300,
+     "scan": 300,
+     "accept_unknown_duration": true
+    },
+    {
+     "find": "Rai Teche",
+     "expect": "rai ?teche",
+     "lang": "it",
+     "category": "altro",
+     "min_min": 15,
+     "max": 300,
+     "scan": 300,
+     "accept_unknown_duration": true
+    },
+    {
+     "find": "Yamato Animation",
+     "expect": "yamato",
+     "lang": "it",
+     "category": "anime",
+     "min_min": 15,
+     "max": 300,
+     "scan": 300,
+     "accept_unknown_duration": true
+    },
+    {
+     "find": "Muse Italia",
+     "expect": "muse",
+     "lang": "it",
+     "category": "anime",
+     "min_min": 15,
+     "max": 300,
+     "scan": 300,
+     "accept_unknown_duration": true
+    },
+    {
+     "find": "FilmRise Classic TV",
+     "expect": "filmrise",
+     "lang": "en",
+     "category": "altro",
+     "min_min": 20,
+     "max": 300,
+     "scan": 300,
+     "accept_unknown_duration": true
+    }
+   ],
+   "archive": [
+    {
+     "name": "Internet Archive (serie classiche)",
+     "query": "collection:classic_tv AND mediatype:movies",
+     "lang": "en",
+     "category": "altro",
+     "max": 300,
+     "min_downloads": 200
+    }
+   ]
+  },
+  "kids": {
+   "youtube": [
+    {
+     "find": "Rai Yoyo",
+     "expect": "yoyo",
+     "lang": "it",
+     "category": "cartoni",
+     "min_min": 3,
+     "max": 400,
+     "scan": 400,
+     "accept_unknown_duration": true
+    },
+    {
+     "find": "Rai Gulp",
+     "expect": "gulp",
+     "lang": "it",
+     "category": "cartoni",
+     "min_min": 3,
+     "max": 300,
+     "scan": 300,
+     "accept_unknown_duration": true
+    },
+    {
+     "find": "Pocoyo in italiano",
+     "expect": "pocoyo",
+     "lang": "it",
+     "category": "prescolare",
+     "min_min": 3,
+     "max": 300,
+     "scan": 300,
+     "accept_unknown_duration": true
+    },
+    {
+     "find": "Masha e Orso",
+     "expect": "masha",
+     "lang": "it",
+     "category": "cartoni",
+     "min_min": 3,
+     "max": 300,
+     "scan": 300,
+     "accept_unknown_duration": true
+    },
+    {
+     "find": "Peppa Pig Italiano",
+     "expect": "peppa",
+     "lang": "it",
+     "category": "cartoni",
+     "min_min": 3,
+     "max": 300,
+     "scan": 300,
+     "accept_unknown_duration": true
+    },
+    {
+     "find": "Bing Italiano",
+     "expect": "bing",
+     "lang": "it",
+     "category": "cartoni",
+     "min_min": 3,
+     "max": 200,
+     "scan": 200,
+     "accept_unknown_duration": true
+    },
+    {
+     "find": "Zecchino d'Oro",
+     "expect": "zecchino",
+     "lang": "it",
+     "category": "canzoni",
+     "min_min": 3,
+     "max": 300,
+     "scan": 300,
+     "accept_unknown_duration": true
+    },
+    {
+     "find": "Pinkfong Italiano",
+     "expect": "pinkfong",
+     "lang": "it",
+     "category": "canzoni",
+     "min_min": 3,
+     "max": 200,
+     "scan": 200,
+     "accept_unknown_duration": true
+    },
+    {
+     "find": "Thomas e i suoi amici Italiano",
+     "expect": "thomas",
+     "lang": "it",
+     "category": "cartoni",
+     "min_min": 3,
+     "max": 300,
+     "scan": 300,
+     "accept_unknown_duration": true
+    },
+    {
+     "find": "Cartoonito Italia",
+     "expect": "cartoonito",
+     "lang": "it",
+     "category": "cartoni",
+     "min_min": 3,
+     "max": 300,
+     "scan": 300,
+     "accept_unknown_duration": true
+    },
+    {
+     "find": "Disney Junior Italia",
+     "expect": "disney junior",
+     "lang": "it",
+     "category": "cartoni",
+     "min_min": 5,
+     "max": 300,
+     "scan": 300,
+     "accept_unknown_duration": true
+    },
+    {
+     "find": "Geronimo Stilton",
+     "expect": "stilton",
+     "lang": "it",
+     "category": "cartoni",
+     "min_min": 5,
+     "max": 200,
+     "scan": 200,
+     "accept_unknown_duration": true
+    },
+    {
+     "find": "LooLoo Kids Italiano",
+     "expect": "loo ?loo",
+     "lang": "it",
+     "category": "canzoni",
+     "min_min": 3,
+     "max": 300,
+     "scan": 300,
+     "accept_unknown_duration": true
+    }
+   ]
+  },
+  "concerti": {
+   "youtube": [
+    {
+     "find": "ARTE Concert",
+     "expect": "arte concert",
+     "lang": "en",
+     "category": "auto",
+     "min_min": 15,
+     "max": 300,
+     "scan": 300,
+     "accept_unknown_duration": true
+    },
+    {
+     "find": "Rockpalast",
+     "expect": "rockpalast",
+     "lang": "en",
+     "category": "rock",
+     "min_min": 20,
+     "max": 300,
+     "scan": 300,
+     "accept_unknown_duration": true
+    },
+    {
+     "find": "Montreux Jazz Festival",
+     "expect": "montreux",
+     "lang": "en",
+     "category": "jazz",
+     "min_min": 15,
+     "max": 300,
+     "scan": 300,
+     "accept_unknown_duration": true
+    },
+    {
+     "find": "KEXP",
+     "expect": "kexp",
+     "lang": "en",
+     "category": "auto",
+     "min_min": 8,
+     "max": 300,
+     "scan": 300,
+     "accept_unknown_duration": true
+    },
+    {
+     "find": "NPR Music",
+     "expect": "^npr",
+     "lang": "en",
+     "category": "auto",
+     "min_min": 8,
+     "max": 200,
+     "scan": 200,
+     "accept_unknown_duration": true
+    },
+    {
+     "find": "Arena di Verona",
+     "expect": "arena di verona",
+     "lang": "it",
+     "category": "opera",
+     "min_min": 15,
+     "max": 300,
+     "scan": 300,
+     "accept_unknown_duration": true
+    },
+    {
+     "find": "Teatro alla Scala",
+     "expect": "scala",
+     "lang": "it",
+     "category": "classica",
+     "min_min": 15,
+     "max": 300,
+     "scan": 300,
+     "accept_unknown_duration": true
+    },
+    {
+     "find": "Berliner Philharmoniker",
+     "expect": "berliner phil",
+     "lang": "en",
+     "category": "classica",
+     "min_min": 20,
+     "max": 200,
+     "scan": 200,
+     "accept_unknown_duration": true
+    },
+    {
+     "find": "Royal Opera House",
+     "expect": "royal opera",
+     "lang": "en",
+     "category": "opera",
+     "min_min": 20,
+     "max": 200,
+     "scan": 200,
+     "accept_unknown_duration": true
+    },
+    {
+     "find": "Concertone Primo Maggio",
+     "expect": "primo maggio|concertone",
+     "lang": "it",
+     "category": "italiana",
+     "min_min": 10,
+     "max": 300,
+     "scan": 300,
+     "accept_unknown_duration": true
+    },
+    {
+     "find": "Sanremo Rai",
+     "expect": "sanremo",
+     "lang": "it",
+     "category": "italiana",
+     "min_min": 8,
+     "max": 300,
+     "scan": 300,
+     "accept_unknown_duration": true
+    }
+   ],
+   "archive": [
+    {
+     "name": "Internet Archive (concerti, licenza libera)",
+     "query": "mediatype:movies AND subject:concert AND licenseurl:*creativecommons*",
+     "lang": "en",
+     "category": "auto",
+     "max": 300,
+     "min_downloads": 30
+    }
+   ]
+  },
+  "teatro": {
+   "youtube": [
+    {
+     "find": "Piccolo Teatro di Milano",
+     "expect": "piccolo teatro",
+     "lang": "it",
+     "category": "teatro",
+     "min_min": 20,
+     "max": 300,
+     "scan": 300,
+     "accept_unknown_duration": true
+    },
+    {
+     "find": "Teatro San Carlo",
+     "expect": "san carlo",
+     "lang": "it",
+     "category": "opera",
+     "min_min": 20,
+     "max": 300,
+     "scan": 300,
+     "accept_unknown_duration": true
+    },
+    {
+     "find": "Teatro dell'Opera di Roma",
+     "expect": "opera di roma",
+     "lang": "it",
+     "category": "opera",
+     "min_min": 20,
+     "max": 300,
+     "scan": 300,
+     "accept_unknown_duration": true
+    },
+    {
+     "find": "Metropolitan Opera",
+     "expect": "metropolitan opera",
+     "lang": "en",
+     "category": "opera",
+     "min_min": 20,
+     "max": 200,
+     "scan": 200,
+     "accept_unknown_duration": true
+    },
+    {
+     "find": "Bolshoi Theatre",
+     "expect": "bolshoi",
+     "lang": "en",
+     "category": "balletto",
+     "min_min": 20,
+     "max": 200,
+     "scan": 200,
+     "accept_unknown_duration": true
+    },
+    {
+     "name": "Rai Cultura (teatro e opera)",
+     "handle": "@RaiCultura",
+     "lang": "it",
+     "category": "auto",
+     "min_min": 20,
+     "max": 300,
+     "scan": 600,
+     "accept_unknown_duration": true,
+     "match": "teatro|opera|balletto|lirica|commedia"
+    }
+   ]
+  },
+  "imparare": {
+   "youtube": [
+    {
+     "find": "Rai Scuola",
+     "expect": "^rai",
+     "lang": "it",
+     "category": "auto",
+     "min_min": 10,
+     "max": 400,
+     "scan": 400,
+     "accept_unknown_duration": true
+    },
+    {
+     "find": "Khan Academy Italiano",
+     "expect": "khan academy",
+     "lang": "it",
+     "category": "auto",
+     "min_min": 5,
+     "max": 300,
+     "scan": 300,
+     "accept_unknown_duration": true
+    },
+    {
+     "find": "MIT OpenCourseWare",
+     "expect": "mit opencourseware",
+     "lang": "en",
+     "category": "auto",
+     "min_min": 20,
+     "max": 200,
+     "scan": 200,
+     "accept_unknown_duration": true
+    },
+    {
+     "find": "Sapienza Università di Roma",
+     "expect": "sapienza",
+     "lang": "it",
+     "category": "umanistiche",
+     "min_min": 15,
+     "max": 300,
+     "scan": 300,
+     "accept_unknown_duration": true
+    },
+    {
+     "find": "Politecnico di Milano",
+     "expect": "politecnico",
+     "lang": "it",
+     "category": "scienze",
+     "min_min": 15,
+     "max": 300,
+     "scan": 300,
+     "accept_unknown_duration": true
+    },
+    {
+     "find": "Federica Web Learning",
+     "expect": "federica",
+     "lang": "it",
+     "category": "auto",
+     "min_min": 15,
+     "max": 300,
+     "scan": 300,
+     "accept_unknown_duration": true
+    }
+   ]
+  }
+ }
+}
