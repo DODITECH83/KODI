@@ -76,14 +76,15 @@ def first(v):
     return v if v is not None else ""
 
 
-def classify(title, extra="", default="altro"):
+def classify(title, extra="", default="altro", rules=None):
+    rules = rules or RX
     t = norm(title)
-    for cat, rx in RX:
+    for cat, rx in rules:
         if rx.search(t):
             return cat
     e = norm(extra)
     if e:
-        for cat, rx in RX:
+        for cat, rx in rules:
             if rx.search(e):
                 return cat
     return default
@@ -261,7 +262,8 @@ def keep_yt(v, src, via_ytdlp):
     t = v["title"]
     if not t or SKIP_TITLE.search(t):
         return False
-    if src.get("search") and (SKIP_SEARCH.search(t) or v["dur"] is None):
+    skip = re.compile(src["skip_search"], re.I) if src.get("skip_search") else SKIP_SEARCH
+    if src.get("search") and (skip.search(t) or v["dur"] is None):
         return False
     if src.get("match") and not re.search(src["match"], t, re.I):
         return False
@@ -319,7 +321,8 @@ def save_json(path, data, compact=False):
         f.write("\n")
 
 
-def build(sources, prev_items, cache, net, now=None, deadline=None):
+def build(sources, prev_items, cache, net, now=None, deadline=None, cats=None, rules=None, details=True, rules_first=False):
+    cats = cats or CATEGORIE
     now = int(now or time.time())
     deadline = deadline or (time.time() + RUN_SECONDS)
     prev = {i["id"]: i for i in prev_items if isinstance(i, dict) and i.get("id")}
@@ -426,6 +429,8 @@ def build(sources, prev_items, cache, net, now=None, deadline=None):
             if not ident or not title or SKIP_TITLE.search(title) or int(first(d.get("downloads")) or 0) < mind:
                 continue
             iid = "ia:" + ident
+            if iid in items:
+                continue
             old = prev.get(iid, {})
             try:
                 p = int(datetime.fromisoformat(str(first(d.get("publicdate"))).replace("Z", "+00:00")).timestamp())
@@ -440,6 +445,7 @@ def build(sources, prev_items, cache, net, now=None, deadline=None):
                   "v": int(first(d.get("downloads")) or 0), "x": 1, "_default": src.get("category", "auto")}
             if year:
                 it["y"] = year
+                it["_extra"] = "%d %s" % (year, it["d"])
             r = ia_runtime_seconds(d.get("runtime"))
             if r:
                 it["r"] = r
@@ -447,7 +453,7 @@ def build(sources, prev_items, cache, net, now=None, deadline=None):
             rep["kept"] += 1
 
     # ---- dettagli (descrizione, tag) per i video YouTube non ancora arricchiti, con un tetto
-    todo = [i for i in items.values() if i["k"] == "yt" and not i.get("x")]
+    todo = [i for i in items.values() if i["k"] == "yt" and not i.get("x")] if details else []
     todo.sort(key=lambda i: i["p"], reverse=True)
     budget, done, failed = DETAIL_BUDGET, 0, 0
     for it in todo:
@@ -473,8 +479,9 @@ def build(sources, prev_items, cache, net, now=None, deadline=None):
         if re.fullmatch(r"\d{8}", up):
             it["y"] = int(up[:4])
     search_rep["note"] = "%d ricerche, %d senza risultati" % (search_rep["_q"], search_rep["_bad"])
-    report.append({"name": "dettagli video", "kind": "YouTube", "found": len(todo), "kept": done, "via": "yt-dlp",
-                   "note": "falliti %d" % failed if failed else ""})
+    if details:
+        report.append({"name": "dettagli video", "kind": "YouTube", "found": len(todo), "kept": done, "via": "yt-dlp",
+                       "note": "falliti %d" % failed if failed else ""})
 
     # ---- categoria, dedupe, ordine
     final, seen = [], set()
@@ -482,10 +489,12 @@ def build(sources, prev_items, cache, net, now=None, deadline=None):
         default = it.pop("_default", "auto")
         extra = it.pop("_extra", "")
         if not it.get("c") or not it.get("x"):
-            if default in CATEGORIE and default != "altro":
+            if rules_first:      # prima le regole sul titolo; il genere della fonte vale solo come ripiego
+                it["c"] = classify(it["t"], extra or it.get("d", ""), default if default in cats else "altro", rules)
+            elif default in cats and default != "altro":
                 it["c"] = default
             else:
-                it["c"] = classify(it["t"], extra or it.get("d", ""), "altro")
+                it["c"] = classify(it["t"], extra or it.get("d", ""), "altro", rules)
         key = (norm(re.sub(r"\|.*$", "", it["t"])).strip(), it["l"])
         key = (re.sub(r"[^a-z0-9]+", "", key[0]), key[1])
         if not key[0] or key in seen:
