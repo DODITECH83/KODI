@@ -1,0 +1,46 @@
+name: Aggiorna Dove
+
+on:
+  schedule:
+    - cron: '47 5 * * *'   # ogni giorno
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: aggiorna-dove
+  cancel-in-progress: false
+
+jobs:
+  dove:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Prepara l'elenco dei titoli gratuiti
+        env:
+          TMDB_KEY: ${{ secrets.TMDB_KEY }}
+        run: python3 tools/aggiorna_dove.py
+
+      - name: Salva se e' cambiato
+        run: |
+          git config user.name "DoDi Dove bot"
+          git config user.email "dodi-dove-bot@users.noreply.github.com"
+          git add dove/ 2>/dev/null || true
+          if git diff --cached --quiet; then
+            echo "Elenco invariato."
+          else
+            git commit -m "Elenco titoli gratuiti aggiornato"
+            for i in 1 2 3 4 5; do
+              git pull --rebase origin main && git push && exit 0
+              sleep 5
+            done
+            echo "Non sono riuscito a salvare l'elenco"
+            exit 1
+          fi
