@@ -207,3 +207,47 @@ msgstr "Italian only"
 msgctxt "#30422"
 msgid "Italian and English"
 msgstr "Italian and English"
+
+msgctxt "#30240"
+msgid "Open in the YouTube app"
+msgstr ""
+
+msgctxt "#30241"
+msgid "Play with the YouTube add-on"
+msgstr ""
+
+msgctxt "#30242"
+msgid "If YouTube stops (help)"
+msgstr ""
+
+msgctxt "#30244"
+msgid "Opening the YouTube app..."
+msgstr ""
+
+msgctxt "#30430"
+msgid "YouTube playback"
+msgstr ""
+
+msgctxt "#30431"
+msgid "Automatic (YouTube app on Android)"
+msgstr ""
+
+msgctxt "#30432"
+msgid "Kodi YouTube add-on"
+msgstr ""
+
+msgctxt "#30433"
+msgid "Official YouTube app (Android)"
+msgstr ""
+
+msgctxt "#30434"
+msgid "YouTube"
+msgstr ""
+
+msgctxt "#30435"
+msgid "Hide content that needs YouTube"
+msgstr ""
+
+msgctxt "#30243"
+msgid "IF YOUTUBE STOPS AFTER A FEW SECONDS\n\n1) On Android, Google TV and Fire TV: open this add-on's Settings > YouTube > YouTube playback and choose \"Official YouTube app\". No API keys needed. Resume position is not kept.\n\n2) With the Kodi YouTube add-on: it needs your own free Google API Key, API Id and API Secret (Settings > API). See github.com/anxdpanic/plugin.video.youtube/wiki/Personal-API-Keys\n\n3) If picture or sound break: in the YouTube add-on's MPEG-DASH settings keep a single video codec (H.264, disable AV1) and update InputStream Adaptive.\n\n4) Or enable \"Hide content that needs YouTube\" in this add-on's settings."
+msgstr ""

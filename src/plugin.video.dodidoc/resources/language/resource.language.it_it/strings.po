@@ -207,3 +207,47 @@ msgstr "Solo italiano"
 msgctxt "#30422"
 msgid "Italian and English"
 msgstr "Italiano e inglese"
+
+msgctxt "#30240"
+msgid "Open in the YouTube app"
+msgstr "Apri nell'app YouTube"
+
+msgctxt "#30241"
+msgid "Play with the YouTube add-on"
+msgstr "Riproduci con l'add-on YouTube"
+
+msgctxt "#30242"
+msgid "If YouTube stops (help)"
+msgstr "Se YouTube si blocca (guida)"
+
+msgctxt "#30244"
+msgid "Opening the YouTube app..."
+msgstr "Apro l'app YouTube..."
+
+msgctxt "#30430"
+msgid "YouTube playback"
+msgstr "Riproduzione YouTube"
+
+msgctxt "#30431"
+msgid "Automatic (YouTube app on Android)"
+msgstr "Automatica (app YouTube su Android)"
+
+msgctxt "#30432"
+msgid "Kodi YouTube add-on"
+msgstr "Add-on YouTube di Kodi"
+
+msgctxt "#30433"
+msgid "Official YouTube app (Android)"
+msgstr "App YouTube ufficiale (Android)"
+
+msgctxt "#30434"
+msgid "YouTube"
+msgstr "YouTube"
+
+msgctxt "#30435"
+msgid "Hide content that needs YouTube"
+msgstr "Nascondi i contenuti che richiedono YouTube"
+
+msgctxt "#30243"
+msgid "IF YOUTUBE STOPS AFTER A FEW SECONDS\n\n1) On Android, Google TV and Fire TV: open this add-on's Settings > YouTube > YouTube playback and choose \"Official YouTube app\". No API keys needed. Resume position is not kept.\n\n2) With the Kodi YouTube add-on: it needs your own free Google API Key, API Id and API Secret (Settings > API). See github.com/anxdpanic/plugin.video.youtube/wiki/Personal-API-Keys\n\n3) If picture or sound break: in the YouTube add-on's MPEG-DASH settings keep a single video codec (H.264, disable AV1) and update InputStream Adaptive.\n\n4) Or enable \"Hide content that needs YouTube\" in this add-on's settings."
+msgstr "SE YOUTUBE SI BLOCCA DOPO POCHI SECONDI\n\n1) SU ANDROID, GOOGLE TV E FIRE TV (la soluzione piu' semplice)\nApri Impostazioni di questo add-on > YouTube > Riproduzione YouTube e scegli \"App YouTube ufficiale\". I video si aprono nell'app YouTube del dispositivo: non servono chiavi API e non c'e' il blocco. Si perde solo la ripresa automatica dall'ultimo punto. Se l'app YouTube non e' installata, installala dal Play Store o dall'Appstore.\n\n2) CON L'ADD-ON YOUTUBE DI KODI (Windows o altri dispositivi)\nL'add-on YouTube ha bisogno di chiavi personali gratuite di Google: API Key, API Id e API Secret. Si creano in Google Cloud (progetto nuovo > abilita YouTube Data API v3 > credenziali: chiave API e ID client OAuth di tipo \"TV e dispositivi con input limitato\"). Poi si inseriscono in Impostazioni dell'add-on YouTube > API. Istruzioni complete: github.com/anxdpanic/plugin.video.youtube/wiki/Personal-API-Keys\n\n3) SE IMMAGINE E AUDIO SI ROVINANO\nNelle impostazioni dell'add-on YouTube, sezione MPEG-DASH, prova a lasciare attivo un solo tipo di codec video (meglio H.264/AVC, disattiva AV1) e verifica che InputStream Adaptive sia installato e aggiornato. Su box economici l'AV1 non e' ben gestito.\n\n4) SENZA YOUTUBE\nNelle impostazioni attiva \"Nascondi i contenuti che richiedono YouTube\": resteranno solo i contenuti di Internet Archive e simili, che non usano YouTube.\n\nTasto destro / menu contestuale su un video YouTube: puoi scegliere al volo \"Apri nell'app YouTube\" o \"Riproduci con l'add-on YouTube\"."

@@ -47,3 +47,20 @@ def archive_stream(iid, fetch=None):
         with urllib.request.urlopen(req, timeout=20) as r:
             meta = json.loads(r.read().decode("utf-8"))
     return pick_archive(ident, meta)
+
+
+def youtube_web(iid):
+    return "https://www.youtube.com/watch?v=" + iid.split(":", 1)[1]
+
+
+def use_official_app(mode, is_android):
+    """mode: 0 automatico (app ufficiale su Android), 1 add-on YouTube di Kodi, 2 app ufficiale."""
+    try:
+        mode = int(mode or 0)
+    except (TypeError, ValueError):
+        mode = 0
+    return bool(is_android) if mode == 0 else mode == 2
+
+
+def android_intent(iid):
+    return 'StartAndroidActivity("","android.intent.action.VIEW","","%s")' % youtube_web(iid)

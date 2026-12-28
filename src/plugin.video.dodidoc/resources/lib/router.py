@@ -60,9 +60,16 @@ def cat():
     return _cat
 
 
+def no_yt(items):
+    """Se richiesto nelle impostazioni, nasconde i contenuti che passano da YouTube."""
+    if ADDON.getSetting("no_yt") == "true":
+        return [i for i in items if not str(i.get("id", "")).startswith("yt:")]
+    return items
+
+
 def visible():
     """Documentari mostrati, secondo la lingua scelta nelle impostazioni."""
-    return C.filter_lang(cat().items(), ADDON.getSetting("lang_mode") or 0)
+    return no_yt(C.filter_lang(cat().items(), ADDON.getSetting("lang_mode") or 0))
 
 
 def notify(msg, ms=4000):
@@ -113,6 +120,8 @@ def add_docs(items, st, resume=False):
         li.setProperty("IsPlayable", "true")
         ctx = [(L(30207) if iid in favs else L(30206), "RunPlugin(%s)" % url(action="fav", id=iid)),
                (L(30208), "RunPlugin(%s)" % url(action="watched", id=iid))]
+        if iid.startswith("yt:"):
+            ctx += [(L(30240), "RunPlugin(%s)" % url(action="yt_app", id=iid)), (L(30241), "RunPlugin(%s)" % url(action="yt_addon", id=iid))]
         li.addContextMenuItems(ctx)
         xbmcplugin.addDirectoryItem(HANDLE, url(action="play", id=iid), li, False)
 
@@ -143,6 +152,7 @@ def home():
     folder(L(30005), action="cont")
     folder(L(30006), action="favs")
     folder(L(30007), action="search")
+    folder(L(30242), action="yt_guide", playable=True)
     folder(L(30010), action="refresh", playable=True)
     folder(L(30008), action="settings", playable=True)
     end()
@@ -253,11 +263,31 @@ def ask_resume(iid):
     return pos if ok else 0
 
 
+def yt_guide():
+    xbmcgui.Dialog().textviewer("%s - YouTube" % "DoDi Documentari", L(30243))
+
+
+def yt_app(iid):
+    xbmc.executebuiltin(P.android_intent(iid))
+
+
+def yt_addon(iid):
+    if not xbmc.getCondVisibility("System.HasAddon(plugin.video.youtube)"):
+        notify(L(30202))
+        return
+    xbmc.executebuiltin("PlayMedia(%s)" % P.youtube_url(iid))
+
+
 def play(iid):
     it = cat().get(iid) or {"id": iid, "t": ""}
     fail = lambda: (notify(L(30212)), xbmcplugin.setResolvedUrl(HANDLE, False, xbmcgui.ListItem()))
     subs = []
     if iid.startswith("yt:"):
+        if P.use_official_app(ADDON.getSetting("yt_mode"), xbmc.getCondVisibility("System.Platform.Android")):
+            notify(L(30244))
+            xbmcplugin.setResolvedUrl(HANDLE, False, xbmcgui.ListItem())
+            xbmc.executebuiltin(P.android_intent(iid))
+            return
         if not xbmc.getCondVisibility("System.HasAddon(plugin.video.youtube)"):
             if xbmcgui.Dialog().yesno("DoDi Documentari", L(30202)):
                 xbmc.executebuiltin("InstallAddon(plugin.video.youtube)")
@@ -319,6 +349,13 @@ def run():
         mark_watched(q.get("id", ""))
     elif a == "refresh":
         refresh()
+    elif a == "yt_guide":
+        yt_guide()
+        xbmcplugin.setResolvedUrl(HANDLE, False, xbmcgui.ListItem())
+    elif a == "yt_app":
+        yt_app(q.get("id", ""))
+    elif a == "yt_addon":
+        yt_addon(q.get("id", ""))
     elif a == "settings":
         ADDON.openSettings()
         xbmcplugin.setResolvedUrl(HANDLE, False, xbmcgui.ListItem())
