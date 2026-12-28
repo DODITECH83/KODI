@@ -91,6 +91,32 @@
     <assets><icon>icon.png</icon><fanart>fanart.jpg</fanart></assets>
   </extension>
 </addon>
+<addon id="plugin.video.dodivod" name="DoDi VOD" version="1.0.2" provider-name="Adry Doditech">
+  <requires>
+    <import addon="xbmc.python" version="3.0.0"/>
+  </requires>
+  <extension point="xbmc.python.pluginsource" library="default.py">
+    <provides>video</provides>
+  </extension>
+  <extension point="xbmc.service" library="service.py" start="login"/>
+  <extension point="xbmc.addon.metadata">
+    <summary lang="it_IT">Film, serie, Kids, concerti, teatro e lezioni gratuiti e legali, in un solo posto</summary>
+    <summary lang="en_GB">Free and legal films, series, Kids, concerts, theatre and lessons in one place</summary>
+    <description lang="it_IT">DoDi VOD raccoglie contenuti gratuiti e legali da canali ufficiali e archivi con materiale libero: DoDi Film, DoDi Serie e Anime, DoDi Kids (solo canali ufficiali, con PIN per i genitori), DoDi Concerti, Teatro e Opera, Imparare, e DoDi Dove, che ti dice su quali servizi gratuiti in Italia trovi un film o una serie. Preferiti, ricerca, Sorprendimi e ripresa dall'ultimo punto visto. Per i video di YouTube serve l'add-on YouTube di Kodi.</description>
+    <description lang="en_GB">DoDi VOD gathers free and legal content from official channels and archives of free material: films, series and anime, Kids (official channels only, with a parental PIN), concerts, theatre and opera, lessons, and "Where to watch free", which tells you which free services in Italy offer a film or series. Favourites, search, Surprise me and resume. YouTube videos need Kodi's YouTube add-on.</description>
+    <disclaimer lang="it_IT">DoDi VOD non ospita né copia video: elenca contenuti pubblicati dai loro titolari e li riproduce dalla loro sede originale. Questo prodotto usa l'API di TMDB ma non è approvato né certificato da TMDB. Dati di disponibilità: JustWatch.</disclaimer>
+    <platform>all</platform>
+    <license>GPL-2.0-or-later</license>
+    <source>https://github.com/DODITECH83/KODI</source>
+    <assets>
+      <icon>icon.png</icon>
+      <fanart>fanart.jpg</fanart>
+    </assets>
+    <news>1.0.2: scelta del client YouTube alternativo (SmartTube, NewPipe, LibreTube, SkyTube o altro).
+1.0.1: riproduzione YouTube con l'app ufficiale (nessuna chiave API), guida se YouTube si blocca, opzione per nascondere YouTube.
+1.0.0: prima versione.</news>
+  </extension>
+</addon>
 <addon id="plugin.video.staseraintv" name="Stasera in TV" version="1.0.0" provider-name="Adry Doditech">
   <requires>
     <import addon="xbmc.python" version="3.0.0"/>
