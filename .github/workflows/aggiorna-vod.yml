@@ -1,21 +1,25 @@
-name: Aggiorna Dove
+name: Aggiorna VOD
 
 on:
   schedule:
-    - cron: '47 5 * * *'   # ogni giorno
+    - cron: '17 4 * * *'   # ogni giorno
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'vod/sources.json'
 
 permissions:
   contents: write
 
 concurrency:
-  group: aggiorna-dove
+  group: aggiorna-vod
   cancel-in-progress: false
 
 jobs:
-  dove:
+  vod:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 75
     steps:
       - uses: actions/checkout@v4
 
@@ -23,24 +27,25 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: Prepara l'elenco dei titoli gratuiti
-        env:
-          TMDB_KEY: ${{ secrets.TMDB_KEY }}
-        run: python3 tools/aggiorna_dove.py
+      - name: Installa yt-dlp (serve solo a leggere gli elenchi dei video)
+        run: python3 -m pip install --upgrade yt-dlp
+
+      - name: Prepara il catalogo VOD
+        run: python3 tools/aggiorna_vod.py
 
       - name: Salva se e' cambiato
         run: |
-          git config user.name "DoDi Dove bot"
-          git config user.email "dodi-dove-bot@users.noreply.github.com"
-          git add dove/ 2>/dev/null || true
+          git config user.name "DoDi VOD bot"
+          git config user.email "dodi-vod-bot@users.noreply.github.com"
+          git add vod/
           if git diff --cached --quiet; then
-            echo "Elenco invariato."
+            echo "Catalogo invariato."
           else
-            git commit -m "Elenco titoli gratuiti aggiornato"
+            git commit -m "Catalogo VOD aggiornato"
             for i in 1 2 3 4 5; do
               git pull --rebase origin main && git push && exit 0
               sleep 5
             done
-            echo "Non sono riuscito a salvare l'elenco"
+            echo "Non sono riuscito a salvare il catalogo"
             exit 1
           fi
