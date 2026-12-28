@@ -53,14 +53,31 @@ def youtube_web(iid):
     return "https://www.youtube.com/watch?v=" + iid.split(":", 1)[1]
 
 
+CLIENTS = ['com.teamsmart.videomanager.tv', 'com.liskovsoft.smarttubetv.beta', 'org.schabi.newpipe', 'com.github.libretube', 'free.rm.skytube.oss', '']
+
+
 def use_official_app(mode, is_android):
-    """mode: 0 automatico (app ufficiale su Android), 1 add-on YouTube di Kodi, 2 app ufficiale."""
+    """mode: 0 automatico (app esterna su Android), 1 add-on YouTube di Kodi, 2 app ufficiale, 3 client scelto."""
     try:
         mode = int(mode or 0)
     except (TypeError, ValueError):
         mode = 0
-    return bool(is_android) if mode == 0 else mode == 2
+    return bool(is_android) if mode == 0 else mode in (2, 3)
 
 
-def android_intent(iid):
-    return 'StartAndroidActivity("","android.intent.action.VIEW","","%s")' % youtube_web(iid)
+def client_package(mode, idx, custom):
+    """Pacchetto Android del client scelto (solo modalita' 3); vuoto = lascia scegliere ad Android."""
+    try:
+        mode, idx = int(mode or 0), int(idx or 0)
+    except (TypeError, ValueError):
+        return ""
+    if mode != 3:
+        return ""
+    if 0 <= idx < len(CLIENTS) and CLIENTS[idx]:
+        return CLIENTS[idx]
+    return (custom or "").strip()
+
+
+def android_intent(iid, pkg=""):
+    pkg = "".join(c for c in (pkg or "") if c.isalnum() or c in "._")
+    return 'StartAndroidActivity("%s","android.intent.action.VIEW","","%s")' % (pkg, youtube_web(iid))

@@ -263,12 +263,16 @@ def ask_resume(iid):
     return pos if ok else 0
 
 
+def yt_pkg():
+    return P.client_package(ADDON.getSetting("yt_mode"), ADDON.getSetting("yt_client"), ADDON.getSetting("yt_pkg"))
+
+
 def yt_guide():
     xbmcgui.Dialog().textviewer("%s - YouTube" % "DoDi Documentari", L(30243))
 
 
 def yt_app(iid):
-    xbmc.executebuiltin(P.android_intent(iid))
+    xbmc.executebuiltin(P.android_intent(iid, yt_pkg()))
 
 
 def yt_addon(iid):
@@ -286,7 +290,7 @@ def play(iid):
         if P.use_official_app(ADDON.getSetting("yt_mode"), xbmc.getCondVisibility("System.Platform.Android")):
             notify(L(30244))
             xbmcplugin.setResolvedUrl(HANDLE, False, xbmcgui.ListItem())
-            xbmc.executebuiltin(P.android_intent(iid))
+            xbmc.executebuiltin(P.android_intent(iid, yt_pkg()))
             return
         if not xbmc.getCondVisibility("System.HasAddon(plugin.video.youtube)"):
             if xbmcgui.Dialog().yesno("DoDi Documentari", L(30202)):

@@ -251,3 +251,39 @@ msgstr ""
 msgctxt "#30243"
 msgid "IF YOUTUBE STOPS AFTER A FEW SECONDS\n\n1) On Android, Google TV and Fire TV: open this add-on's Settings > YouTube > YouTube playback and choose \"Official YouTube app\". No API keys needed. Resume position is not kept.\n\n2) With the Kodi YouTube add-on: it needs your own free Google API Key, API Id and API Secret (Settings > API). See github.com/anxdpanic/plugin.video.youtube/wiki/Personal-API-Keys\n\n3) If picture or sound break: in the YouTube add-on's MPEG-DASH settings keep a single video codec (H.264, disable AV1) and update InputStream Adaptive.\n\n4) Or enable \"Hide content that needs YouTube\" in this add-on's settings."
 msgstr ""
+
+msgctxt "#30436"
+msgid "Alternative client (chosen below)"
+msgstr ""
+
+msgctxt "#30437"
+msgid "Alternative client"
+msgstr ""
+
+msgctxt "#30438"
+msgid "SmartTube (stable) - TV"
+msgstr ""
+
+msgctxt "#30439"
+msgid "SmartTube (beta) - TV"
+msgstr ""
+
+msgctxt "#30440"
+msgid "NewPipe"
+msgstr ""
+
+msgctxt "#30441"
+msgid "LibreTube"
+msgstr ""
+
+msgctxt "#30442"
+msgid "SkyTube"
+msgstr ""
+
+msgctxt "#30443"
+msgid "Altro (scrivi il pacchetto sotto)"
+msgstr ""
+
+msgctxt "#30444"
+msgid "Custom app package (Android)"
+msgstr ""
