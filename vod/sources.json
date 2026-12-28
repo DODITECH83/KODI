@@ -96,6 +96,22 @@
      "category": "auto",
      "max": 300,
      "min_downloads": 100
+    },
+    {
+     "name": "Internet Archive (film in italiano, licenza libera)",
+     "query": "mediatype:movies AND (language:Italian OR language:ita OR language:italiano) AND licenseurl:*creativecommons*",
+     "lang": "it",
+     "category": "auto",
+     "max": 300,
+     "min_downloads": 3
+    },
+    {
+     "name": "Internet Archive (cinema italiano, dominio pubblico)",
+     "query": "collection:feature_films AND mediatype:movies AND (subject:italian OR subject:italiano OR subject:italia OR subject:italy)",
+     "lang": "it",
+     "category": "auto",
+     "max": 200,
+     "min_downloads": 3
     }
    ]
   },
