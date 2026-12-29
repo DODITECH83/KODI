@@ -67,6 +67,22 @@ def by_source(items, name):
     return [i for i in items if i.get("s") == name]
 
 
+def _norm(s):
+    return re.sub(r"[^a-z0-9]+", "", str(s or "").lower())
+
+
+def find_playable(items, title, year=0):
+    """Titoli del catalogo con lo stesso nome (e anno, se noto): per riprodurre un titolo dell'elenco 'gratis'."""
+    key = _norm(title)
+    if len(key) < 3:
+        return []
+    res = []
+    for i in items:
+        if _norm(i.get("t")) == key and (not year or not i.get("y") or abs(int(i["y"]) - int(year)) <= 1):
+            res.append(i)
+    return res
+
+
 def newest(items, it_first=False):
     res = sorted(items, key=lambda i: i.get("p", 0), reverse=True)
     if it_first:

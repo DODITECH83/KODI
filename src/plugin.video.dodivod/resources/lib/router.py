@@ -357,18 +357,29 @@ def dove_info(iid):
     names = ", ".join(d.names(it.get("pv", [])))
     text = "%s\n\n%s\n\n%s\n\n%s" % (it["t"], it.get("o", ""), L(30226) % names, d.load().get("attr", L(30227)))
     opts = [(L(30225), "info"), (L(30245), "open")]
+    found = C.find_playable(visible(), it["t"], it.get("y") or 0)
+    if found:
+        opts.insert(0, (L(30247), "play"))
     if installed("plugin.video.youtube"):
         opts.append((L(30224), "yt"))
     pick = xbmcgui.Dialog().select(it["t"], [o[0] for o in opts])
     what = opts[pick][1] if pick >= 0 else ""
-    if what == "info":
+    if what == "play":
+        xbmc.executebuiltin("PlayMedia(%s)" % url(action="play", id=found[0]["id"]))
+    elif what == "info":
         xbmcgui.Dialog().textviewer(it["t"], text)
     elif what == "open":
         link = DV.watch_url(it)
         if xbmc.getCondVisibility("System.Platform.Android"):
             xbmc.executebuiltin('StartAndroidActivity("","android.intent.action.VIEW","","%s")' % link)
         else:
-            xbmcgui.Dialog().textviewer(it["t"], "%s\n\n%s" % (L(30246), link))
+            try:
+                import webbrowser
+                opened = webbrowser.open(link)
+            except Exception:
+                opened = False
+            if not opened:
+                xbmcgui.Dialog().textviewer(it["t"], "%s\n\n%s" % (L(30246), link))
     elif what == "yt":
         xbmc.executebuiltin("ActivateWindow(Videos,plugin://plugin.video.youtube/kodion/search/query/?q=%s,return)" % urllib.parse.quote(it["t"]))
 
