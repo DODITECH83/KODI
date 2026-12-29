@@ -11,6 +11,11 @@ UA = "DoDiVOD/1.0 (github.com/DODITECH83/KODI)"
 POSTER = "https://image.tmdb.org/t/p/w342"
 
 
+def watch_url(it):
+    """Pagina TMDB 'dove guardarlo' per l'Italia (dati JustWatch): da li' si apre il servizio."""
+    return "https://www.themoviedb.org/%s/%s/watch?locale=IT" % ("movie" if it.get("k") == "m" else "tv", str(it.get("id", ""))[1:])
+
+
 def _read(path):
     try:
         with open(path, "r", encoding="utf-8") as f:

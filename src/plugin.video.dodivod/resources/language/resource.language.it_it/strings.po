@@ -34,7 +34,7 @@ msgstr "Documentari"
 
 msgctxt "#30008"
 msgid "Where to watch free"
-msgstr "Dove vederlo gratis"
+msgstr "Streaming gratuito (Rai, Mediaset, Rakuten, Pluto TV...)"
 
 msgctxt "#30009"
 msgid "Search"
@@ -311,3 +311,11 @@ msgstr "Altro (scrivi il pacchetto sotto)"
 msgctxt "#30444"
 msgid "Custom app package (Android)"
 msgstr "Pacchetto personalizzato (es. com.esempio.app)"
+
+msgctxt "#30245"
+msgid "Open the page with the services"
+msgstr "Apri la pagina dei servizi (dove guardarlo)"
+
+msgctxt "#30246"
+msgid "Open this address in a browser to see where to watch it:"
+msgstr "Apri questo indirizzo in un browser per vedere dove guardarlo:"

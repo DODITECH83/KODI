@@ -16,6 +16,7 @@ from resources.lib import dove as DV
 from resources.lib import genres as G
 from resources.lib import playback as P
 from resources.lib import store as S
+from resources.lib import streaming as ST
 
 ADDON = xbmcaddon.Addon()
 HANDLE = int(sys.argv[1]) if len(sys.argv) > 1 else -1
@@ -211,10 +212,10 @@ def home():
     for i in visible():
         cn[i.get("sec")] = cn.get(i.get("sec"), 0) + 1
     kids = len(C.in_sec(items, "kids"))
+    folder(L(30008), action="dove")
     for sec, sid in SECTIONS:
         n = kids if sec == "kids" else cn.get(sec, 0)
         folder("%s  (%d)" % (L(sid), n) if n else L(sid), action="sec", sec=sec)
-    folder(L(30008), action="dove")
     folder(L(30009), action="search")
     folder(L(30014), action="new")
     folder(L(30010), action="cont")
@@ -281,10 +282,10 @@ def dove_menu():
         end()
         return
     att = d.load().get("attr", L(30227))
-    folder(L(30009), plot=att, action="dove_search")
+    folder(L(30221), plot=att, action="dove_prov")
     folder("%s  (%d)" % (L(30222), len(d.by_kind("m"))), plot=att, action="dove_list", k="m")
     folder("%s  (%d)" % (L(30223), len(d.by_kind("t"))), plot=att, action="dove_list", k="t")
-    folder(L(30221), plot=att, action="dove_prov")
+    folder(L(30009), plot=att, action="dove_search")
     folder(L(30231), plot=att, action="dove_gen")
     end()
 
@@ -355,13 +356,20 @@ def dove_info(iid):
         return
     names = ", ".join(d.names(it.get("pv", [])))
     text = "%s\n\n%s\n\n%s\n\n%s" % (it["t"], it.get("o", ""), L(30226) % names, d.load().get("attr", L(30227)))
-    opts = [L(30225)]
+    opts = [(L(30225), "info"), (L(30245), "open")]
     if installed("plugin.video.youtube"):
-        opts.append(L(30224))
-    pick = xbmcgui.Dialog().select(it["t"], opts)
-    if pick == 0:
+        opts.append((L(30224), "yt"))
+    pick = xbmcgui.Dialog().select(it["t"], [o[0] for o in opts])
+    what = opts[pick][1] if pick >= 0 else ""
+    if what == "info":
         xbmcgui.Dialog().textviewer(it["t"], text)
-    elif pick == 1:
+    elif what == "open":
+        link = DV.watch_url(it)
+        if xbmc.getCondVisibility("System.Platform.Android"):
+            xbmc.executebuiltin('StartAndroidActivity("","android.intent.action.VIEW","","%s")' % link)
+        else:
+            xbmcgui.Dialog().textviewer(it["t"], "%s\n\n%s" % (L(30246), link))
+    elif what == "yt":
         xbmc.executebuiltin("ActivateWindow(Videos,plugin://plugin.video.youtube/kodion/search/query/?q=%s,return)" % urllib.parse.quote(it["t"]))
 
 
@@ -422,6 +430,46 @@ def yt_addon(iid):
     xbmc.executebuiltin("PlayMedia(%s)" % P.youtube_url(iid))
 
 
+def play_stream(iid):
+    """Contenuti dei servizi di streaming (pluto:, samsung:, rai:, vvvvid:, mediast:, rakuten:)."""
+    it = cat().get(iid) or {"id": iid, "t": ""}
+    try:
+        info = ST.resolve(iid)
+    except Exception as e:
+        log("streaming: %s" % e)
+        notify(L(30212))
+        xbmcplugin.setResolvedUrl(HANDLE, False, xbmcgui.ListItem())
+        return
+    resume = ask_resume(iid)
+    xbmcgui.Window(10000).setProperty(WINPROP, json.dumps({"id": iid, "t": it.get("t", ""), "ts": time.time(), "resume": resume}))
+    li = xbmcgui.ListItem(it.get("t", ""), path=info["url"])
+    if it.get("th"):
+        li.setArt({"thumb": it["th"], "icon": it["th"]})
+    li.getVideoInfoTag().setTitle(it.get("t", ""))
+    if info.get("manifest") == "mp4":
+        xbmcplugin.setResolvedUrl(HANDLE, True, li)
+        return
+    li.setProperty("inputstream", "inputstream.adaptive")
+    li.setProperty("inputstream.adaptive.manifest_type", info["manifest"])
+    if info.get("headers"):
+        li.setProperty("inputstream.adaptive.stream_headers", info["headers"])
+        li.setProperty("inputstream.adaptive.manifest_headers", info["headers"])
+    if info.get("drm"):
+        try:
+            import inputstreamhelper
+            ish = inputstreamhelper.Helper(info["manifest"], drm="com.widevine.alpha")
+            if not ish.check_inputstream():
+                raise RuntimeError("Widevine non disponibile")
+            li.setProperty("inputstream.adaptive.license_type", "com.widevine.alpha")
+            li.setProperty("inputstream.adaptive.license_key", info["drm"])
+        except Exception as e:
+            log("streaming drm: %s" % e)
+            notify(L(30212))
+            xbmcplugin.setResolvedUrl(HANDLE, False, xbmcgui.ListItem())
+            return
+    xbmcplugin.setResolvedUrl(HANDLE, True, li)
+
+
 def play(iid):
     it = cat().get(iid) or {"id": iid, "t": ""}
     subs = []
@@ -450,6 +498,8 @@ def play(iid):
             path = ""
         if not path:
             return fail()
+    elif ST.service_of(iid) in ST.SERVICES:
+        return play_stream(iid)
     else:
         return fail()
     resume = ask_resume(iid)
