@@ -33,6 +33,10 @@ jobs:
       - name: Prepara il catalogo VOD
         run: python3 tools/aggiorna_vod.py
 
+      - name: Aggiungi lo streaming gratuito (Pluto TV, Samsung TV Plus, RaiPlay, VVVVID)
+        continue-on-error: true       # se un servizio cambia, il catalogo base si salva comunque
+        run: python3 tools/aggiorna_streaming.py
+
       - name: Salva se e' cambiato
         run: |
           git config user.name "DoDi VOD bot"
