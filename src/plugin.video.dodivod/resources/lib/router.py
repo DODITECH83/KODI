@@ -12,6 +12,7 @@ import xbmcplugin
 import xbmcvfs
 
 from resources.lib import catalog as C
+from resources.lib import diagnosi as DG
 from resources.lib import dove as DV
 from resources.lib import genres as G
 from resources.lib import playback as P
@@ -221,6 +222,7 @@ def home():
     folder(L(30010), action="cont")
     folder(L(30011), action="favs")
     folder(L(30242), playable=True, action="yt_guide")
+    folder(L(30248), playable=True, action="diagnosi")
     folder(L(30012), playable=True, action="refresh")
     folder(L(30013), playable=True, action="settings")
     end()
@@ -430,6 +432,28 @@ def yt_guide():
     xbmcgui.Dialog().textviewer("%s - YouTube" % "DoDi VOD", L(30243))
 
 
+def diagnosi():
+    dlg = xbmcgui.DialogProgress()
+    dlg.create("DoDi VOD", L(30249))
+    lines = []
+    try:
+        lines = DG.run(lambda t: dlg.update(50, t))
+    except Exception as e:
+        lines = ["Errore: %s" % e]
+    finally:
+        dlg.close()
+    text = "\n".join(lines)
+    try:
+        d = xbmcvfs.translatePath("special://profile/addon_data/%s/" % ADDON.getAddonInfo("id"))
+        if not os.path.isdir(d):
+            os.makedirs(d)
+        with open(os.path.join(d, "diagnosi.txt"), "w", encoding="utf-8") as f:
+            f.write(text)
+    except Exception as e:
+        log("diagnosi: %s" % e)
+    xbmcgui.Dialog().textviewer("DoDi VOD - " + L(30248), text)
+
+
 def yt_app(iid):
     xbmc.executebuiltin(P.android_intent(iid, yt_pkg()))
 
@@ -552,6 +576,9 @@ def run():
         pick_random(q.get("sec"))
     elif a == "yt_guide":
         yt_guide()
+        xbmcplugin.setResolvedUrl(HANDLE, False, xbmcgui.ListItem())
+    elif a == "diagnosi":
+        diagnosi()
         xbmcplugin.setResolvedUrl(HANDLE, False, xbmcgui.ListItem())
     elif a == "yt_app":
         yt_app(q.get("id", ""))

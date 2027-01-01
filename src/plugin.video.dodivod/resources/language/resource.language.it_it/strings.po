@@ -323,3 +323,11 @@ msgstr "Apri questo indirizzo in un browser per vedere dove guardarlo:"
 msgctxt "#30247"
 msgid "Play in DoDi VOD"
 msgstr "Riproduci in DoDi VOD"
+
+msgctxt "#30248"
+msgid "Streaming services check"
+msgstr "Diagnosi servizi streaming (invia il risultato a DoDi)"
+
+msgctxt "#30249"
+msgid "Checking services..."
+msgstr "Controllo dei servizi in corso..."

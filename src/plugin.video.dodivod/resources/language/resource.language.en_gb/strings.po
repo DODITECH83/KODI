@@ -323,3 +323,11 @@ msgstr ""
 msgctxt "#30247"
 msgid "Play in DoDi VOD"
 msgstr ""
+
+msgctxt "#30248"
+msgid "Streaming services check"
+msgstr "Streaming services check (send result to DoDi)"
+
+msgctxt "#30249"
+msgid "Checking services..."
+msgstr "Checking services..."
