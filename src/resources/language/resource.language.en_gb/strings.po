@@ -1,0 +1,385 @@
+# DoDi VOD - Adry Doditech
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: en_GB\n"
+
+msgctxt "#30001"
+msgid "Films"
+msgstr "Films"
+
+msgctxt "#30002"
+msgid "Series and anime"
+msgstr "Series and anime"
+
+msgctxt "#30003"
+msgid "Kids"
+msgstr "Kids"
+
+msgctxt "#30004"
+msgid "Concerts"
+msgstr "Concerts"
+
+msgctxt "#30005"
+msgid "Theatre and opera"
+msgstr "Theatre and opera"
+
+msgctxt "#30006"
+msgid "Learn"
+msgstr "Learn"
+
+msgctxt "#30007"
+msgid "Documentaries"
+msgstr "Documentaries"
+
+msgctxt "#30008"
+msgid "Where to watch free"
+msgstr "Free streaming (RaiPlay, Pluto TV)"
+
+msgctxt "#30009"
+msgid "Search"
+msgstr "Search"
+
+msgctxt "#30010"
+msgid "Continue watching"
+msgstr "Continue watching"
+
+msgctxt "#30011"
+msgid "Favourites"
+msgstr "Favourites"
+
+msgctxt "#30012"
+msgid "Update catalogue now"
+msgstr "Update catalogue now"
+
+msgctxt "#30013"
+msgid "Settings"
+msgstr "Settings"
+
+msgctxt "#30014"
+msgid "New additions"
+msgstr "New additions"
+
+msgctxt "#30015"
+msgid "Surprise me"
+msgstr "Surprise me"
+
+msgctxt "#30016"
+msgid "Next page"
+msgstr "Next page"
+
+msgctxt "#30201"
+msgid "The catalogue is not ready yet. Run the 'Update VOD' action on GitHub, then choose 'Update catalogue now'."
+msgstr "The catalogue is not ready yet. Run the 'Update VOD' action on GitHub, then choose 'Update catalogue now'."
+
+msgctxt "#30202"
+msgid "YouTube videos need the YouTube add-on. Try to install it now?"
+msgstr "YouTube videos need the YouTube add-on. Try to install it now?"
+
+msgctxt "#30203"
+msgid "Resume from %s?"
+msgstr "Resume from %s?"
+
+msgctxt "#30204"
+msgid "Resume"
+msgstr "Resume"
+
+msgctxt "#30205"
+msgid "From the start"
+msgstr "From the start"
+
+msgctxt "#30206"
+msgid "Add to favourites"
+msgstr "Add to favourites"
+
+msgctxt "#30207"
+msgid "Remove from favourites"
+msgstr "Remove from favourites"
+
+msgctxt "#30208"
+msgid "Mark as watched"
+msgstr "Mark as watched"
+
+msgctxt "#30209"
+msgid "Nothing found"
+msgstr "Nothing found"
+
+msgctxt "#30210"
+msgid "Search a title"
+msgstr "Search a title"
+
+msgctxt "#30211"
+msgid "Catalogue updated: %d titles"
+msgstr "Catalogue updated: %d titles"
+
+msgctxt "#30212"
+msgid "This video cannot be played right now"
+msgstr "This video cannot be played right now"
+
+msgctxt "#30213"
+msgid "Added to favourites"
+msgstr "Added to favourites"
+
+msgctxt "#30214"
+msgid "Removed from favourites"
+msgstr "Removed from favourites"
+
+msgctxt "#30215"
+msgid "Source: %s"
+msgstr "Source: %s"
+
+msgctxt "#30216"
+msgid "Catalogue not updated, using the saved copy"
+msgstr "Catalogue not updated, using the saved copy"
+
+msgctxt "#30217"
+msgid "Enter the parental PIN"
+msgstr "Enter the parental PIN"
+
+msgctxt "#30218"
+msgid "Wrong PIN"
+msgstr "Wrong PIN"
+
+msgctxt "#30219"
+msgid "%s is not installed"
+msgstr "%s is not installed"
+
+msgctxt "#30220"
+msgid "The list of free titles is not ready yet. It needs a free TMDB key set up on GitHub (see the guide)."
+msgstr "The list of free titles is not ready yet. It needs a free TMDB key set up on GitHub (see the guide)."
+
+msgctxt "#30221"
+msgid "By service"
+msgstr "By service"
+
+msgctxt "#30222"
+msgid "Films"
+msgstr "Films"
+
+msgctxt "#30223"
+msgid "TV series"
+msgstr "TV series"
+
+msgctxt "#30224"
+msgid "Search on YouTube"
+msgstr "Search on YouTube"
+
+msgctxt "#30225"
+msgid "Details"
+msgstr "Details"
+
+msgctxt "#30226"
+msgid "Free on: %s"
+msgstr "Free on: %s"
+
+msgctxt "#30227"
+msgid "Data: TMDB (not endorsed or certified by TMDB) and JustWatch"
+msgstr "Data: TMDB (not endorsed or certified by TMDB) and JustWatch"
+
+msgctxt "#30231"
+msgid "By genre"
+msgstr "By genre"
+
+msgctxt "#30400"
+msgid "General"
+msgstr "General"
+
+msgctxt "#30401"
+msgid "Catalogue"
+msgstr "Catalogue"
+
+msgctxt "#30402"
+msgid "Playback"
+msgstr "Playback"
+
+msgctxt "#30403"
+msgid "Parental control"
+msgstr "Parental control"
+
+msgctxt "#30410"
+msgid "Catalogue address"
+msgstr "Catalogue address"
+
+msgctxt "#30411"
+msgid "Free titles list address"
+msgstr "Free titles list address"
+
+msgctxt "#30412"
+msgid "Refresh every (hours)"
+msgstr "Refresh every (hours)"
+
+msgctxt "#30413"
+msgid "Languages shown"
+msgstr "Languages shown"
+
+msgctxt "#30414"
+msgid "Offer to resume where I stopped"
+msgstr "Offer to resume where I stopped"
+
+msgctxt "#30415"
+msgid "Parental PIN (empty = off; protects everything except Kids)"
+msgstr "Parental PIN (empty = off; protects everything except Kids)"
+
+msgctxt "#30420"
+msgid "All languages"
+msgstr "All languages"
+
+msgctxt "#30421"
+msgid "Italian only"
+msgstr "Italian only"
+
+msgctxt "#30422"
+msgid "Italian and English"
+msgstr "Italian and English"
+
+msgctxt "#30240"
+msgid "Open in the YouTube app"
+msgstr ""
+
+msgctxt "#30241"
+msgid "Play with the YouTube add-on"
+msgstr ""
+
+msgctxt "#30242"
+msgid "If YouTube stops (help)"
+msgstr ""
+
+msgctxt "#30244"
+msgid "Opening the YouTube app..."
+msgstr ""
+
+msgctxt "#30430"
+msgid "YouTube playback"
+msgstr ""
+
+msgctxt "#30431"
+msgid "Automatic (YouTube app on Android)"
+msgstr ""
+
+msgctxt "#30432"
+msgid "Kodi YouTube add-on"
+msgstr ""
+
+msgctxt "#30433"
+msgid "Official YouTube app (Android)"
+msgstr ""
+
+msgctxt "#30434"
+msgid "YouTube"
+msgstr ""
+
+msgctxt "#30435"
+msgid "Hide content that needs YouTube"
+msgstr ""
+
+msgctxt "#30243"
+msgid "IF YOUTUBE STOPS AFTER A FEW SECONDS\n\n1) On Android, Google TV and Fire TV: open this add-on's Settings > YouTube > YouTube playback and choose \"Official YouTube app\". No API keys needed. Resume position is not kept.\n\n2) With the Kodi YouTube add-on: it needs your own free Google API Key, API Id and API Secret (Settings > API). See github.com/anxdpanic/plugin.video.youtube/wiki/Personal-API-Keys\n\n3) If picture or sound break: in the YouTube add-on's MPEG-DASH settings keep a single video codec (H.264, disable AV1) and update InputStream Adaptive.\n\n4) Or enable \"Hide content that needs YouTube\" in this add-on's settings."
+msgstr ""
+
+msgctxt "#30436"
+msgid "Alternative client (chosen below)"
+msgstr ""
+
+msgctxt "#30437"
+msgid "Alternative client"
+msgstr ""
+
+msgctxt "#30438"
+msgid "SmartTube (stable) - TV"
+msgstr ""
+
+msgctxt "#30439"
+msgid "SmartTube (beta) - TV"
+msgstr ""
+
+msgctxt "#30440"
+msgid "NewPipe"
+msgstr ""
+
+msgctxt "#30441"
+msgid "LibreTube"
+msgstr ""
+
+msgctxt "#30442"
+msgid "SkyTube"
+msgstr ""
+
+msgctxt "#30443"
+msgid "Altro (scrivi il pacchetto sotto)"
+msgstr ""
+
+msgctxt "#30444"
+msgid "Custom app package (Android)"
+msgstr ""
+
+msgctxt "#30245"
+msgid "Open the page with the services"
+msgstr ""
+
+msgctxt "#30246"
+msgid "Open this address in a browser to see where to watch it:"
+msgstr ""
+
+msgctxt "#30247"
+msgid "Play in DoDi VOD"
+msgstr ""
+
+msgctxt "#30248"
+msgid "Streaming services check"
+msgstr "Streaming services check (send result to DoDi)"
+
+msgctxt "#30249"
+msgid "Checking services..."
+msgstr "Checking services..."
+
+msgctxt "#30250"
+msgid "RaiPlay (free)"
+msgstr "RaiPlay (free)"
+
+msgctxt "#30251"
+msgid "Pluto TV (free)"
+msgstr "Pluto TV (free)"
+
+msgctxt "#30252"
+msgid "Where to watch (guide, other services)"
+msgstr "Where to watch (guide, other services)"
+
+msgctxt "#30253"
+msgid "Live"
+msgstr "Live"
+
+msgctxt "#30254"
+msgid "Browse RaiPlay"
+msgstr "Browse RaiPlay"
+
+msgctxt "#30255"
+msgid "Live channels"
+msgstr "Live channels"
+
+msgctxt "#30256"
+msgid "On-demand films and series"
+msgstr "On-demand films and series"
+
+msgctxt "#30257"
+msgid "Free, ad-supported content from the services' public streams. DoDi VOD is not affiliated with Rai or Pluto TV and the services may change without notice."
+msgstr "Free, ad-supported content from the services' public streams. DoDi VOD is not affiliated with Rai or Pluto TV and the services may change without notice."
+
+msgctxt "#30258"
+msgid "Service not reachable right now. Try again later."
+msgstr "Service not reachable right now. Try again later."
+
+msgctxt "#30259"
+msgid "No items found"
+msgstr "No items found"
+
+msgctxt "#30260"
+msgid "RaiPlay and Pluto: use InputStream Adaptive (turn off if it does not play)"
+msgstr "RaiPlay and Pluto: use InputStream Adaptive (turn off if it does not play)"
+
+msgctxt "#30261"
+msgid "Season %d"
+msgstr "Season %d"
+
+msgctxt "#30262"
+msgid "All channels"
+msgstr "All channels"
