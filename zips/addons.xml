@@ -47,7 +47,7 @@
     <news>1.0.0: prima versione.</news>
   </extension>
 </addon>
-<addon id="plugin.video.dodidoc" name="DoDi Documentari" version="1.0.4" provider-name="Adry Doditech">
+<addon id="plugin.video.dodidoc" name="DoDi Documentari" version="1.0.5" provider-name="Adry Doditech">
   <requires>
     <import addon="xbmc.python" version="3.0.0"/>
   </requires>
@@ -68,7 +68,8 @@
       <icon>icon.png</icon>
       <fanart>fanart.jpg</fanart>
     </assets>
-    <news>1.0.4: scelta del client YouTube alternativo (SmartTube, NewPipe, LibreTube, SkyTube o altro).
+    <news>1.0.5: nuova opzione 'Add-on SendToKodi': YouTube dentro Kodi, senza chiavi Google (richiede SendToKodi).
+1.0.4: scelta del client YouTube alternativo (SmartTube, NewPipe, LibreTube, SkyTube o altro).
 1.0.3: riproduzione YouTube con l'app ufficiale (nessuna chiave API), guida se YouTube si blocca, opzione per nascondere YouTube.
 1.0.2: nuovo menu 'Per canale o fonte'.
 1.0.1: di default mostra solo i documentari in italiano (cambiabile nelle impostazioni).
