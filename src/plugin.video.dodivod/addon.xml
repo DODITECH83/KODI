@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<addon id="plugin.video.dodivod" name="DoDi VOD" version="1.1.2" provider-name="Adry Doditech">
+<addon id="plugin.video.dodivod" name="DoDi VOD" version="1.1.3" provider-name="Adry Doditech">
   <requires>
     <import addon="xbmc.python" version="3.0.0"/>
     <import addon="inputstream.adaptive" optional="true"/>
@@ -21,7 +21,8 @@
       <icon>icon.png</icon>
       <fanart>fanart.jpg</fanart>
     </assets>
-    <news>1.1.2: aggiunta la voce 'Diagnosi servizi streaming' (controllo dei servizi dal tuo dispositivo).
+    <news>1.1.3: diagnosi piu' dettagliata (Pluto TV e RaiPlay).
+1.1.2: aggiunta la voce 'Diagnosi servizi streaming' (controllo dei servizi dal tuo dispositivo).
 1.1.1: nell'elenco gratuiti, se il titolo e' nel catalogo (Rai, Pluto TV...) compare 'Riproduci in DoDi VOD'; su Windows la pagina dei servizi si apre nel browser.
 1.1.0: streaming integrato: film, serie e canali live di Pluto TV, Samsung TV Plus, RaiPlay e VVVVID riproducibili direttamente nell'add-on, senza uscire da Kodi.
 1.0.4: sezione Streaming gratuito (Rai, Mediaset, Rakuten, Pluto TV...) in primo piano, con apertura della pagina dei servizi.

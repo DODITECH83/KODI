@@ -85,42 +85,178 @@ def manifest_info(url):
     return "tipo=sconosciuto (%d byte)" % len(head)
 
 
+def nq(u):
+    """Indirizzo senza parametri (niente token nel report)."""
+    return str(u).split("?")[0]
+
+
+def walk_urls(obj, found=None, depth=0):
+    found = [] if found is None else found
+    if depth > 6:
+        return found
+    if isinstance(obj, dict):
+        for k, v in obj.items():
+            walk_urls(v, found, depth + 1)
+    elif isinstance(obj, list):
+        for v in obj[:6]:
+            walk_urls(v, found, depth + 1)
+    elif isinstance(obj, str) and obj.startswith("http") and any(x in obj for x in ("stitch", "relinker", "m3u8", "mpd")):
+        found.append(obj)
+    return found
+
+
+def get_json(url, timeout=20):
+    with _open(url, timeout) as r:
+        return json.loads(r.read().decode("utf-8", "replace"))
+
+
+def small_body(url):
+    """Risposta breve (es. errore del relinker): la mostra, senza parametri."""
+    try:
+        with _open(url, 20) as r:
+            final = r.geturl()
+            b = r.read(600)
+        txt = b.decode("utf-8", "replace").replace("\n", " ")
+        return "finale=%s | %d byte | %s" % (nq(final), len(b), re.sub(r"\?[^\s\"'<]*", "", txt)[:90])
+    except urllib.error.HTTPError as e:
+        return "HTTP %s" % e.code
+    except Exception as e:
+        return "errore %s" % str(e)[:50]
+
+
+def pluto_part(out, step):
+    step("Pluto")
+    try:
+        chs = get_json("https://api.pluto.tv/v2/channels?deviceType=web")
+        ch = chs[0]
+        out.append("- Pluto canale: campi=%s" % list(ch.keys()))
+        for k in ("stitched", "featuredImage"):
+            if k in ch:
+                out.append("  %s=%s" % (k, shape(ch[k])))
+        urls = walk_urls(ch)
+        out.append("  url di flusso nel canale: %s" % ([nq(u) for u in urls[:3]] or "nessuno"))
+        cid = ch.get("_id")
+        did, sid = uuid.uuid4().hex, uuid.uuid4().hex
+        tests = []
+        for u in urls[:1]:
+            t = u
+            for var, val in (("{deviceId}", did), ("{sid}", sid), ("{device.id}", did), ("{device.sid}", sid)):
+                t = t.replace(var, val)
+            tests.append(("modello del canale", t))
+        for path in ("stitch/hls/channel", "v1/stitch/hls/channel", "v2/stitch/hls/channel"):
+            tests.append((path, "https://service-stitcher.clusters.pluto.tv/%s/%s/master.m3u8?deviceType=web&deviceMake=Chrome&deviceModel=web&deviceVersion=1&appVersion=1&clientID=%s&clientModelNumber=1&deviceId=%s&sid=%s&serverSideAds=false" % (path, cid, did, did, sid)))
+        for label, u in tests:
+            out.append("  prova %s: %s" % (label, manifest_info(u)))
+    except Exception as e:
+        out.append("- Pluto canali: errore %s" % str(e)[:60])
+    step("Pluto VOD")
+    try:
+        d = get_json("https://api.pluto.tv/v3/vod/categories?deviceType=web&includeItems=true")
+        cats = d.get("categories") or []
+        item = None
+        for c in cats:
+            for it in c.get("items") or []:
+                item = it
+                break
+            if item:
+                break
+        if not item:
+            out.append("- Pluto VOD: nessun titolo")
+            return
+        out.append("- Pluto VOD titolo: campi=%s" % list(item.keys()))
+        out.append("  tipo=%s | stitched=%s" % (item.get("type"), shape(item.get("stitched")) if "stitched" in item else "no"))
+        urls = walk_urls(item)
+        out.append("  url nel titolo: %s" % ([nq(u) for u in urls[:3]] or "nessuno"))
+        iid = item.get("_id")
+        if item.get("type") == "series":
+            try:
+                sd = get_json("https://service-vod.clusters.pluto.tv/v3/vod/series/%s/seasons?deviceType=web" % iid)
+                out.append("  stagioni: %s" % shape(sd))
+            except Exception as e:
+                out.append("  stagioni: errore %s" % str(e)[:40])
+        did, sid = uuid.uuid4().hex, uuid.uuid4().hex
+        for path in ("stitch/hls/episode", "v1/stitch/hls/episode"):
+            u = "https://service-stitcher.clusters.pluto.tv/%s/%s/master.m3u8?deviceType=web&deviceMake=Chrome&deviceModel=web&deviceVersion=1&appVersion=1&clientID=%s&clientModelNumber=1&deviceId=%s&sid=%s&serverSideAds=false" % (path, iid, did, did, sid)
+            out.append("  prova %s: %s" % (path, manifest_info(u)))
+    except Exception as e:
+        out.append("- Pluto VOD: errore %s" % str(e)[:60])
+
+
+def rai_part(out, step):
+    step("RaiPlay")
+    base = "https://www.raiplay.it"
+    try:
+        idx = get_json(base + "/index.json")
+        names = []
+        first_path = None
+        for blk in idx.get("contents") or []:
+            names.append("%s:%s" % (blk.get("type"), blk.get("name")))
+            for it in blk.get("contents") or []:
+                if not first_path:
+                    first_path = it.get("path_id") or it.get("pathID") or it.get("program_path_id")
+        out.append("- RaiPlay indice blocchi: %s" % names[:10])
+        blk = (idx.get("contents") or [{}])[0]
+        its = blk.get("contents") or []
+        out.append("  primo titolo: campi=%s" % (list(its[0].keys())[:16] if its and isinstance(its[0], dict) else "vuoto"))
+        if first_path:
+            pth = first_path if first_path.startswith("/") else "/" + first_path
+            try:
+                pg = get_json(base + pth)
+                out.append("  pagina titolo %s: campi=%s" % (nq(pth), list(pg.keys())[:12]))
+                cu = None
+                stack = [pg]
+                while stack and not cu:
+                    o = stack.pop()
+                    if isinstance(o, dict):
+                        cu = o.get("content_url") or cu
+                        stack.extend(o.values())
+                    elif isinstance(o, list):
+                        stack.extend(o[:20])
+                out.append("  content_url: %s" % (nq(cu) if cu else "non trovato"))
+                if cu and isinstance(cu, str):
+                    u = cu if cu.startswith("http") else base + cu
+                    out.append("  relinker: %s" % small_body(u))
+                    out.append("  relinker output=62: %s" % small_body(u + ("&" if "?" in u else "?") + "output=62"))
+            except Exception as e:
+                out.append("  pagina titolo: errore %s" % str(e)[:50])
+        else:
+            out.append("  nessun percorso di titolo trovato nell'indice")
+    except Exception as e:
+        out.append("- RaiPlay indice: errore %s" % str(e)[:60])
+    step("Rai dirette")
+    for name in ("dirette.json", "palinsesto.json"):
+        try:
+            d = get_json("%s/%s" % (base, name))
+            out.append("- RaiPlay %s: %s" % (name, shape(d)))
+            cu = None
+            stack = [d]
+            while stack and not cu:
+                o = stack.pop()
+                if isinstance(o, dict):
+                    cu = o.get("content_url") or cu
+                    stack.extend(o.values())
+                elif isinstance(o, list):
+                    stack.extend(o[:10])
+            if cu:
+                u = cu if cu.startswith("http") else base + cu
+                out.append("  diretta content_url: %s" % nq(u))
+                out.append("  diretta: %s" % small_body(u))
+                out.append("  diretta output=62: %s" % small_body(u + ("&" if "?" in u else "?") + "output=62"))
+        except urllib.error.HTTPError as e:
+            out.append("- RaiPlay %s: HTTP %s" % (name, e.code))
+        except Exception as e:
+            out.append("- RaiPlay %s: errore %s" % (name, str(e)[:50]))
+
+
 def run(progress=None):
-    out = ["Diagnosi DoDi VOD (eseguita su questo dispositivo)", ""]
+    out = ["Diagnosi 2 DoDi VOD (questo dispositivo)", ""]
 
     def step(t):
         if progress:
             progress(t)
 
-    plu = None
-    for name, url in URLS:
-        step(name)
-        line, d = probe_json(name, url)
-        out.append("- " + line)
-        if name == "Pluto canali v2":
-            plu = d
-    # Pluto: flusso di prova dal primo canale (campo id o _id)
-    step("Pluto flusso di prova")
-    try:
-        cid = None
-        if isinstance(plu, list) and plu and isinstance(plu[0], dict):
-            cid = plu[0].get("id") or plu[0].get("_id") or plu[0].get("slug")
-        if cid:
-            u = ("https://service-stitcher.clusters.pluto.tv/v1/stitch/hls/channel/%s/master.m3u8"
-                 "?deviceType=web&deviceId=%s&sid=%s" % (cid, uuid.uuid4().hex, uuid.uuid4().hex))
-            out.append("- Pluto flusso canale | " + manifest_info(u))
-        else:
-            out.append("- Pluto flusso canale | nessun id canale trovato (campi: %s)"
-                       % (shape(plu[0]) if isinstance(plu, list) and plu else "lista non disponibile"))
-    except Exception as e:
-        out.append("- Pluto flusso canale | errore %s" % str(e)[:60])
-    # Rai: relinker su 3 canali in diretta
-    for label, cont in RAI_TEST:
-        step("Rai relinker " + label)
-        try:
-            out.append("- Rai relinker %s | %s" % (label, manifest_info(RAI_RELINKER + cont)))
-        except Exception as e:
-            out.append("- Rai relinker %s | errore %s" % (label, str(e)[:60]))
+    pluto_part(out, step)
+    rai_part(out, step)
     out.append("")
     out.append("Fine. Nessun contenuto e' stato riprodotto o salvato.")
     return out
