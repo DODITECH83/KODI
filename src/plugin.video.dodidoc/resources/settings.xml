@@ -44,6 +44,7 @@
               <option label="30432">1</option>
               <option label="30433">2</option>
               <option label="30436">3</option>
+              <option label="30270">4</option>
             </options>
           </constraints>
           <control type="spinner" format="string"/>

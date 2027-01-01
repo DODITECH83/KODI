@@ -287,3 +287,18 @@ msgstr ""
 msgctxt "#30444"
 msgid "Custom app package (Android)"
 msgstr ""
+
+msgctxt "#30270"
+msgid "SendToKodi add-on (inside Kodi, no keys)"
+msgstr "SendToKodi add-on (inside Kodi, no keys)"
+
+
+msgctxt "#30271"
+msgid "INSTALL SENDTOKODI (one time)\n\nSendToKodi plays YouTube videos inside Kodi without Google API keys, using yt-dlp. It is not in the official Kodi repository, so install it like this:\n\n1) In Kodi open Add-ons > Install from zip file (allow unknown sources if Kodi asks).\n2) Add https://firsttris.github.io/plugin.video.sendtokodi/repo/ as a source (File manager > Add source) and pick repository.sendtokodi-1.0.0.zip.\n3) Then: Add-ons > Install from repository > SendToKodi Repository > Video add-ons > SendToKodi.\n\nOn first playback it downloads yt-dlp by itself: you need internet and some patience. If YouTube does not play, that is a yt-dlp limit: try the official YouTube app or an alternative client.\n\nNote: SendToKodi is a third-party project, not by DoDi, and it downloads components while running."
+msgstr "INSTALL SENDTOKODI (one time)\n\nSendToKodi plays YouTube videos inside Kodi without Google API keys, using yt-dlp. It is not in the official Kodi repository, so install it like this:\n\n1) In Kodi open Add-ons > Install from zip file (allow unknown sources if Kodi asks).\n2) Add https://firsttris.github.io/plugin.video.sendtokodi/repo/ as a source (File manager > Add source) and pick repository.sendtokodi-1.0.0.zip.\n3) Then: Add-ons > Install from repository > SendToKodi Repository > Video add-ons > SendToKodi.\n\nOn first playback it downloads yt-dlp by itself: you need internet and some patience. If YouTube does not play, that is a yt-dlp limit: try the official YouTube app or an alternative client.\n\nNote: SendToKodi is a third-party project, not by DoDi, and it downloads components while running."
+
+
+msgctxt "#30272"
+msgid "Play with SendToKodi (no keys)"
+msgstr "Play with SendToKodi (no keys)"
+

@@ -13,6 +13,11 @@ def youtube_url(iid):
     return "plugin://plugin.video.youtube/play/?video_id=" + iid.split(":", 1)[1]
 
 
+def sendtokodi_url(iid):
+    """Indirizzo di avvio di SendToKodi (yt-dlp, senza chiavi API): plugin://plugin.video.sendtokodi/?url=<indirizzo>"""
+    return "plugin://plugin.video.sendtokodi/?url=" + urllib.parse.quote("https://www.youtube.com/watch?v=" + iid.split(":", 1)[1], safe="")
+
+
 def pick_archive(ident, meta):
     """Sceglie il file video migliore e i sottotitoli da 'metadata' di Internet Archive."""
     files = [f for f in (meta or {}).get("files", []) if isinstance(f, dict) and f.get("name")]
@@ -57,7 +62,7 @@ CLIENTS = ['com.teamsmart.videomanager.tv', 'com.liskovsoft.smarttubetv.beta', '
 
 
 def use_official_app(mode, is_android):
-    """mode: 0 automatico (app esterna su Android), 1 add-on YouTube di Kodi, 2 app ufficiale, 3 client scelto."""
+    """mode: 0 automatico (app esterna su Android), 1 add-on YouTube di Kodi, 2 app ufficiale, 3 client scelto, 4 SendToKodi."""
     try:
         mode = int(mode or 0)
     except (TypeError, ValueError):
