@@ -34,7 +34,7 @@ msgstr "Documentari"
 
 msgctxt "#30008"
 msgid "Where to watch free"
-msgstr "Streaming gratuito (Rai, Mediaset, Rakuten, Pluto TV...)"
+msgstr "Streaming gratuito (RaiPlay, Pluto TV)"
 
 msgctxt "#30009"
 msgid "Search"
@@ -331,3 +331,55 @@ msgstr "Diagnosi servizi streaming (invia il risultato a DoDi)"
 msgctxt "#30249"
 msgid "Checking services..."
 msgstr "Controllo dei servizi in corso..."
+
+msgctxt "#30250"
+msgid "RaiPlay (gratis)"
+msgstr "RaiPlay (gratis)"
+
+msgctxt "#30251"
+msgid "Pluto TV (gratis)"
+msgstr "Pluto TV (gratis)"
+
+msgctxt "#30252"
+msgid "Dove guardarlo (guida, altri servizi)"
+msgstr "Dove guardarlo (guida, altri servizi)"
+
+msgctxt "#30253"
+msgid "In diretta"
+msgstr "In diretta"
+
+msgctxt "#30254"
+msgid "Sfoglia RaiPlay"
+msgstr "Sfoglia RaiPlay"
+
+msgctxt "#30255"
+msgid "Canali in diretta"
+msgstr "Canali in diretta"
+
+msgctxt "#30256"
+msgid "Film e serie on demand"
+msgstr "Film e serie on demand"
+
+msgctxt "#30257"
+msgid "Contenuti gratuiti (con pubblicita') dai flussi pubblici dei servizi. DoDi VOD non e' affiliato a Rai ne' a Pluto TV e i servizi possono cambiare senza preavviso."
+msgstr "Contenuti gratuiti (con pubblicita') dai flussi pubblici dei servizi. DoDi VOD non e' affiliato a Rai ne' a Pluto TV e i servizi possono cambiare senza preavviso."
+
+msgctxt "#30258"
+msgid "Servizio non raggiungibile ora. Riprova piu' tardi."
+msgstr "Servizio non raggiungibile ora. Riprova piu' tardi."
+
+msgctxt "#30259"
+msgid "Nessun elemento trovato"
+msgstr "Nessun elemento trovato"
+
+msgctxt "#30260"
+msgid "RaiPlay e Pluto: usa InputStream Adaptive (se non parte, disattiva)"
+msgstr "RaiPlay e Pluto: usa InputStream Adaptive (se non parte, disattiva)"
+
+msgctxt "#30261"
+msgid "Stagione %d"
+msgstr "Stagione %d"
+
+msgctxt "#30262"
+msgid "Tutti i canali"
+msgstr "Tutti i canali"

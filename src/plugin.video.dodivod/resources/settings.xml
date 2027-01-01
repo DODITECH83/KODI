@@ -85,6 +85,11 @@
           <default>false</default>
           <control type="toggle"/>
         </setting>
+        <setting id="free_ia" type="boolean" label="30260">
+          <level>0</level>
+          <default>true</default>
+          <control type="toggle"/>
+        </setting>
       </group>
     </category>
   </section>

@@ -14,6 +14,7 @@ import xbmcvfs
 from resources.lib import catalog as C
 from resources.lib import diagnosi as DG
 from resources.lib import dove as DV
+from resources.lib import free as F
 from resources.lib import genres as G
 from resources.lib import playback as P
 from resources.lib import store as S
@@ -31,7 +32,7 @@ PAGE = 60
 WINPROP = "dodivod.now"
 UNLOCK = "dodivod.unlock"
 UNLOCK_SECONDS = 15 * 60
-PLAYABLE_ACTIONS = ("play", "random", "dove_info", "refresh", "settings", "missing")
+PLAYABLE_ACTIONS = ("play", "random", "dove_info", "refresh", "settings", "missing", "rai_play", "pluto_play")
 
 
 def L(i):
@@ -213,7 +214,7 @@ def home():
     for i in visible():
         cn[i.get("sec")] = cn.get(i.get("sec"), 0) + 1
     kids = len(C.in_sec(items, "kids"))
-    folder(L(30008), action="dove")
+    folder(L(30008), action="free")
     for sec, sid in SECTIONS:
         n = kids if sec == "kids" else cn.get(sec, 0)
         folder("%s  (%d)" % (L(sid), n) if n else L(sid), action="sec", sec=sec)
@@ -424,6 +425,148 @@ def ask_resume(iid):
     return pos if ok else 0
 
 
+# ------------------------------------------------------------------ RaiPlay e Pluto TV (gratis)
+def fcache():
+    return F.Cache(os.path.join(PROFILE, "free"))
+
+
+def safe(fn, *a):
+    """Esegue una cartella; se il servizio non risponde avvisa invece di mostrare un errore."""
+    try:
+        fn(*a)
+    except Exception as e:
+        log("free %s: %s" % (getattr(fn, "__name__", "?"), e))
+        notify(L(30258))
+        xbmcplugin.endOfDirectory(HANDLE, succeeded=False)
+
+
+def free_menu():
+    xbmcplugin.setPluginCategory(HANDLE, L(30008))
+    folder(L(30250), plot=L(30257), action="rai")
+    folder(L(30251), plot=L(30257), action="pluto")
+    folder(L(30252), action="dove")
+    end()
+
+
+def rai_menu():
+    folder(L(30253), action="rai_live")
+    folder(L(30254), action="rai_blocks")
+    end()
+
+
+def rai_list(items):
+    if not items:
+        notify(L(30259))
+    for n in items:
+        if n["kind"] == "folder":
+            folder(n["title"], plot=n["plot"], art=n["thumb"], action="rai_node", p=n["path"])
+        else:
+            folder(n["title"], plot=n["plot"], art=n["thumb"], playable=True, action="rai_play",
+                   cu=n["cu"] or "", p=n["path"], t=n["title"])
+    end()
+
+
+def rai_blocks():
+    for b in F.rai_index_blocks(fcache()):
+        if not b["live"]:
+            folder("%s  (%d)" % (b["name"], len(b["items"])), action="rai_block", i=b["i"])
+    end()
+
+
+def rai_block(i):
+    for b in F.rai_index_blocks(fcache()):
+        if str(b["i"]) == str(i):
+            return rai_list(b["items"])
+    rai_list([])
+
+
+def rai_node(path):
+    rai_list(F.rai_children(path, fcache()))
+
+
+def pluto_menu():
+    folder(L(30255), action="pluto_live")
+    folder(L(30256), action="pluto_vod")
+    end()
+
+
+def pluto_live(cat_name):
+    chs = F.pluto_channels(fcache())
+    if not cat_name:
+        names = {}
+        for c in chs:
+            names[c["cat"]] = names.get(c["cat"], 0) + 1
+        folder("%s  (%d)" % (L(30262), len(chs)), action="pluto_live", c="*")
+        for n in sorted(names):
+            folder("%s  (%d)" % (n, names[n]), action="pluto_live", c=n)
+        return end()
+    for c in chs:
+        if cat_name == "*" or c["cat"] == cat_name:
+            label = ("%s  %s" % (int(c["num"]), c["name"])) if c["num"] else c["name"]
+            folder(label, plot=c["plot"], art=c["thumb"], playable=True, action="pluto_play", k="channel", id=c["id"], t=c["name"])
+    end()
+
+
+def pluto_vod():
+    for i, c in enumerate(F.pluto_categories(fcache())):
+        folder("%s  (%d)" % (c["name"], len(c["items"])), action="pluto_cat", i=i)
+    end()
+
+
+def pluto_cat(i):
+    cats = F.pluto_categories(fcache())
+    for it in cats[int(i)]["items"] if int(i) < len(cats) else []:
+        if it["type"] == "series":
+            folder(it["name"], plot=it["plot"], art=it["thumb"], action="pluto_series", id=it["id"])
+        else:
+            folder(it["name"], plot=it["plot"], art=it["thumb"], playable=True, action="pluto_play",
+                   k="episode", id=it["play"], t=it["name"])
+    end()
+
+
+def pluto_series(sid, season=None):
+    seasons = F.pluto_seasons(sid, fcache())
+    if season is None and len(seasons) > 1:
+        for s in seasons:
+            folder(L(30261) % s["n"], action="pluto_series", id=sid, s=s["n"])
+        return end()
+    for s in seasons:
+        if season is not None and str(s["n"]) != str(season):
+            continue
+        for e in s["episodes"]:
+            folder("S%dE%d  %s" % (s["n"], e["num"], e["name"]), plot=e["plot"], art=e["thumb"], playable=True,
+                   action="pluto_play", k="episode", id=e["id"], t=e["name"])
+    end()
+
+
+def free_resolve(info, title):
+    li = xbmcgui.ListItem(title, path=info["url"])
+    li.getVideoInfoTag().setTitle(title)
+    use_ia = (ADDON.getSetting("free_ia") != "false" and info["manifest"] != "mp4"
+              and xbmc.getCondVisibility("System.HasAddon(inputstream.adaptive)"))
+    if use_ia:
+        hdr = "User-Agent=" + urllib.parse.quote(F.UA, safe="")
+        li.setProperty("inputstream", "inputstream.adaptive")
+        li.setProperty("inputstream.adaptive.manifest_type", info["manifest"])
+        li.setProperty("inputstream.adaptive.stream_headers", hdr)
+        li.setProperty("inputstream.adaptive.manifest_headers", hdr)
+        li.setMimeType("application/dash+xml" if info["manifest"] == "mpd" else "application/vnd.apple.mpegurl")
+        li.setContentLookup(False)
+    xbmcplugin.setResolvedUrl(HANDLE, True, li)
+
+
+def free_play(resolver, title):
+    try:
+        info = resolver()
+    except Exception as e:
+        log("free play: %s" % e)
+        notify(L(30212))
+        xbmcplugin.setResolvedUrl(HANDLE, False, xbmcgui.ListItem())
+        return
+    log("free play: %s %s" % (info.get("manifest"), F.nq(info.get("url", ""))))
+    free_resolve(info, title)
+
+
 def yt_pkg():
     return P.client_package(ADDON.getSetting("yt_mode"), ADDON.getSetting("yt_client"), ADDON.getSetting("yt_pkg"))
 
@@ -592,6 +735,32 @@ def run():
         mark_watched(q.get("id", ""))
     elif a == "refresh":
         refresh()
+    elif a == "free":
+        free_menu()
+    elif a == "rai":
+        rai_menu()
+    elif a == "rai_live":
+        safe(lambda: rai_list(F.rai_live(fcache())))
+    elif a == "rai_blocks":
+        safe(rai_blocks)
+    elif a == "rai_block":
+        safe(rai_block, q.get("i", "0"))
+    elif a == "rai_node":
+        safe(rai_node, q.get("p", ""))
+    elif a == "rai_play":
+        free_play(lambda: F.rai_stream(q.get("cu", ""), q.get("p", "")), q.get("t", ""))
+    elif a == "pluto":
+        pluto_menu()
+    elif a == "pluto_live":
+        safe(pluto_live, q.get("c", ""))
+    elif a == "pluto_vod":
+        safe(pluto_vod)
+    elif a == "pluto_cat":
+        safe(pluto_cat, q.get("i", "0"))
+    elif a == "pluto_series":
+        safe(pluto_series, q.get("id", ""), q.get("s"))
+    elif a == "pluto_play":
+        free_play(lambda: F.pluto_stream(q.get("k", "episode"), q.get("id", "")), q.get("t", ""))
     elif a == "dove":
         dove_menu()
     elif a == "dove_prov":

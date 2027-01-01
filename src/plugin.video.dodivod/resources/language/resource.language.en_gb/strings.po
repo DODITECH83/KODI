@@ -34,7 +34,7 @@ msgstr "Documentaries"
 
 msgctxt "#30008"
 msgid "Where to watch free"
-msgstr "Free streaming (Rai, Mediaset, Rakuten, Pluto TV...)"
+msgstr "Free streaming (RaiPlay, Pluto TV)"
 
 msgctxt "#30009"
 msgid "Search"
@@ -331,3 +331,55 @@ msgstr "Streaming services check (send result to DoDi)"
 msgctxt "#30249"
 msgid "Checking services..."
 msgstr "Checking services..."
+
+msgctxt "#30250"
+msgid "RaiPlay (free)"
+msgstr "RaiPlay (free)"
+
+msgctxt "#30251"
+msgid "Pluto TV (free)"
+msgstr "Pluto TV (free)"
+
+msgctxt "#30252"
+msgid "Where to watch (guide, other services)"
+msgstr "Where to watch (guide, other services)"
+
+msgctxt "#30253"
+msgid "Live"
+msgstr "Live"
+
+msgctxt "#30254"
+msgid "Browse RaiPlay"
+msgstr "Browse RaiPlay"
+
+msgctxt "#30255"
+msgid "Live channels"
+msgstr "Live channels"
+
+msgctxt "#30256"
+msgid "On-demand films and series"
+msgstr "On-demand films and series"
+
+msgctxt "#30257"
+msgid "Free, ad-supported content from the services' public streams. DoDi VOD is not affiliated with Rai or Pluto TV and the services may change without notice."
+msgstr "Free, ad-supported content from the services' public streams. DoDi VOD is not affiliated with Rai or Pluto TV and the services may change without notice."
+
+msgctxt "#30258"
+msgid "Service not reachable right now. Try again later."
+msgstr "Service not reachable right now. Try again later."
+
+msgctxt "#30259"
+msgid "No items found"
+msgstr "No items found"
+
+msgctxt "#30260"
+msgid "RaiPlay and Pluto: use InputStream Adaptive (turn off if it does not play)"
+msgstr "RaiPlay and Pluto: use InputStream Adaptive (turn off if it does not play)"
+
+msgctxt "#30261"
+msgid "Season %d"
+msgstr "Season %d"
+
+msgctxt "#30262"
+msgid "All channels"
+msgstr "All channels"
