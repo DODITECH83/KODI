@@ -1,0 +1,41 @@
+<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Guida DoDi Documentari</title><meta name="description" content="YouTube dentro Kodi senza chiavi API con SendToKodi"><style>
+:root{--bg:#fff;--fg:#1d1d1f;--mu:#6e6e73;--card:#f5f5f7;--ac:#0a6cff;--ok:#1a7f37;--wa:#9a6700;--bd:#d9d9de}
+@media(prefers-color-scheme:dark){:root{--bg:#121214;--fg:#f2f2f4;--mu:#a1a1a8;--card:#1c1c20;--ac:#5aa2ff;--ok:#4cc26a;--wa:#e3b341;--bd:#34343a}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+main{max-width:760px;margin:0 auto;padding:32px 16px 64px}h1{font-size:2rem;line-height:1.2;margin:0 0 6px}h2{margin-top:2.2rem;font-size:1.3rem}
+.lead{color:var(--mu);margin:0 0 20px}.box{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px 16px;margin:14px 0}
+.ok{border-left:4px solid var(--ok)}.wa{border-left:4px solid var(--wa)}table{border-collapse:collapse;width:100%;font-size:.95rem}
+th,td{border-bottom:1px solid var(--bd);padding:8px 6px;text-align:left;vertical-align:top}code{background:var(--card);padding:1px 6px;border-radius:5px}
+ol li,ul li{margin:6px 0}footer{margin-top:40px;color:var(--mu);font-size:.85rem}.tag{font-size:.8rem;color:var(--mu)}
+</style></head><body><main><h1>DoDi Documentari: YouTube dentro Kodi, senza chiavi</h1>
+<p class="lead">Versione 1.0.8 · guida per chi usa Kodi su Android TV / Nvidia Shield</p>
+<h2>Cos'è</h2>
+<p>DoDi Documentari è un catalogo di documentari legali (archivi aperti e canali ufficiali), diviso per categoria, con ricerca, preferiti e "continua a guardare". Molti video sono su YouTube, e per riprodurli Kodi di solito chiede una <b>chiave API Google</b>. Con la nuova opzione <b>SendToKodi</b> questo non serve più: il video parte <b>dentro Kodi</b>, senza uscire verso altre app e senza registrarsi a niente.</p>
+<div class="box ok"><b>Testato:</b> funziona su <b>Nvidia Shield TV (Android TV)</b>.</div>
+<div class="box wa"><b>Attenzione:</b> su <b>Windows non funziona</b> (SendToKodi non riesce a installare il componente che gli serve e mostra «yt-dlp is unavailable» o «Deno install failed»). Su Windows usa un'altra opzione, vedi la tabella.</div>
+<h2>Come attivarlo (una volta sola)</h2>
+<ol>
+<li>Installa il <b>repository DoDi</b> se non l'hai già fatto, poi aggiorna DoDi Documentari all'ultima versione (1.0.8).</li>
+<li>Apri <b>DoDi Documentari &gt; Impostazioni</b> e, nella sezione YouTube, scegli <b>«Add-on SendToKodi (Android TV, senza chiavi)»</b>.</li>
+<li>Avvia un documentario di YouTube. Se SendToKodi non è installato, l'add-on chiede <b>«Installarlo ora dal repository DoDi?»</b>: rispondi <b>Sì</b> e accetta le dipendenze.</li>
+<li>A installazione finita, riavvia il video. Alla <b>prima riproduzione</b> SendToKodi scarica da solo il motore yt-dlp: serve internet e un po' di pazienza.</li>
+</ol>
+<p>Installazione manuale alternativa: <b>Componenti aggiuntivi &gt; Installa da repository &gt; DoDi &gt; Add-on video &gt; SendToKodi</b>.</p>
+<h2>Quale opzione scegliere</h2>
+<table><tr><th>Opzione</th><th>Chiave API</th><th>Resta in Kodi</th><th>Note</th></tr>
+<tr><td>SendToKodi</td><td>No</td><td>Sì</td><td>Testato su Shield. Non funziona su Windows. Dipende da yt-dlp, che YouTube può rompere ogni tanto.</td></tr>
+<tr><td>App YouTube ufficiale / client alternativo (NewPipe, SmartTube, LibreTube…)</td><td>No</td><td>No, apre l'app</td><td>Funziona sempre, anche su Windows/Android. Poi torni a Kodi con Indietro.</td></tr>
+<tr><td>Add-on YouTube di Kodi</td><td>Sì</td><td>Sì</td><td>Serve una tua chiave API Google.</td></tr></table>
+<p>Da tenere a mente: anche scegliendo un'opzione, tenendo premuto su un video (menu contestuale) puoi aprirlo con un altro metodo solo per quella volta.</p>
+<h2>Se qualcosa non va</h2>
+<ul>
+<li><b>«yt-dlp is unavailable» o «Deno install failed»</b>: il dispositivo non riesce a installare il componente di YouTube. Non è un problema di DoDi. Usa l'app YouTube ufficiale o NewPipe.</li>
+<li><b>Il video non parte dopo l'installazione</b>: aspetta qualche secondo alla prima volta (sta scaricando yt-dlp) e riprova.</li>
+<li><b>Ha smesso di funzionare all'improvviso</b>: YouTube cambia spesso; serve un aggiornamento di yt-dlp/SendToKodi. Nel frattempo usa l'app ufficiale.</li>
+<li><b>YouTube si blocca dopo pochi secondi</b>: apri la voce «Se YouTube si blocca (guida)» nell'add-on.</li>
+<li>I documentari dagli archivi aperti (non YouTube) non dipendono da niente di tutto questo.</li>
+</ul>
+<h2>Da sapere sui componenti di terzi</h2>
+<p>SendToKodi è un progetto di <b>terzi</b> (autore firsttris, licenza MIT), incluso nel repository DoDi senza modifiche. Mentre funziona scarica yt-dlp da GitHub con verifica del checksum. Gli aggiornamenti nel repository DoDi vengono copiati a mano dall'autore del repository, quindi possono arrivare con un po' di ritardo rispetto alla versione originale.</p>
+<p class="tag">Crediti: SendToKodi di firsttris (MIT) · yt-dlp · Kodi / XBMC Foundation.</p>
+<footer>DoDi Media Center è un progetto indipendente, non affiliato a Kodi / XBMC Foundation. Kodi è un marchio della XBMC Foundation. Guida aggiornata al 2 gennaio 2027.</footer></main></body></html>
