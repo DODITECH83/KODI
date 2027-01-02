@@ -80,7 +80,7 @@
 1.0.0: prima versione.</news>
   </extension>
 </addon>
-<addon id="plugin.video.dodikaraoke" name="DoDi Karaoke" version="0.1.0" provider-name="Adry Doditech">
+<addon id="plugin.video.dodikaraoke" name="DoDi Karaoke" version="0.1.1" provider-name="Adry Doditech">
   <requires>
     <import addon="xbmc.python" version="3.0.0"/>
   </requires>
@@ -100,7 +100,8 @@
       <icon>icon.png</icon>
       <fanart>fanart.jpg</fanart>
     </assets>
-    <news>0.1.0: prima versione (canali ufficiali, file locali, preferiti).</news>
+    <news>0.1.1: nuova icona, canali cliccabili con scelta (dentro Kodi o app YouTube), impostazioni corrette.
+0.1.0: prima versione (canali ufficiali, file locali, preferiti).</news>
   </extension>
 </addon>
 <addon id="plugin.video.dodistream" name="DodiStream" version="1.0.0" provider-name="Adry Doditech">
