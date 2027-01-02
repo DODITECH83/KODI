@@ -1,0 +1,3 @@
+SendToKodi (plugin.video.sendtokodi) - autore: firsttris - licenza MIT
+https://github.com/firsttris/plugin.video.sendtokodi
+Copiato senza modifiche nel repository DoDi. DoDi Media Center non e' affiliato all'autore.
