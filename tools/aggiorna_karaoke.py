@@ -55,7 +55,7 @@ def flatten(info):
 def via_ytdlp(src):
     import yt_dlp  # noqa
     opts = {"quiet": True, "no_warnings": True, "extract_flat": True, "skip_download": True,
-            "playlistend": int(src.get("max", 300)), "socket_timeout": 30}
+            "playlistend": int(src.get("max", 20000)), "socket_timeout": 30}
     with yt_dlp.YoutubeDL(opts) as y:
         info = y.extract_info(url_of(src), download=False)
     out = []
@@ -98,6 +98,27 @@ def via_rss(src):
     return parse_rss(http(u))
 
 
+def find_channel(src):
+    """Trova un canale dal nome; si tiene solo un canale il cui titolo corrisponde a 'expect' (regex)."""
+    import yt_dlp  # noqa
+    import urllib.parse
+    url = "https://www.youtube.com/results?search_query=%s&sp=EgIQAg%%253D%%253D" % urllib.parse.quote_plus(src["find"])
+    with yt_dlp.YoutubeDL({"quiet": True, "no_warnings": True, "extract_flat": True, "skip_download": True, "playlistend": 15}) as y:
+        info = y.extract_info(url, download=False)
+    best = None
+    for e in flatten(info):
+        m = re.search(r"/channel/(UC[\w-]{22})", str(e.get("url") or "")) or re.fullmatch(r"(UC[\w-]{22})", str(e.get("id") or e.get("channel_id") or ""))
+        title = e.get("channel") or e.get("title") or e.get("uploader") or ""
+        if not m or not title or not re.search(src.get("expect") or re.escape(src["find"]), title, re.I):
+            continue
+        subs = e.get("channel_follower_count") or 0
+        if best is None or subs > best[0]:
+            best = (subs, m.group(1), title)
+    if not best:
+        raise RuntimeError("canale non trovato cercando %r" % src["find"])
+    return best[1], best[2]
+
+
 def clean(items, src):
     out, seen = [], set()
     for it in items:
@@ -105,7 +126,7 @@ def clean(items, src):
         if not VID.match(i) or not t or i in seen or SKIP.search(t):
             continue
         d = it.get("d")
-        if d is not None and (d < 60 or d > 1800):
+        if d is not None and (d < 60 or d > 2400):
             continue
         seen.add(i)
         rec = {"i": i, "t": t[:140], "c": src["id"]}
@@ -120,6 +141,15 @@ def clean(items, src):
 def build(sources, fetchers=(via_ytdlp, via_rss), log=print):
     canali, video, report = [], [], []
     for src in sources.get("youtube", []):
+        src = dict(src)
+        if src.get("find") and not (src.get("handle") or src.get("channel_id") or src.get("playlist_id")):
+            try:
+                src["channel_id"], found = find_channel(src)
+                log("%s: trovato il canale '%s' (%s)" % (src.get("id"), found, src["channel_id"]))
+            except Exception as e:  # noqa
+                log("%s: %s" % (src.get("id"), e))
+                report.append((src.get("id", "?"), 0))
+                continue
         if not src.get("id") or not (src.get("handle") or src.get("channel_id") or src.get("playlist_id")):
             log("voce non valida ignorata: %r" % (src,))
             continue
@@ -138,7 +168,10 @@ def build(sources, fetchers=(via_ytdlp, via_rss), log=print):
             continue
         for rank, rec in enumerate(got):
             rec["o"] = rank
-        canali.append({"id": src["id"], "n": src.get("nome") or src["id"]})
+        ch = {"id": src["id"], "n": src.get("nome") or src["id"]}
+        if src.get("lingua"):
+            ch["l"] = src["lingua"]
+        canali.append(ch)
         video.extend(got)
         report.append((src["id"], len(got)))
         log("%s: %d video" % (src["id"], len(got)))

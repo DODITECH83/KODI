@@ -88,6 +88,31 @@ def fav_toggle(kind, name, target):
     xbmc.executebuiltin("Container.Refresh")
 
 
+def jload(name):
+    try:
+        with open(os.path.join(PROFILE, name), "r", encoding="utf-8") as f:
+            d = json.load(f)
+        return d if isinstance(d, list) else []
+    except Exception:
+        return []
+
+
+def jsave(name, lst):
+    try:
+        if not os.path.isdir(PROFILE):
+            os.makedirs(PROFILE)
+        with open(os.path.join(PROFILE, name), "w", encoding="utf-8") as f:
+            json.dump(lst, f, ensure_ascii=False)
+    except Exception as e:
+        xbmc.log("[DoDiKaraoke] %s: %s" % (name, e), xbmc.LOGINFO)
+
+
+def remember(name, entry, key, limit):
+    lst = [x for x in jload(name) if x.get(key) != entry.get(key)]
+    lst.insert(0, entry)
+    jsave(name, lst[:limit])
+
+
 # ---------- catalogo online ----------
 def load_cat():
     cache = os.path.join(PROFILE, "catalogo.json")
@@ -139,6 +164,12 @@ def video_item(v, names):
     xbmcplugin.addDirectoryItem(HANDLE, url(action="play", id=v["i"], n=label), li, False)
 
 
+def ordered(vids):
+    if str(ADDON.getSetting("sort_mode") or "0") == "1":
+        return sorted(vids, key=lambda v: v.get("t", "").lower())
+    return sorted(vids, key=lambda v: (v.get("o", 0), -(v.get("p") or 0)))
+
+
 def paged(items, page, act, extra, names):
     page = max(0, page)
     chunk = items[page * PAGE:(page + 1) * PAGE]
@@ -157,8 +188,13 @@ def online_menu():
         xbmcplugin.endOfDirectory(HANDLE, False)
         return
     menu_item(L(30055), url(action="new"))
+    if any(c.get("l") == "it" for c in cat.get("canali", [])):
+        menu_item(L(30060), url(action="ita"))
     menu_item(L(30056), url(action="bychan"))
+    menu_item(L(30061), url(action="az"))
     menu_item(L(30057), url(action="search"))
+    menu_item(L(30062), url(action="random"))
+    menu_item(L(30063), url(action="recent"))
     xbmcplugin.endOfDirectory(HANDLE)
 
 
@@ -172,6 +208,34 @@ def list_new(page):
     paged(vids, page, "new", {}, names_of(cat))
 
 
+def list_ita(page):
+    cat = load_cat()
+    it = {c["id"] for c in cat.get("canali", []) if c.get("l") == "it"}
+    paged(ordered([v for v in cat["video"] if v.get("c") in it]), page, "ita", {}, names_of(cat))
+
+
+def first_letter(t):
+    for ch in (t or "").strip().upper():
+        if ch.isalpha():
+            return ch
+        if ch.isdigit():
+            return "#"
+    return "#"
+
+
+def list_az(letter, page):
+    cat = load_cat()
+    if not letter:
+        have = sorted({first_letter(v.get("t")) for v in cat["video"]})
+        for ch in have:
+            n = sum(1 for v in cat["video"] if first_letter(v.get("t")) == ch)
+            menu_item("%s (%d)" % (ch, n), url(action="az", l=ch))
+        xbmcplugin.endOfDirectory(HANDLE)
+        return
+    vids = sorted([v for v in cat["video"] if first_letter(v.get("t")) == letter], key=lambda v: v.get("t", "").lower())
+    paged(vids, page, "az", {"l": letter}, names_of(cat))
+
+
 def list_bychan():
     cat = load_cat()
     for c in cat.get("canali", []):
@@ -182,22 +246,61 @@ def list_bychan():
 
 def list_chan(cid, page):
     cat = load_cat()
-    vids = sorted([v for v in cat["video"] if v.get("c") == cid], key=lambda v: v.get("o", 0))
-    paged(vids, page, "chan", {"c": cid}, names_of(cat))
+    paged(ordered([v for v in cat["video"] if v.get("c") == cid]), page, "chan", {"c": cid}, names_of(cat))
+
+
+def search_menu():
+    menu_item(L(30064), url(action="searchnew"))
+    for x in jload("ricerche.json"):
+        menu_item(x.get("q", ""), url(action="search", q=x.get("q", "")))
+    if jload("ricerche.json"):
+        menu_item(L(30065), url(action="searchclear"), False)
+    xbmcplugin.endOfDirectory(HANDLE)
 
 
 def search(q, page):
-    if not q:
-        q = xbmcgui.Dialog().input(L(30057))
-        if not q:
-            xbmcplugin.endOfDirectory(HANDLE, False)
-            return
     cat = load_cat()
+    names = names_of(cat)
     words = [w for w in q.lower().split() if w]
-    vids = [v for v in cat["video"] if all(w in v.get("t", "").lower() for w in words)]
-    if not vids:
+    vids = [v for v in cat["video"] if all(w in (v.get("t", "") + " " + names.get(v.get("c"), "")).lower() for w in words)]
+    if not vids and page == 0:
         notify(L(30058))
-    paged(vids, page, "search", {"q": q}, names_of(cat))
+    paged(ordered(vids), page, "search", {"q": q}, names)
+
+
+def search_new():
+    q = (xbmcgui.Dialog().input(L(30057)) or "").strip()
+    if not q:
+        xbmcplugin.endOfDirectory(HANDLE, False)
+        return
+    remember("ricerche.json", {"q": q}, "q", 10)
+    search(q, 0)
+
+
+def list_random():
+    import random
+    cat = load_cat()
+    vids = list(cat["video"])
+    random.shuffle(vids)
+    for v in vids[:30]:
+        video_item(v, names_of(cat))
+    menu_item(L(30062) + " >>", url(action="random"))
+    xbmcplugin.setContent(HANDLE, "videos")
+    xbmcplugin.endOfDirectory(HANDLE)
+
+
+def list_recent():
+    cat = load_cat()
+    names = names_of(cat)
+    byid = {v["i"]: v for v in cat["video"]}
+    lst = jload("recenti.json")
+    if not lst:
+        notify(L(30066))
+    for x in lst:
+        v = byid.get(x.get("i")) or {"i": x.get("i", ""), "t": x.get("t", "?")}
+        video_item(v, names)
+    xbmcplugin.setContent(HANDLE, "videos")
+    xbmcplugin.endOfDirectory(HANDLE)
 
 
 # ---------- come aprire un video ----------
@@ -214,6 +317,7 @@ def play_video(vid, name):
     done()
     if not (len(vid) == 11 and all(c.isalnum() or c in "-_" for c in vid)):
         return
+    remember("recenti.json", {"i": vid, "t": name or vid}, "i", 50)
     mode = ADDON.getSetting("play_mode") or "0"
     opts = []
     if has_stk():
@@ -402,8 +506,25 @@ def run():
         list_bychan()
     elif a == "chan":
         list_chan(q.get("c", ""), pg)
+    elif a == "ita":
+        list_ita(pg)
+    elif a == "az":
+        list_az(q.get("l", ""), pg)
+    elif a == "random":
+        list_random()
+    elif a == "recent":
+        list_recent()
+    elif a == "searchnew":
+        search_new()
+    elif a == "searchclear":
+        done()
+        jsave("ricerche.json", [])
+        xbmc.executebuiltin("Container.Refresh")
     elif a == "search":
-        search(q.get("q", ""), pg)
+        if q.get("q"):
+            search(q["q"], pg)
+        else:
+            search_menu()
     elif a == "play":
         play_video(q.get("id", ""), q.get("n", ""))
     elif a == "local":

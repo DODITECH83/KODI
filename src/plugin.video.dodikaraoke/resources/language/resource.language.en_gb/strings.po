@@ -69,8 +69,8 @@ msgid "Togli dai preferiti"
 msgstr "Togli dai preferiti"
 
 msgctxt "#30050"
-msgid "DODI KARAOKE\n\n1) KARAOKE ONLINE\nVedi prima l'elenco dei karaoke (Novita', Per canale, Cerca). Quando scegli un brano, decidi come aprirlo: dentro Kodi con SendToKodi (senza chiavi; testato su Nvidia Shield, su Windows non funziona), con l'app YouTube (Android) o con l'add-on YouTube di Kodi (serve una chiave Google). In Impostazioni puoi fissare la scelta.\nL'elenco viene aggiornato ogni giorno dai canali ufficiali indicati nel repository.\n\n2) LE MIE CANZONI\nScegli in Impostazioni la cartella con i tuoi file. Formati: audio (mp3, flac, ogg, m4a, wav...) e video (mp4, mkv, avi...). Se accanto a un mp3 c'e' un file .cdg con lo stesso nome, Kodi mostra il karaoke a tempo. Se c'e' un file .lrc con lo stesso nome, Kodi mostra i testi sincronizzati.\n\n3) PREFERITI\nTieni premuto (o tasto destro) su un brano > Aggiungi ai preferiti.\n\nNOTE\n- Registrare la voce e togliere la voce dalle canzoni non si puo' fare dentro Kodi (non ha accesso al microfono ne' all'elaborazione audio).\n- I canali online sono di terzi: DoDi Karaoke non ospita ne' copia video.\n- Usa solo file che hai il diritto di usare."
-msgstr "DODI KARAOKE\n\n1) KARAOKE ONLINE\nVedi prima l'elenco dei karaoke (Novita', Per canale, Cerca). Quando scegli un brano, decidi come aprirlo: dentro Kodi con SendToKodi (senza chiavi; testato su Nvidia Shield, su Windows non funziona), con l'app YouTube (Android) o con l'add-on YouTube di Kodi (serve una chiave Google). In Impostazioni puoi fissare la scelta.\nL'elenco viene aggiornato ogni giorno dai canali ufficiali indicati nel repository.\n\n2) LE MIE CANZONI\nScegli in Impostazioni la cartella con i tuoi file. Formati: audio (mp3, flac, ogg, m4a, wav...) e video (mp4, mkv, avi...). Se accanto a un mp3 c'e' un file .cdg con lo stesso nome, Kodi mostra il karaoke a tempo. Se c'e' un file .lrc con lo stesso nome, Kodi mostra i testi sincronizzati.\n\n3) PREFERITI\nTieni premuto (o tasto destro) su un brano > Aggiungi ai preferiti.\n\nNOTE\n- Registrare la voce e togliere la voce dalle canzoni non si puo' fare dentro Kodi (non ha accesso al microfono ne' all'elaborazione audio).\n- I canali online sono di terzi: DoDi Karaoke non ospita ne' copia video.\n- Usa solo file che hai il diritto di usare."
+msgid "DODI KARAOKE\n\n1) KARAOKE ONLINE\nVedi prima l'elenco dei karaoke (Novita', Per canale, Cerca). Quando scegli un brano, decidi come aprirlo: dentro Kodi con SendToKodi (senza chiavi; testato su Nvidia Shield, su Windows non funziona), con l'app YouTube (Android) o con l'add-on YouTube di Kodi (serve una chiave Google). In Impostazioni puoi fissare la scelta.\nL'elenco viene aggiornato ogni giorno dai canali ufficiali indicati nel repository.\n\n2) LE MIE CANZONI\nScegli in Impostazioni la cartella con i tuoi file. Formati: audio (mp3, flac, ogg, m4a, wav...) e video (mp4, mkv, avi...). Se accanto a un mp3 c'e' un file .cdg con lo stesso nome, Kodi mostra il karaoke a tempo. Se c'e' un file .lrc con lo stesso nome, Kodi mostra i testi sincronizzati.\n\n3) PREFERITI\nTieni premuto (o tasto destro) su un brano > Aggiungi ai preferiti.\n\nFUNZIONI UTILI\n- Cerca: cerca nel titolo e nel nome del canale; le ultime ricerche restano salvate.\n- Karaoke in italiano: solo i canali italiani.\n- A-Z: sfoglia per lettera.\n- Sorprendimi: 30 brani a caso.\n- Visti di recente: gli ultimi brani aperti.\n- Impostazioni > Ordine degli elenchi: novita' oppure A-Z.\n\nNOTE\n- Registrare la voce e togliere la voce dalle canzoni non si puo' fare dentro Kodi (non ha accesso al microfono ne' all'elaborazione audio).\n- I canali online sono di terzi: DoDi Karaoke non ospita ne' copia video.\n- Usa solo file che hai il diritto di usare."
+msgstr "DODI KARAOKE\n\n1) KARAOKE ONLINE\nVedi prima l'elenco dei karaoke (Novita', Per canale, Cerca). Quando scegli un brano, decidi come aprirlo: dentro Kodi con SendToKodi (senza chiavi; testato su Nvidia Shield, su Windows non funziona), con l'app YouTube (Android) o con l'add-on YouTube di Kodi (serve una chiave Google). In Impostazioni puoi fissare la scelta.\nL'elenco viene aggiornato ogni giorno dai canali ufficiali indicati nel repository.\n\n2) LE MIE CANZONI\nScegli in Impostazioni la cartella con i tuoi file. Formati: audio (mp3, flac, ogg, m4a, wav...) e video (mp4, mkv, avi...). Se accanto a un mp3 c'e' un file .cdg con lo stesso nome, Kodi mostra il karaoke a tempo. Se c'e' un file .lrc con lo stesso nome, Kodi mostra i testi sincronizzati.\n\n3) PREFERITI\nTieni premuto (o tasto destro) su un brano > Aggiungi ai preferiti.\n\nFUNZIONI UTILI\n- Cerca: cerca nel titolo e nel nome del canale; le ultime ricerche restano salvate.\n- Karaoke in italiano: solo i canali italiani.\n- A-Z: sfoglia per lettera.\n- Sorprendimi: 30 brani a caso.\n- Visti di recente: gli ultimi brani aperti.\n- Impostazioni > Ordine degli elenchi: novita' oppure A-Z.\n\nNOTE\n- Registrare la voce e togliere la voce dalle canzoni non si puo' fare dentro Kodi (non ha accesso al microfono ne' all'elaborazione audio).\n- I canali online sono di terzi: DoDi Karaoke non ospita ne' copia video.\n- Usa solo file che hai il diritto di usare."
 
 msgctxt "#30400"
 msgid "Generale"
@@ -147,3 +147,43 @@ msgstr "Sempre add-on YouTube"
 msgctxt "#30409"
 msgid "Sempre app YouTube (Android)"
 msgstr "Sempre app YouTube (Android)"
+
+msgctxt "#30060"
+msgid "Karaoke in italiano"
+msgstr "Karaoke in italiano"
+
+msgctxt "#30061"
+msgid "Ordine alfabetico (A-Z)"
+msgstr "Ordine alfabetico (A-Z)"
+
+msgctxt "#30062"
+msgid "Sorprendimi"
+msgstr "Sorprendimi"
+
+msgctxt "#30063"
+msgid "Visti di recente"
+msgstr "Visti di recente"
+
+msgctxt "#30064"
+msgid "Nuova ricerca..."
+msgstr "Nuova ricerca..."
+
+msgctxt "#30065"
+msgid "Cancella le ricerche recenti"
+msgstr "Cancella le ricerche recenti"
+
+msgctxt "#30066"
+msgid "Ancora nulla da mostrare"
+msgstr "Ancora nulla da mostrare"
+
+msgctxt "#30410"
+msgid "Ordine degli elenchi"
+msgstr "Ordine degli elenchi"
+
+msgctxt "#30411"
+msgid "Novita' prima"
+msgstr "Novita' prima"
+
+msgctxt "#30412"
+msgid "Alfabetico (A-Z)"
+msgstr "Alfabetico (A-Z)"
