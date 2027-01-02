@@ -187,3 +187,15 @@ msgstr "Novita' prima"
 msgctxt "#30412"
 msgid "Alfabetico (A-Z)"
 msgstr "Alfabetico (A-Z)"
+
+msgctxt "#30067"
+msgid "Aggiorna l'elenco ora (%d brani)"
+msgstr "Aggiorna l'elenco ora (%d brani)"
+
+msgctxt "#30068"
+msgid "Elenco aggiornato: %d brani"
+msgstr "Elenco aggiornato: %d brani"
+
+msgctxt "#30069"
+msgid "Non riesco a scaricare l'elenco: controlla internet. Tengo quello di prima."
+msgstr "Non riesco a scaricare l'elenco: controlla internet. Tengo quello di prima."

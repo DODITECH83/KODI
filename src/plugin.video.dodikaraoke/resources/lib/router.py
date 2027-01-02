@@ -195,6 +195,7 @@ def online_menu():
     menu_item(L(30057), url(action="search"))
     menu_item(L(30062), url(action="random"))
     menu_item(L(30063), url(action="recent"))
+    menu_item(L(30067) % len(cat["video"]), url(action="refresh"), False)
     xbmcplugin.endOfDirectory(HANDLE)
 
 
@@ -506,6 +507,28 @@ def run():
         list_bychan()
     elif a == "chan":
         list_chan(q.get("c", ""), pg)
+    elif a == "refresh":
+        done()
+        cache = os.path.join(PROFILE, "catalogo.json")
+        backup = None
+        try:
+            with open(cache, "rb") as f:
+                backup = f.read()
+            os.remove(cache)
+        except Exception:
+            pass
+        n = len(load_cat().get("video", []))
+        if not os.path.isfile(cache) and backup:
+            # download non riuscito: si tiene l'elenco che c'era
+            try:
+                with open(cache, "wb") as f:
+                    f.write(backup)
+            except Exception:
+                pass
+            notify(L(30069))
+        else:
+            notify(L(30068) % n)
+        xbmc.executebuiltin("Container.Refresh")
     elif a == "ita":
         list_ita(pg)
     elif a == "az":

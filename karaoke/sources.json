@@ -1,8 +1,23 @@
 {
   "nota": "Canali karaoke ufficiali / con licenza. Per aggiungerne uno: nuova riga con id (breve, senza spazi), nome e handle (es. @NomeCanale), oppure find (nome da cercare) + expect (parte del nome che il canale deve contenere), oppure channel_id / playlist_id. lingua: it per i canali italiani. Senza 'max' si prende tutto il canale.",
   "youtube": [
-    {"id": "singking", "nome": "Sing King", "handle": "@SingKing"},
-    {"id": "karafun", "nome": "KaraFun Karaoke", "handle": "@KaraFun"},
-    {"id": "karaokeacademy", "nome": "Karaoke Academy", "find": "Karaoke Academy", "expect": "karaoke academy", "lingua": "it"}
+    {
+      "id": "singking",
+      "nome": "Sing King",
+      "find": "Sing King Karaoke",
+      "expect": "^sing king"
+    },
+    {
+      "id": "karafun",
+      "nome": "KaraFun Karaoke",
+      "handle": "@KaraFun"
+    },
+    {
+      "id": "karaokeacademy",
+      "nome": "Karaoke Academy",
+      "find": "Karaoke Academy",
+      "expect": "karaoke academy",
+      "lingua": "it"
+    }
   ]
 }
