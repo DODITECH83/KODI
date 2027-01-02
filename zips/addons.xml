@@ -80,7 +80,7 @@
 1.0.0: prima versione.</news>
   </extension>
 </addon>
-<addon id="plugin.video.dodikaraoke" name="DoDi Karaoke" version="0.3.0" provider-name="Adry Doditech">
+<addon id="plugin.video.dodikaraoke" name="DoDi Karaoke" version="0.3.1" provider-name="Adry Doditech">
   <requires>
     <import addon="xbmc.python" version="3.0.0"/>
   </requires>
@@ -100,7 +100,8 @@
       <icon>resources/media/dodikaraoke.png</icon>
       <fanart>resources/media/dodikaraoke-fanart.jpg</fanart>
     </assets>
-    <news>0.3.0: catalogo completo dei canali, karaoke in italiano, A-Z, ricerca con cronologia, Sorprendimi, Visti di recente, ordine degli elenchi.
+    <news>0.3.1: voce 'Aggiorna l'elenco ora' nel menu online; l'elenco si aggiorna ogni 3 ore.
+0.3.0: catalogo completo dei canali, karaoke in italiano, A-Z, ricerca con cronologia, Sorprendimi, Visti di recente, ordine degli elenchi.
 0.2.0: elenco dei karaoke (Novita', Per canale, Cerca) e scelta di come aprire il brano; icona nuova.
 0.1.1: nuova icona, canali cliccabili con scelta (dentro Kodi o app YouTube), impostazioni corrette.
 0.1.0: prima versione (canali ufficiali, file locali, preferiti).</news>
