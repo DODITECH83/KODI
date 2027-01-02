@@ -127,7 +127,34 @@
 1.0.0: prima versione.</news>
   </extension>
 </addon>
-<addon id="plugin.video.staseraintv" name="Stasera in TV" version="1.0.0" provider-name="Adry Doditech">
+<addon id="plugin.video.sendtokodi" name="SendToKodi" version="0.12.0" provider-name="firsttris">
+  <requires>
+    <import addon="xbmc.python" version="3.0.1" />
+    <import addon="script.module.inputstreamhelper" version="0.4.2" />
+    <import addon="script.module.requests" version="2.31.0" />
+  </requires>
+  <extension point="xbmc.python.pluginsource" library="service.py">
+      <provides>video</provides>
+  </extension>
+  
+  <extension point="xbmc.service" library="sponsorblock_service.py" />
+  <extension point="xbmc.addon.metadata">
+    <summary lang="en">Play links from YouTube, Twitch, Vimeo and 1000+ other sites</summary>
+    <summary lang="de">Spielt Links von YouTube, Twitch, Vimeo und über 1000 weiteren Seiten</summary>
+    <description lang="en">Send a link from your browser, phone or a script, and Kodi plays it in the best quality the site offers. yt-dlp finds the video directly on this device and keeps itself up to date.</description>
+    <description lang="de">Sende einen Link vom Browser, Handy oder aus einem Skript, und Kodi spielt ihn in der besten Qualität, die die Seite bietet. yt-dlp findet das Video direkt auf diesem Gerät und hält sich selbst aktuell.</description>
+    <disclaimer lang="en">The sent URLs are resolved with an external library. In case a website/stream does not work, check if yt-dlp can download them outside of Kodi before opening a bug.</disclaimer>
+    <disclaimer lang="de">Die gesendeten Links werden mit einer externen Bibliothek aufgelöst. Funktioniert eine Seite nicht, prüfe bitte erst, ob yt-dlp sie außerhalb von Kodi laden kann, bevor du einen Fehler meldest.</disclaimer>
+    <platform>all</platform>
+    <license>MIT License</license>
+    <website>https://firsttris.github.io/plugin.video.sendtokodi/</website>
+    <email>sendtokodi@teufel-it.de</email>
+    <source>https://github.com/firsttris/plugin.video.sendtokodi</source>
+    <assets>
+      <icon>icon.png</icon>
+    </assets>
+  </extension>
+</addon><addon id="plugin.video.staseraintv" name="Stasera in TV" version="1.0.0" provider-name="Adry Doditech">
   <requires>
     <import addon="xbmc.python" version="3.0.0"/>
   </requires>
