@@ -1,0 +1,47 @@
+name: Aggiorna Karaoke
+
+on:
+  schedule:
+    - cron: '41 4 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'karaoke/sources.json'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: aggiorna-karaoke
+  cancel-in-progress: false
+
+jobs:
+  karaoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Installa yt-dlp (serve solo a leggere gli elenchi dei video)
+        run: python3 -m pip install --upgrade yt-dlp
+      - name: Prepara il catalogo karaoke
+        run: python3 tools/aggiorna_karaoke.py
+      - name: Salva se e' cambiato
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add karaoke/catalogo.json
+          if git diff --cached --quiet; then
+            echo "Nessun cambiamento."
+            exit 0
+          fi
+          git commit -m "Aggiorna catalogo karaoke"
+          for i in 1 2 3 4 5; do
+            git pull --rebase origin main && git push origin HEAD:main && exit 0
+            sleep $((i * 3))
+          done
+          echo "Push non riuscito"
+          exit 1
