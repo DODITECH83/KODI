@@ -69,8 +69,8 @@ msgid "Togli dai preferiti"
 msgstr "Togli dai preferiti"
 
 msgctxt "#30050"
-msgid "DODI KARAOKE\n\n1) KARAOKE ONLINE\nElenco di canali karaoke ufficiali. Su Android TV / Nvidia Shield, con SendToKodi installato (il menu te lo propone), si guardano dentro Kodi senza chiavi. Senza SendToKodi, su Android si apre l'app YouTube. Altri canali: Impostazioni > Canali personalizzati, una riga per canale nel formato Nome|indirizzo.\n\n2) LE MIE CANZONI\nScegli in Impostazioni la cartella con i tuoi file. Formati: audio (mp3, flac, ogg, m4a, wav...) e video (mp4, mkv, avi...). Se accanto a un mp3 c'e' un file .cdg con lo stesso nome, Kodi mostra il karaoke a tempo. Se c'e' un file .lrc con lo stesso nome, Kodi mostra i testi sincronizzati.\n\n3) PREFERITI\nTieni premuto (o tasto destro) su un brano o un canale > Aggiungi ai preferiti.\n\nNOTE\n- Registrare la voce e togliere la voce dalle canzoni non si puo' fare dentro Kodi (non ha accesso al microfono ne' all'elaborazione audio).\n- I canali online sono di terzi: DoDi Karaoke non ospita ne' copia video.\n- Usa solo file che hai il diritto di usare."
-msgstr "DODI KARAOKE\n\n1) KARAOKE ONLINE\nElenco di canali karaoke ufficiali. Su Android TV / Nvidia Shield, con SendToKodi installato (il menu te lo propone), si guardano dentro Kodi senza chiavi. Senza SendToKodi, su Android si apre l'app YouTube. Altri canali: Impostazioni > Canali personalizzati, una riga per canale nel formato Nome|indirizzo.\n\n2) LE MIE CANZONI\nScegli in Impostazioni la cartella con i tuoi file. Formati: audio (mp3, flac, ogg, m4a, wav...) e video (mp4, mkv, avi...). Se accanto a un mp3 c'e' un file .cdg con lo stesso nome, Kodi mostra il karaoke a tempo. Se c'e' un file .lrc con lo stesso nome, Kodi mostra i testi sincronizzati.\n\n3) PREFERITI\nTieni premuto (o tasto destro) su un brano o un canale > Aggiungi ai preferiti.\n\nNOTE\n- Registrare la voce e togliere la voce dalle canzoni non si puo' fare dentro Kodi (non ha accesso al microfono ne' all'elaborazione audio).\n- I canali online sono di terzi: DoDi Karaoke non ospita ne' copia video.\n- Usa solo file che hai il diritto di usare."
+msgid "DODI KARAOKE\n\n1) KARAOKE ONLINE\nVedi prima l'elenco dei karaoke (Novita', Per canale, Cerca). Quando scegli un brano, decidi come aprirlo: dentro Kodi con SendToKodi (senza chiavi; testato su Nvidia Shield, su Windows non funziona), con l'app YouTube (Android) o con l'add-on YouTube di Kodi (serve una chiave Google). In Impostazioni puoi fissare la scelta.\nL'elenco viene aggiornato ogni giorno dai canali ufficiali indicati nel repository.\n\n2) LE MIE CANZONI\nScegli in Impostazioni la cartella con i tuoi file. Formati: audio (mp3, flac, ogg, m4a, wav...) e video (mp4, mkv, avi...). Se accanto a un mp3 c'e' un file .cdg con lo stesso nome, Kodi mostra il karaoke a tempo. Se c'e' un file .lrc con lo stesso nome, Kodi mostra i testi sincronizzati.\n\n3) PREFERITI\nTieni premuto (o tasto destro) su un brano > Aggiungi ai preferiti.\n\nNOTE\n- Registrare la voce e togliere la voce dalle canzoni non si puo' fare dentro Kodi (non ha accesso al microfono ne' all'elaborazione audio).\n- I canali online sono di terzi: DoDi Karaoke non ospita ne' copia video.\n- Usa solo file che hai il diritto di usare."
+msgstr "DODI KARAOKE\n\n1) KARAOKE ONLINE\nVedi prima l'elenco dei karaoke (Novita', Per canale, Cerca). Quando scegli un brano, decidi come aprirlo: dentro Kodi con SendToKodi (senza chiavi; testato su Nvidia Shield, su Windows non funziona), con l'app YouTube (Android) o con l'add-on YouTube di Kodi (serve una chiave Google). In Impostazioni puoi fissare la scelta.\nL'elenco viene aggiornato ogni giorno dai canali ufficiali indicati nel repository.\n\n2) LE MIE CANZONI\nScegli in Impostazioni la cartella con i tuoi file. Formati: audio (mp3, flac, ogg, m4a, wav...) e video (mp4, mkv, avi...). Se accanto a un mp3 c'e' un file .cdg con lo stesso nome, Kodi mostra il karaoke a tempo. Se c'e' un file .lrc con lo stesso nome, Kodi mostra i testi sincronizzati.\n\n3) PREFERITI\nTieni premuto (o tasto destro) su un brano > Aggiungi ai preferiti.\n\nNOTE\n- Registrare la voce e togliere la voce dalle canzoni non si puo' fare dentro Kodi (non ha accesso al microfono ne' all'elaborazione audio).\n- I canali online sono di terzi: DoDi Karaoke non ospita ne' copia video.\n- Usa solo file che hai il diritto di usare."
 
 msgctxt "#30400"
 msgid "Generale"
@@ -91,3 +91,59 @@ msgstr "Guarda dentro Kodi (SendToKodi)"
 msgctxt "#30052"
 msgid "Apri nell'app o nel browser YouTube"
 msgstr "Apri nell'app o nel browser YouTube"
+
+msgctxt "#30053"
+msgid "Pagina %d..."
+msgstr "Pagina %d..."
+
+msgctxt "#30054"
+msgid "Il catalogo karaoke online non e' ancora pronto. Se sei tu l'amministratore: su GitHub vai in Actions > 'Aggiorna Karaoke' > Run workflow, poi riprova."
+msgstr "Il catalogo karaoke online non e' ancora pronto. Se sei tu l'amministratore: su GitHub vai in Actions > 'Aggiorna Karaoke' > Run workflow, poi riprova."
+
+msgctxt "#30055"
+msgid "Novita'"
+msgstr "Novita'"
+
+msgctxt "#30056"
+msgid "Per canale"
+msgstr "Per canale"
+
+msgctxt "#30057"
+msgid "Cerca"
+msgstr "Cerca"
+
+msgctxt "#30058"
+msgid "Nessun risultato"
+msgstr "Nessun risultato"
+
+msgctxt "#30059"
+msgid "Add-on YouTube di Kodi (serve la tua chiave Google)"
+msgstr "Add-on YouTube di Kodi (serve la tua chiave Google)"
+
+msgctxt "#30403"
+msgid "Indirizzo del catalogo karaoke"
+msgstr "Indirizzo del catalogo karaoke"
+
+msgctxt "#30404"
+msgid "Aggiorna il catalogo ogni (ore)"
+msgstr "Aggiorna il catalogo ogni (ore)"
+
+msgctxt "#30405"
+msgid "Come aprire i video"
+msgstr "Come aprire i video"
+
+msgctxt "#30406"
+msgid "Chiedi ogni volta"
+msgstr "Chiedi ogni volta"
+
+msgctxt "#30407"
+msgid "Sempre dentro Kodi (SendToKodi)"
+msgstr "Sempre dentro Kodi (SendToKodi)"
+
+msgctxt "#30408"
+msgid "Sempre add-on YouTube"
+msgstr "Sempre add-on YouTube"
+
+msgctxt "#30409"
+msgid "Sempre app YouTube (Android)"
+msgstr "Sempre app YouTube (Android)"

@@ -1,0 +1,7 @@
+{
+  "nota": "Canali karaoke che pubblicano con licenza / canali ufficiali. Per aggiungerne uno: nuova riga con id (breve, senza spazi), nome e handle (es. @NomeCanale) oppure playlist_id. Poi lancia il workflow 'Aggiorna Karaoke'.",
+  "youtube": [
+    {"id": "singking", "nome": "Sing King", "handle": "@SingKing", "max": 400},
+    {"id": "karafun", "nome": "KaraFun Karaoke", "handle": "@KaraFun", "max": 400}
+  ]
+}
