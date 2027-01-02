@@ -71,6 +71,7 @@ def fav_save(lst):
 
 
 def fav_toggle(kind, name, target):
+    done()
     lst = fav_load()
     same = [x for x in lst if x.get("t") == target]
     if same:
@@ -110,7 +111,15 @@ def add(li, target, folder=False, ctx=None):
 
 def menu_item(label, target, folder=True):
     li = xbmcgui.ListItem(label)
+    if not folder:
+        li.setProperty("IsPlayable", "true")
     add(li, target, folder)
+
+
+def done():
+    """Le voci-azione sono 'riproducibili' per Kodi: vanno chiuse cosi', altrimenti non rispondono."""
+    if HANDLE >= 0:
+        xbmcplugin.setResolvedUrl(HANDLE, False, xbmcgui.ListItem())
 
 
 def home():
@@ -129,13 +138,35 @@ def list_channels():
         li = xbmcgui.ListItem(n)
         li.getVideoInfoTag().setPlot(d or u)
         ctx = [(L(30042), "RunPlugin(%s)" % url(action="fav", k="chan", n=n, t=u))]
-        if stk:
-            add(li, stk_url(u), True, ctx)
-        else:
-            add(li, url(action="ext", u=u), False, ctx)
-    if not stk:
-        xbmcplugin.addDirectoryItem(HANDLE, url(action="stkhelp"), xbmcgui.ListItem(L(30015)), False)
+        li.setProperty("IsPlayable", "true")
+        add(li, url(action="open", u=u), False, ctx)
     xbmcplugin.endOfDirectory(HANDLE)
+
+
+def open_channel(u):
+    """Scelta: dentro Kodi (SendToKodi) oppure app/browser YouTube."""
+    u = safe_url(u)
+    if not u:
+        return done()
+    opts, acts = [], []
+    if has_stk():
+        opts.append(L(30051))
+        acts.append("stk")
+    opts.append(L(30052))
+    acts.append("ext")
+    if not has_stk():
+        opts.append(L(30015))
+        acts.append("help")
+    done()
+    i = xbmcgui.Dialog().select("DoDi Karaoke", opts)
+    if i < 0:
+        return
+    if acts[i] == "stk":
+        xbmc.executebuiltin("ActivateWindow(Videos,%s,return)" % stk_url(u))
+    elif acts[i] == "ext":
+        ext(u)
+    else:
+        stkhelp()
 
 
 def ext(u):
@@ -203,10 +234,8 @@ def list_favs():
         li = xbmcgui.ListItem(x.get("n", "?"))
         ctx = [(L(30049), "RunPlugin(%s)" % url(action="fav", k=x.get("k", ""), n=x.get("n", ""), t=x.get("t", "")))]
         if x.get("k") == "chan":
-            if stk:
-                add(li, stk_url(x["t"]), True, ctx)
-            else:
-                add(li, url(action="ext", u=x["t"]), False, ctx)
+            li.setProperty("IsPlayable", "true")
+            add(li, url(action="open", u=x["t"]), False, ctx)
         else:
             li.setProperty("IsPlayable", "true")
             add(li, x.get("t", ""), False, ctx)
@@ -224,13 +253,19 @@ def run():
         list_favs()
     elif a == "fav":
         fav_toggle(q.get("k", ""), q.get("n", ""), q.get("t", ""))
+    elif a == "open":
+        open_channel(q.get("u", ""))
     elif a == "ext":
+        done()
         ext(q.get("u", ""))
     elif a == "stkhelp":
+        done()
         stkhelp()
     elif a == "guide":
+        done()
         xbmcgui.Dialog().textviewer("DoDi Karaoke", L(30050))
     elif a == "settings":
+        done()
         ADDON.openSettings()
     else:
         home()

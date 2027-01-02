@@ -6,13 +6,22 @@
         <setting id="songs_dir" type="path" label="30401">
           <level>0</level>
           <default></default>
-          <constraints><writable>false</writable></constraints>
-          <control type="button" format="path"><heading>30401</heading></control>
+          <constraints>
+            <sources>
+              <source>auto</source>
+            </sources>
+            <writable>false</writable>
+          </constraints>
+          <control type="button" format="path">
+            <heading>30401</heading>
+          </control>
         </setting>
         <setting id="custom_channels" type="string" label="30402">
           <level>0</level>
           <default></default>
-          <control type="edit" format="string"><heading>30402</heading></control>
+          <control type="edit" format="string">
+            <heading>30402</heading>
+          </control>
         </setting>
       </group>
     </category>

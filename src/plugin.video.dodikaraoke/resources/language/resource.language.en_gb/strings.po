@@ -84,3 +84,10 @@ msgctxt "#30402"
 msgid "Canali personalizzati (una riga per canale: Nome|indirizzo)"
 msgstr "Canali personalizzati (una riga per canale: Nome|indirizzo)"
 
+msgctxt "#30051"
+msgid "Watch inside Kodi (SendToKodi)"
+msgstr "Watch inside Kodi (SendToKodi)"
+
+msgctxt "#30052"
+msgid "Open in the YouTube app or browser"
+msgstr "Open in the YouTube app or browser"
