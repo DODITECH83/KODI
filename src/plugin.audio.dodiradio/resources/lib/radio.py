@@ -104,6 +104,12 @@ class Radios:
             self._d = _read(self.cache) or {"stations": []}
         return self._d["stations"]
 
+    def podcasts(self):
+        """Podcast consigliati da DoDi (voci 'podcasts' di radio.json, se presenti)."""
+        self.all()
+        d = self._d if isinstance(self._d, dict) else {}
+        return [p for p in (d.get("podcasts") or []) if p.get("feed") and p.get("name")]
+
     def by_id(self, sid):
         return next((s for s in self.all() if s["id"] == sid), None)
 

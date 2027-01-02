@@ -170,6 +170,8 @@ def radio_play(sid):
 def podcast_menu():
     folder(L(30003), action="cont")
     folder(L(30121), action="p_subs")
+    if radios().podcasts():
+        folder(L(30124), action="p_rec")
     folder(L(30122), action="p_top")
     folder(L(30123), action="p_search")
     end()
@@ -192,6 +194,12 @@ def podcast_subs():
         notify(L(30350))
     for feed, m in sorted(subs.items(), key=lambda kv: kv[1].get("name", "").lower()):
         show_item(m.get("name", feed), m.get("art"), m.get("author"), feed=feed)
+    end()
+
+
+def podcast_rec():
+    for p in radios().podcasts():
+        show_item(p["name"], p.get("logo"), p.get("author"), feed=p["feed"])
     end()
 
 
@@ -358,6 +366,8 @@ def run():
         podcast_menu()
     elif a == "p_subs":
         podcast_subs()
+    elif a == "p_rec":
+        podcast_rec()
     elif a == "p_top":
         podcast_top()
     elif a == "p_search":
