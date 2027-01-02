@@ -1,13 +1,21 @@
 {
-  "_come_si_usa": "Aggiungi qui le tue radio. Ogni voce ha: name, url (indirizzo diretto dello stream: mp3, aac, icecast, shoutcast oppure m3u8), logo (facoltativo), group (pop, rock, dance, italiana, notizie, sport, classica_jazz, anni, religiosa, altre) e video (true se e' una web TV). Le voci con url vuoto vengono ignorate.",
+  "_come_si_usa": "Aggiungi qui le tue radio. Ogni voce ha: name, url (indirizzo diretto dello stream) OPPURE cerca (nome da cercare su radio-browser: l'indirizzo viene trovato da solo), logo (facoltativo), group (pop, rock, dance, italiana, notizie, sport, classica_jazz, anni, religiosa, altre) e video (true se e' una web TV). Le voci senza url e senza cerca vengono ignorate. In podcasts: name, site (sito WordPress della radio), type (tipo di contenuto, di solito podcast), logo, author.",
   "stations": [
     {
-      "name": "Romantica Radio TV",
+      "name": "Romantica Radio",
+      "cerca": "Romantica Radio",
       "url": "",
-      "logo": "",
-      "group": "italiana",
-      "video": true,
-      "nota": "Richiesta da un utente. Pagina del player: https://play.xdevel.com/13310/video0s977363-1901 - serve l'indirizzo diretto dello stream, da chiedere alla radio (piattaforma Xdevel)."
+      "logo": "https://romanticaradio.it/wp-content/uploads/2025/01/cropped-romantica-radio_square.png",
+      "group": "italiana"
+    }
+  ],
+  "podcasts": [
+    {
+      "name": "Romantica Radio - Podcast",
+      "site": "https://romanticaradio.it",
+      "type": "podcast",
+      "logo": "https://romanticaradio.it/wp-content/uploads/2025/01/cropped-romantica-radio_square.png",
+      "author": "Romantica Radio"
     }
   ]
 }
