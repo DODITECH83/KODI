@@ -289,16 +289,23 @@ msgid "Custom app package (Android)"
 msgstr "Pacchetto personalizzato (es. com.esempio.app)"
 
 msgctxt "#30270"
-msgid "Add-on SendToKodi (dentro Kodi, senza chiavi)"
-msgstr "Add-on SendToKodi (dentro Kodi, senza chiavi)"
+msgid "Add-on SendToKodi (Android TV, senza chiavi)"
+msgstr "Add-on SendToKodi (Android TV, senza chiavi)"
 
 
 msgctxt "#30271"
-msgid "INSTALLARE SENDTOKODI (una volta sola)\n\nSendToKodi riproduce i video di YouTube dentro Kodi senza chiavi Google, usando yt-dlp. Non e' nel repository ufficiale di Kodi, quindi si installa cosi':\n\n1) In Kodi apri Componenti aggiuntivi > Installa da file zip (se Kodi lo chiede, consenti le origini sconosciute).\n2) Aggiungi come sorgente https://firsttris.github.io/plugin.video.sendtokodi/repo/ (Gestione file > Aggiungi sorgente) e scegli il file repository.sendtokodi-1.0.0.zip.\n3) Poi: Componenti aggiuntivi > Installa da repository > SendToKodi Repository > Add-on video > SendToKodi.\n\nAlla prima riproduzione scarica da solo yt-dlp: serve internet e un po' di pazienza. Se YouTube non parte, e' un limite di yt-dlp: prova 'App YouTube ufficiale' o un client alternativo.\n\nAttenzione: SendToKodi e' un progetto di terzi, non di DoDi, e scarica componenti mentre gira."
-msgstr "INSTALLARE SENDTOKODI (una volta sola)\n\nSendToKodi riproduce i video di YouTube dentro Kodi senza chiavi Google, usando yt-dlp. Non e' nel repository ufficiale di Kodi, quindi si installa cosi':\n\n1) In Kodi apri Componenti aggiuntivi > Installa da file zip (se Kodi lo chiede, consenti le origini sconosciute).\n2) Aggiungi come sorgente https://firsttris.github.io/plugin.video.sendtokodi/repo/ (Gestione file > Aggiungi sorgente) e scegli il file repository.sendtokodi-1.0.0.zip.\n3) Poi: Componenti aggiuntivi > Installa da repository > SendToKodi Repository > Add-on video > SendToKodi.\n\nAlla prima riproduzione scarica da solo yt-dlp: serve internet e un po' di pazienza. Se YouTube non parte, e' un limite di yt-dlp: prova 'App YouTube ufficiale' o un client alternativo.\n\nAttenzione: SendToKodi e' un progetto di terzi, non di DoDi, e scarica componenti mentre gira."
+msgid "TESTATO SU NVIDIA SHIELD (Android TV): FUNZIONA. Su Windows NON funziona (Deno non si installa).\n\nINSTALLARE SENDTOKODI (una volta sola)\n\nSendToKodi riproduce i video di YouTube dentro Kodi senza chiavi Google, usando yt-dlp. E' incluso nel repository DoDi:\n\nComponenti aggiuntivi > Installa da repository > DoDi > Add-on video > SendToKodi > Installa (accetta le dipendenze).\n\nAlla prima riproduzione scarica da solo yt-dlp: serve internet e un po' di pazienza. Se YouTube non parte, e' un limite di yt-dlp: prova 'App YouTube ufficiale' o un client alternativo.\n\nAttenzione: SendToKodi e' un progetto di terzi (autore firsttris, licenza MIT), non di DoDi, e scarica componenti mentre gira.\n\nSE COMPARE 'Deno install failed' O 'yt-dlp is unavailable': su questo dispositivo SendToKodi non riesce a installare il motore JavaScript che serve a YouTube. Non e' un problema di DoDi: usa \"App YouTube ufficiale\" o un client alternativo (NewPipe), che funzionano sempre."
+msgstr "TESTATO SU NVIDIA SHIELD (Android TV): FUNZIONA. Su Windows NON funziona (Deno non si installa).\n\nINSTALLARE SENDTOKODI (una volta sola)\n\nSendToKodi riproduce i video di YouTube dentro Kodi senza chiavi Google, usando yt-dlp. E' incluso nel repository DoDi:\n\nComponenti aggiuntivi > Installa da repository > DoDi > Add-on video > SendToKodi > Installa (accetta le dipendenze).\n\nAlla prima riproduzione scarica da solo yt-dlp: serve internet e un po' di pazienza. Se YouTube non parte, e' un limite di yt-dlp: prova 'App YouTube ufficiale' o un client alternativo.\n\nAttenzione: SendToKodi e' un progetto di terzi (autore firsttris, licenza MIT), non di DoDi, e scarica componenti mentre gira.\n\nSE COMPARE 'Deno install failed' O 'yt-dlp is unavailable': su questo dispositivo SendToKodi non riesce a installare il motore JavaScript che serve a YouTube. Non e' un problema di DoDi: usa \"App YouTube ufficiale\" o un client alternativo (NewPipe), che funzionano sempre."
 
 
 msgctxt "#30272"
 msgid "Riproduci con SendToKodi (senza chiavi)"
 msgstr "Riproduci con SendToKodi (senza chiavi)"
 
+msgctxt "#30273"
+msgid "SendToKodi non e' installato. Installarlo ora dal repository DoDi? (Testato su Nvidia Shield; su Windows non funziona.)"
+msgstr "SendToKodi non e' installato. Installarlo ora dal repository DoDi? (Testato su Nvidia Shield; su Windows non funziona.)"
+
+msgctxt "#30274"
+msgid "Installazione avviata: a fine installazione riprova il video"
+msgstr "Installazione avviata: a fine installazione riprova il video"

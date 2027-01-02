@@ -279,9 +279,20 @@ def has_stk():
     return xbmc.getCondVisibility("System.HasAddon(plugin.video.sendtokodi)")
 
 
-def yt_stk(iid):
-    if not has_stk():
+def stk_missing():
+    """True se SendToKodi manca: propone l'installazione dal repository DoDi, altrimenti mostra la guida."""
+    if has_stk():
+        return False
+    if xbmcgui.Dialog().yesno("DoDi Documentari - SendToKodi", L(30273)):
+        xbmc.executebuiltin("InstallAddon(plugin.video.sendtokodi)")
+        notify(L(30274))
+    else:
         xbmcgui.Dialog().textviewer("DoDi Documentari - SendToKodi", L(30271))
+    return True
+
+
+def yt_stk(iid):
+    if stk_missing():
         return
     xbmc.executebuiltin("PlayMedia(%s)" % P.sendtokodi_url(iid))
 
@@ -299,8 +310,7 @@ def play(iid):
     subs = []
     if iid.startswith("yt:"):
         if str(ADDON.getSetting("yt_mode")) == "4":
-            if not has_stk():
-                xbmcgui.Dialog().textviewer("DoDi Documentari - SendToKodi", L(30271))
+            if stk_missing():
                 xbmcplugin.setResolvedUrl(HANDLE, False, xbmcgui.ListItem())
                 return
             path = P.sendtokodi_url(iid)
