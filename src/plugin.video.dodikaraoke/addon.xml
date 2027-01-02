@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<addon id="plugin.video.dodikaraoke" name="DoDi Karaoke" version="0.1.0" provider-name="Adry Doditech">
+  <requires>
+    <import addon="xbmc.python" version="3.0.0"/>
+  </requires>
+  <extension point="xbmc.python.pluginsource" library="default.py">
+    <provides>video audio</provides>
+  </extension>
+  <extension point="xbmc.addon.metadata">
+    <summary lang="it_IT">Karaoke: canali ufficiali e le tue canzoni</summary>
+    <summary lang="en_GB">Karaoke: official channels and your own songs</summary>
+    <description lang="it_IT">Elenco di canali karaoke ufficiali (con SendToKodi si guardano dentro Kodi, senza chiavi) e sezione "Le mie canzoni" per i tuoi file audio/video, con supporto ai karaoke MP3+CDG e ai testi .lrc di Kodi. Preferiti inclusi. Non ospita né copia video.</description>
+    <description lang="en_GB">List of official karaoke channels (with SendToKodi they play inside Kodi, no keys) and a "My songs" section for your own audio/video files, using Kodi's MP3+CDG karaoke and .lrc lyrics support. Favourites included. It does not host or copy videos.</description>
+    <disclaimer lang="it_IT">DoDi Karaoke non ospita né copia video: rimanda ai canali dei loro titolari e ai file dell'utente. Usa solo contenuti che hai il diritto di usare.</disclaimer>
+    <platform>all</platform>
+    <license>GPL-2.0-or-later</license>
+    <source>https://github.com/DODITECH83/KODI</source>
+    <assets>
+      <icon>icon.png</icon>
+      <fanart>fanart.jpg</fanart>
+    </assets>
+    <news>0.1.0: prima versione (canali ufficiali, file locali, preferiti).</news>
+  </extension>
+</addon>

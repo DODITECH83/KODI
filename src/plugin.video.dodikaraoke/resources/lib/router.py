@@ -1,0 +1,236 @@
+# -*- coding: utf-8 -*-
+import json
+import os
+import sys
+import urllib.parse
+
+import xbmc
+import xbmcaddon
+import xbmcgui
+import xbmcplugin
+import xbmcvfs
+
+ADDON = xbmcaddon.Addon()
+HANDLE = int(sys.argv[1]) if len(sys.argv) > 1 else -1
+BASE = sys.argv[0] if sys.argv else "plugin://plugin.video.dodikaraoke/"
+PATH = ADDON.getAddonInfo("path")
+PROFILE = xbmcvfs.translatePath(ADDON.getAddonInfo("profile"))
+ICON, FANART = os.path.join(PATH, "icon.png"), os.path.join(PATH, "fanart.jpg")
+AUDIO = (".mp3", ".flac", ".ogg", ".m4a", ".wav", ".wma", ".aac", ".opus")
+VIDEO = (".mp4", ".mkv", ".avi", ".mov", ".webm", ".mpg", ".mpeg", ".m4v", ".ts")
+STK = "plugin.video.sendtokodi"
+
+
+def L(i):
+    return ADDON.getLocalizedString(i)
+
+
+def url(**kw):
+    return BASE + "?" + urllib.parse.urlencode(kw)
+
+
+def notify(m):
+    xbmcgui.Dialog().notification("DoDi Karaoke", m, ICON, 4000)
+
+
+def has_stk():
+    return xbmc.getCondVisibility("System.HasAddon(%s)" % STK)
+
+
+def stk_url(u):
+    return "plugin://%s/?url=%s" % (STK, urllib.parse.quote(u, safe=""))
+
+
+def safe_url(u):
+    u = (u or "").strip()
+    return u if u.startswith(("https://", "http://")) else ""
+
+
+# ---------- preferiti ----------
+def fav_file():
+    return os.path.join(PROFILE, "preferiti.json")
+
+
+def fav_load():
+    try:
+        with open(fav_file(), "r", encoding="utf-8") as f:
+            d = json.load(f)
+        return d if isinstance(d, list) else []
+    except Exception:
+        return []
+
+
+def fav_save(lst):
+    try:
+        if not os.path.isdir(PROFILE):
+            os.makedirs(PROFILE)
+        with open(fav_file(), "w", encoding="utf-8") as f:
+            json.dump(lst, f, ensure_ascii=False)
+    except Exception as e:
+        xbmc.log("[DoDiKaraoke] preferiti: %s" % e, xbmc.LOGINFO)
+
+
+def fav_toggle(kind, name, target):
+    lst = fav_load()
+    same = [x for x in lst if x.get("t") == target]
+    if same:
+        lst = [x for x in lst if x.get("t") != target]
+        notify(L(30040))
+    else:
+        lst.append({"k": kind, "n": name, "t": target})
+        notify(L(30041))
+    fav_save(lst)
+    xbmc.executebuiltin("Container.Refresh")
+
+
+# ---------- canali ----------
+def channels():
+    out = []
+    try:
+        with open(os.path.join(PATH, "resources", "data", "canali.json"), "r", encoding="utf-8") as f:
+            for c in json.load(f).get("canali", []):
+                if safe_url(c.get("u")):
+                    out.append((c.get("n", "?"), c["u"], c.get("d", "")))
+    except Exception as e:
+        xbmc.log("[DoDiKaraoke] canali: %s" % e, xbmc.LOGINFO)
+    for line in (ADDON.getSetting("custom_channels") or "").replace("\\n", "\n").splitlines():
+        if "|" in line:
+            n, u = line.split("|", 1)
+            if safe_url(u) and n.strip():
+                out.append((n.strip(), u.strip(), ""))
+    return out
+
+
+def add(li, target, folder=False, ctx=None):
+    li.setArt({"icon": ICON, "thumb": ICON, "fanart": FANART})
+    if ctx:
+        li.addContextMenuItems(ctx)
+    xbmcplugin.addDirectoryItem(HANDLE, target, li, folder)
+
+
+def menu_item(label, target, folder=True):
+    li = xbmcgui.ListItem(label)
+    add(li, target, folder)
+
+
+def home():
+    menu_item(L(30010), url(action="chan"))
+    menu_item(L(30011), url(action="local", path=""))
+    menu_item(L(30012), url(action="favs"))
+    menu_item(L(30013), url(action="guide"), False)
+    menu_item(L(30014), url(action="settings"), False)
+    xbmcplugin.endOfDirectory(HANDLE)
+
+
+def list_channels():
+    chs = channels()
+    stk = has_stk()
+    for n, u, d in chs:
+        li = xbmcgui.ListItem(n)
+        li.getVideoInfoTag().setPlot(d or u)
+        ctx = [(L(30042), "RunPlugin(%s)" % url(action="fav", k="chan", n=n, t=u))]
+        if stk:
+            add(li, stk_url(u), True, ctx)
+        else:
+            add(li, url(action="ext", u=u), False, ctx)
+    if not stk:
+        xbmcplugin.addDirectoryItem(HANDLE, url(action="stkhelp"), xbmcgui.ListItem(L(30015)), False)
+    xbmcplugin.endOfDirectory(HANDLE)
+
+
+def ext(u):
+    u = safe_url(u)
+    if not u:
+        return
+    if xbmc.getCondVisibility("System.Platform.Android"):
+        notify(L(30043))
+        xbmc.executebuiltin('StartAndroidActivity("","android.intent.action.VIEW","","%s")' % u)
+    else:
+        xbmcgui.Dialog().textviewer("DoDi Karaoke", L(30044) + "\n\n" + u)
+
+
+def stkhelp():
+    if xbmcgui.Dialog().yesno("DoDi Karaoke", L(30045)):
+        xbmc.executebuiltin("InstallAddon(%s)" % STK)
+
+
+# ---------- file locali ----------
+def base_dir():
+    return (ADDON.getSetting("songs_dir") or "").strip()
+
+
+def list_local(sub):
+    root = base_dir()
+    if not root:
+        if xbmcgui.Dialog().yesno("DoDi Karaoke", L(30046)):
+            ADDON.openSettings()
+        xbmcplugin.endOfDirectory(HANDLE, False)
+        return
+    here = sub or root
+    try:
+        dirs, files = xbmcvfs.listdir(here)
+    except Exception:
+        dirs, files = [], []
+    names = set(files)
+    for d in sorted(dirs, key=lambda s: s.lower()):
+        menu_item("[" + d + "]", url(action="local", path=here.rstrip("/\\") + "/" + d))
+    for fn in sorted(files, key=lambda s: s.lower()):
+        stem, ext_ = os.path.splitext(fn)
+        e = ext_.lower()
+        if e not in AUDIO and e not in VIDEO:
+            continue
+        tags = []
+        if e in AUDIO and ((stem + ".cdg") in names or (stem + ".CDG") in names):
+            tags.append("CDG")
+        if (stem + ".lrc") in names or (stem + ".LRC") in names:
+            tags.append(L(30047))
+        label = stem + ("  (" + ", ".join(tags) + ")" if tags else "")
+        full = here.rstrip("/\\") + "/" + fn
+        li = xbmcgui.ListItem(label)
+        li.setProperty("IsPlayable", "true")
+        ctx = [(L(30042), "RunPlugin(%s)" % url(action="fav", k="song", n=stem, t=full))]
+        add(li, full, False, ctx)
+    xbmcplugin.setContent(HANDLE, "files")
+    xbmcplugin.endOfDirectory(HANDLE)
+
+
+def list_favs():
+    lst = fav_load()
+    if not lst:
+        notify(L(30048))
+    stk = has_stk()
+    for x in lst:
+        li = xbmcgui.ListItem(x.get("n", "?"))
+        ctx = [(L(30049), "RunPlugin(%s)" % url(action="fav", k=x.get("k", ""), n=x.get("n", ""), t=x.get("t", "")))]
+        if x.get("k") == "chan":
+            if stk:
+                add(li, stk_url(x["t"]), True, ctx)
+            else:
+                add(li, url(action="ext", u=x["t"]), False, ctx)
+        else:
+            li.setProperty("IsPlayable", "true")
+            add(li, x.get("t", ""), False, ctx)
+    xbmcplugin.endOfDirectory(HANDLE)
+
+
+def run():
+    q = dict(urllib.parse.parse_qsl(sys.argv[2][1:])) if len(sys.argv) > 2 else {}
+    a = q.get("action", "")
+    if a == "chan":
+        list_channels()
+    elif a == "local":
+        list_local(q.get("path", ""))
+    elif a == "favs":
+        list_favs()
+    elif a == "fav":
+        fav_toggle(q.get("k", ""), q.get("n", ""), q.get("t", ""))
+    elif a == "ext":
+        ext(q.get("u", ""))
+    elif a == "stkhelp":
+        stkhelp()
+    elif a == "guide":
+        xbmcgui.Dialog().textviewer("DoDi Karaoke", L(30050))
+    elif a == "settings":
+        ADDON.openSettings()
+    else:
+        home()

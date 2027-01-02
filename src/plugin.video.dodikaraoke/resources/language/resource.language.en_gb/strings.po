@@ -1,0 +1,86 @@
+# DoDi Karaoke - Adry Doditech
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: en_GB\n"
+
+msgctxt "#30010"
+msgid "Karaoke online (canali ufficiali)"
+msgstr "Karaoke online (canali ufficiali)"
+
+msgctxt "#30011"
+msgid "Le mie canzoni (file sul dispositivo)"
+msgstr "Le mie canzoni (file sul dispositivo)"
+
+msgctxt "#30012"
+msgid "Preferiti"
+msgstr "Preferiti"
+
+msgctxt "#30013"
+msgid "Guida"
+msgstr "Guida"
+
+msgctxt "#30014"
+msgid "Impostazioni"
+msgstr "Impostazioni"
+
+msgctxt "#30015"
+msgid "Installa SendToKodi per guardare qui dentro"
+msgstr "Installa SendToKodi per guardare qui dentro"
+
+msgctxt "#30040"
+msgid "Tolto dai preferiti"
+msgstr "Tolto dai preferiti"
+
+msgctxt "#30041"
+msgid "Aggiunto ai preferiti"
+msgstr "Aggiunto ai preferiti"
+
+msgctxt "#30042"
+msgid "Aggiungi ai preferiti"
+msgstr "Aggiungi ai preferiti"
+
+msgctxt "#30043"
+msgid "Apro l'app YouTube..."
+msgstr "Apro l'app YouTube..."
+
+msgctxt "#30044"
+msgid "Apri questo indirizzo nell'app o nel browser YouTube (oppure installa SendToKodi dove funziona):"
+msgstr "Apri questo indirizzo nell'app o nel browser YouTube (oppure installa SendToKodi dove funziona):"
+
+msgctxt "#30045"
+msgid "SendToKodi permette di guardare i karaoke di YouTube dentro Kodi, senza chiavi. Installarlo ora dal repository DoDi? (Testato su Nvidia Shield; su Windows non funziona.)"
+msgstr "SendToKodi permette di guardare i karaoke di YouTube dentro Kodi, senza chiavi. Installarlo ora dal repository DoDi? (Testato su Nvidia Shield; su Windows non funziona.)"
+
+msgctxt "#30046"
+msgid "Non hai ancora scelto la cartella con le tue canzoni. Aprire le impostazioni?"
+msgstr "Non hai ancora scelto la cartella con le tue canzoni. Aprire le impostazioni?"
+
+msgctxt "#30047"
+msgid "testi"
+msgstr "testi"
+
+msgctxt "#30048"
+msgid "Nessun preferito"
+msgstr "Nessun preferito"
+
+msgctxt "#30049"
+msgid "Togli dai preferiti"
+msgstr "Togli dai preferiti"
+
+msgctxt "#30050"
+msgid "DODI KARAOKE\n\n1) KARAOKE ONLINE\nElenco di canali karaoke ufficiali. Su Android TV / Nvidia Shield, con SendToKodi installato (il menu te lo propone), si guardano dentro Kodi senza chiavi. Senza SendToKodi, su Android si apre l'app YouTube. Altri canali: Impostazioni > Canali personalizzati, una riga per canale nel formato Nome|indirizzo.\n\n2) LE MIE CANZONI\nScegli in Impostazioni la cartella con i tuoi file. Formati: audio (mp3, flac, ogg, m4a, wav...) e video (mp4, mkv, avi...). Se accanto a un mp3 c'e' un file .cdg con lo stesso nome, Kodi mostra il karaoke a tempo. Se c'e' un file .lrc con lo stesso nome, Kodi mostra i testi sincronizzati.\n\n3) PREFERITI\nTieni premuto (o tasto destro) su un brano o un canale > Aggiungi ai preferiti.\n\nNOTE\n- Registrare la voce e togliere la voce dalle canzoni non si puo' fare dentro Kodi (non ha accesso al microfono ne' all'elaborazione audio).\n- I canali online sono di terzi: DoDi Karaoke non ospita ne' copia video.\n- Usa solo file che hai il diritto di usare."
+msgstr "DODI KARAOKE\n\n1) KARAOKE ONLINE\nElenco di canali karaoke ufficiali. Su Android TV / Nvidia Shield, con SendToKodi installato (il menu te lo propone), si guardano dentro Kodi senza chiavi. Senza SendToKodi, su Android si apre l'app YouTube. Altri canali: Impostazioni > Canali personalizzati, una riga per canale nel formato Nome|indirizzo.\n\n2) LE MIE CANZONI\nScegli in Impostazioni la cartella con i tuoi file. Formati: audio (mp3, flac, ogg, m4a, wav...) e video (mp4, mkv, avi...). Se accanto a un mp3 c'e' un file .cdg con lo stesso nome, Kodi mostra il karaoke a tempo. Se c'e' un file .lrc con lo stesso nome, Kodi mostra i testi sincronizzati.\n\n3) PREFERITI\nTieni premuto (o tasto destro) su un brano o un canale > Aggiungi ai preferiti.\n\nNOTE\n- Registrare la voce e togliere la voce dalle canzoni non si puo' fare dentro Kodi (non ha accesso al microfono ne' all'elaborazione audio).\n- I canali online sono di terzi: DoDi Karaoke non ospita ne' copia video.\n- Usa solo file che hai il diritto di usare."
+
+msgctxt "#30400"
+msgid "Generale"
+msgstr "Generale"
+
+msgctxt "#30401"
+msgid "Cartella con le tue canzoni"
+msgstr "Cartella con le tue canzoni"
+
+msgctxt "#30402"
+msgid "Canali personalizzati (una riga per canale: Nome|indirizzo)"
+msgstr "Canali personalizzati (una riga per canale: Nome|indirizzo)"
+

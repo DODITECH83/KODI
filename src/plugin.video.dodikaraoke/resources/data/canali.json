@@ -1,0 +1,7 @@
+{
+  "note": "Canali karaoke ufficiali. Le voci vanno verificate: il canale deve pubblicare karaoke con licenza. Altri canali si aggiungono dalle impostazioni (Nome|indirizzo).",
+  "canali": [
+    {"n": "Sing King (karaoke ufficiale)", "u": "https://www.youtube.com/@SingKing/videos", "d": "Karaoke internazionali, canale ufficiale"},
+    {"n": "KaraFun Karaoke", "u": "https://www.youtube.com/@KaraFun/videos", "d": "Karaoke internazionali, canale ufficiale"}
+  ]
+}
